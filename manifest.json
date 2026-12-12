@@ -1,0 +1,25 @@
+{
+  "name": "West Marine Rigging Service",
+  "short_name": "WM Rigging",
+  "description": "West Marine Rigging Service \u2014 Intake, Quotes, Orders & Live Job Tracker",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#eef2f6",
+  "theme_color": "#003366",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

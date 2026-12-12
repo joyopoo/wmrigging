@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#003366">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="WM Rigging">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <title>West Marine Rigging Service — Intake, Order, Quote, Job Bidding, Assignments & Live Job Tracker (v11.7)</title>
   <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
   <script src="https://unpkg.com/tesseract.js@v5.0.3/dist/tesseract.min.js"></script>
@@ -12875,6 +12881,11 @@ function doPost(e) {
       showAppToast(`📝 Updated notes for <strong>${job.id}</strong>!`);
     }
 
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
   </script>
 </body>
 </html>
