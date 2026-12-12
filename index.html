@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="WM Rigging">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <title>West Marine Rigging Service — Intake, Order, Quote, Job Bidding, Assignments & Live Job Tracker (v11.9)</title>
+  <title>West Marine Rigging Service — Intake, Order, Quote, Job Bidding, Assignments & Live Job Tracker (v11.10)</title>
   <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
   <script src="https://unpkg.com/tesseract.js@v5.0.3/dist/tesseract.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -3877,6 +3877,10 @@ function doPost(e) {
             <button type="button" class="teal" style="padding:8px 10px; font-size:12px; white-space:nowrap;" onclick="handleAutoCheckWmPrice('confSku', 'confPrice', 'confDesc', 'confLookupStatus')" title="Opens WestMarine.com for this SKU & auto-fills from clipboard when you return">🔍 Auto-Check WM.com</button>
           </div>
           <div id="confLookupStatus" style="font-size:11px; color:#0f766e; margin-top:3px; min-height:14px;"></div>
+          <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap; margin-top:4px;">
+            <button type="button" class="chip-btn" onclick="pasteOrPromptPriceIntoInput('confPrice', 'confLookupStatus')">📋 Paste / Enter Price</button>
+            <span style="font-size:10.5px; color:#64748b;">Or type any price directly above</span>
+          </div>
         </div>
       </div>
       <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; margin-top:12px;">
@@ -7666,17 +7670,47 @@ function doPost(e) {
       window.open(url, "_blank", "noopener,noreferrer");
     }
 
-    async function handleAutoCheckWmPrice(skuInputId, priceInputId, descInputId, statusElId) {
+    async function pasteOrPromptPriceIntoInput(priceInputId, statusElId) {
+      const priceEl = document.getElementById(priceInputId);
+      const statusEl = statusElId ? document.getElementById(statusElId) : null;
+      if (!priceEl) return;
+
+      if (navigator.clipboard && typeof navigator.clipboard.readText === "function") {
+        try {
+          const clip = await navigator.clipboard.readText();
+          const parsed = parsePriceFromText(clip);
+          if (parsed) {
+            priceEl.value = parsed;
+            priceEl.dispatchEvent(new Event("input", { bubbles: true }));
+            priceEl.focus();
+            if (statusEl) statusEl.textContent = `✓ Pasted $${parsed} from clipboard`;
+            showAppToast(`💲 Pasted price <strong>$${parsed}</strong>.`);
+            return;
+          }
+        } catch (err) {}
+      }
+
+      const entered = window.prompt("Enter or paste the WestMarine.com price (e.g. $24.99):", priceEl.value || "");
+      if (entered !== null && String(entered).trim() !== "") {
+        const parsed = parsePriceFromText(entered) || String(entered).replace(/[^0-9.]/g, "");
+        if (parsed) {
+          const num = parseFloat(parsed);
+          const finalVal = !isNaN(num) && num > 0 ? num.toFixed(2) : parsed;
+          priceEl.value = finalVal;
+          priceEl.dispatchEvent(new Event("input", { bubbles: true }));
+          priceEl.focus();
+          if (statusEl) statusEl.textContent = `✓ Set price to $${finalVal}`;
+        }
+      }
+    }
+
+    function handleAutoCheckWmPrice(skuInputId, priceInputId, descInputId, statusElId) {
       const skuEl = document.getElementById(skuInputId);
       const sku = skuEl ? String(skuEl.value || "").trim() : "";
       if (!sku) {
         showAppToast("⚠️ Enter a SKU number first to look it up on WestMarine.com.", true);
         return;
       }
-
-      // First check if the user already copied a price before clicking
-      const filledImmediately = await tryAutoFillPriceFromClipboard(priceInputId, statusElId, true);
-      if (filledImmediately) return;
 
       _pendingWmLookupTarget = {
         sku: sku,
@@ -7690,7 +7724,24 @@ function doPost(e) {
       if (statusEl) {
         statusEl.textContent = `Opened WM.com for SKU ${sku} — copy price there and return to auto-fill.`;
       }
+
+      // Open WM.com tab synchronously so pop-up blockers do not swallow the click
       openWmPriceLookup(sku);
+
+      // Also check if a price was already on the clipboard
+      if (navigator.clipboard && typeof navigator.clipboard.readText === "function") {
+        navigator.clipboard.readText().then(clip => {
+          const parsed = parsePriceFromText(clip);
+          if (parsed) {
+            const priceEl = document.getElementById(priceInputId);
+            if (priceEl && !String(priceEl.value || "").trim()) {
+              priceEl.value = parsed;
+              priceEl.dispatchEvent(new Event("input", { bubbles: true }));
+              if (statusEl) statusEl.textContent = `✓ Auto-filled $${parsed} from clipboard`;
+            }
+          }
+        }).catch(() => {});
+      }
     }
 
     // When returning from the WM.com tab, check clipboard once for a newly copied price
