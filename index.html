@@ -7755,6 +7755,9 @@ function doPost(e) {
       const filled = await tryAutoFillPriceFromClipboard(target.priceInputId, target.statusElId, false);
       if (filled) {
         _pendingWmLookupTarget = null;
+      } else {
+        // Fallback: show prompt if auto-fill from clipboard failed
+        await pasteOrPromptPriceIntoInput(target.priceInputId, target.statusElId);
       }
     });
 
