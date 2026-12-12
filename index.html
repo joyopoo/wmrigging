@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="WM Rigging">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <title>West Marine Rigging Service — Intake, Order, Quote, Job Bidding, Assignments & Live Job Tracker (v11.7)</title>
+  <title>West Marine Rigging Service — Intake, Order, Quote, Job Bidding, Assignments & Live Job Tracker (v11.8)</title>
   <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
   <script src="https://unpkg.com/tesseract.js@v5.0.3/dist/tesseract.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -3872,7 +3872,10 @@ function doPost(e) {
         </div>
         <div class="form-group">
           <label id="confPriceLabel">Cost Ea. ($) — Saved for future:</label>
-          <input type="number" id="confPrice" step="0.01" placeholder="0.00">
+          <div style="display:flex; gap:6px; align-items:center;">
+            <input type="number" id="confPrice" step="0.01" placeholder="0.00" style="flex:1;">
+            <button type="button" class="teal" style="padding:8px 10px; font-size:12px; white-space:nowrap;" onclick="openWmPriceLookup(document.getElementById('confSku').value)" title="Open this SKU on WestMarine.com in a new tab to check live retail price">🔍 Check WM.com</button>
+          </div>
         </div>
       </div>
       <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; margin-top:12px;">
@@ -3901,6 +3904,7 @@ function doPost(e) {
           <select id="dbEditBuildType" style="width:165px; padding:7px; font-size:12.5px; border:1px solid #bbb; border-radius:5px; background:#fff;" title="Assign exact Rope Type, Wire Type, Wire Fitting Type, or Chain Type (syncs to SKU Catalog Col E)">
             <option value="">— Auto Build Type —</option>
           </select>
+          <button type="button" class="teal" style="padding:7px 10px; font-size:12px; white-space:nowrap;" onclick="openWmPriceLookup(document.getElementById('dbEditSku').value)" title="Open this SKU on WestMarine.com in a new tab">🔍 WM.com</button>
           <button type="button" class="success" style="padding:7px 12px; font-size:12px;" onclick="saveSkuFromDbEditor()">💾 Save SKU</button>
         </div>
       </div>
@@ -7594,6 +7598,16 @@ function doPost(e) {
       openConfirmModalForSku(sku, qty);
     }
 
+    function openWmPriceLookup(rawSku) {
+      const sku = String(rawSku || "").trim();
+      if (!sku) {
+        showAppToast("⚠️ Enter a SKU number first to look it up on WestMarine.com.", true);
+        return;
+      }
+      const url = "https://www.westmarine.com/search?q=" + encodeURIComponent(sku);
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
     function openConfirmModalForSku(rawSku, qty = 1, overrideDesc = null, overridePrice = null) {
       const sku = String(rawSku).trim();
       const record = lookupSkuRecord(sku);
@@ -7918,6 +7932,7 @@ function doPost(e) {
           <td style="padding:6px; border-bottom:1px solid #eee;">${btBadge}</td>
           <td style="padding:6px; border-bottom:1px solid #eee;">${priceStr}</td>
           <td style="padding:6px; border-bottom:1px solid #eee; white-space:nowrap;">
+            <button type="button" class="teal" style="padding:4px 7px; font-size:11px; margin-right:3px;" onclick="openWmPriceLookup('${safeSku}')" title="Check live price on WestMarine.com">🔍 WM</button>
             <button type="button" class="secondary" style="padding:4px 7px; font-size:11px; margin-right:3px;" onclick="loadSkuIntoDbEditor('${safeSku}')">✎ Edit</button>
             <button type="button" style="padding:4px 8px; font-size:11px;" onclick="selectSkuFromDb('${safeSku}')">+ Use</button>
           </td>
