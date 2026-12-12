@@ -1,6 +1,7 @@
 #!/bin/bash
-# VERSION: 12.2
-# HTML client with Actions column cleanup
+#!/bin/bash
+# VERSION: 12.3
+# HTML client with Actions column cleanup + new price-save feature
 # - Fixed WM Lookup button (single, not duplicated)
 # - Cleaned up arrow/equals character issues
-# - Improved UI visual refinement
+# - Auto-save prices when returning from WestMarine.com tab in Catalog mode
