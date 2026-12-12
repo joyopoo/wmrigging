@@ -7666,6 +7666,13 @@ function doPost(e) {
         showAppToast("⚠️ Enter a SKU number first to look it up on WestMarine.com.", true);
         return;
       }
+
+      // Set up pending lookup target for auto-fill when returning from WM.com
+      _pendingWmLookupTarget = {
+        sku: sku,
+        priceInputId: "confPrice"
+      };
+
       const url = "https://www.westmarine.com/search?q=" + encodeURIComponent(sku);
       window.open(url, "_blank", "noopener,noreferrer");
     }
@@ -8085,7 +8092,7 @@ function doPost(e) {
           <td style="padding:6px; border-bottom:1px solid #eee;">${btBadge}</td>
           <td style="padding:6px; border-bottom:1px solid #eee;">${priceStr}</td>
           <td style="padding:6px; border-bottom:1px solid #eee; white-space:nowrap;">
-            <button type="button" class="teal" style="padding:4px 7px; font-size:11px; margin-right:3px;" onclick="openWmPriceLookup('${safeSku}')" title="Check live price on WestMarine.com">🔍 WM</button>
+            <button type="button" class="teal" style="padding:4px 7px; font-size:11px; margin-right:3px;" onclick="openWmPriceLookup('${safeSku}')" title="Open WestMarine.com for live price check — auto-fills price when you return">🔍 WM</button>
             <button type="button" class="secondary" style="padding:4px 7px; font-size:11px; margin-right:3px;" onclick="loadSkuIntoDbEditor('${safeSku}')">✎ Edit</button>
             <button type="button" style="padding:4px 8px; font-size:11px;" onclick="selectSkuFromDb('${safeSku}')">+ Use</button>
           </td>
