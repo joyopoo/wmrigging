@@ -3896,21 +3896,18 @@ function doPost(e) {
   <div id="databaseModal" class="modal-overlay">
     <div class="modal-content">
       <h3><span data-title-emoji="SKU Catalog">🗄️</span> Fast SKU Catalog Manager</h3>
-      <p style="font-size:12px; color:#555; margin-top:-4px;">
-        Search any SKU below to use or edit its description/price, or add/edit a SKU directly in the bar below.
-      </p>
 
       <!-- Quick Add / Edit SKU Bar inside Catalog -->
       <div style="background:#f1f5f9; padding:10px; border-radius:6px; border:1px solid #cbd5e1; margin-bottom:10px;">
-        <strong style="font-size:12px; color:#003366; display:block; margin-bottom:6px;">✎ Add or Edit SKU Description, Price &amp; Build Type (Rope / Wire / Fitting / Chain):</strong>
+        <strong style="font-size:12px; color:#003366; display:block; margin-bottom:6px;">✎ Add/Edit SKU (Description, Price, Build Type):</strong>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <input type="text" id="dbEditSku" placeholder="SKU #" style="width:105px; padding:7px; font-size:13px; border:1px solid #bbb; border-radius:5px;">
           <input type="text" id="dbEditDesc" placeholder="New Description..." style="flex:1; min-width:150px; padding:7px; font-size:13px; border:1px solid #bbb; border-radius:5px;">
           <input type="text" inputmode="decimal" id="dbEditPrice" placeholder="Price ($)" style="width:102px; padding:7px; font-size:13px; border:1px solid #bbb; border-radius:5px;" oninput="sanitizePriceInput(this)">
-          <select id="dbEditBuildType" style="width:165px; padding:7px; font-size:12.5px; border:1px solid #bbb; border-radius:5px; background:#fff;" title="Assign exact Rope Type, Wire Type, Wire Fitting Type, or Chain Type (syncs to SKU Catalog Col E)">
+          <select id="dbEditBuildType" style="width:165px; padding:7px; font-size:12.5px; border:1px solid #bbb; border-radius:5px; background:#fff;" title="Assign Rope/Wire/Fitting/Chain Type (syncs to Col E)">
             <option value="">— Auto Build Type —</option>
           </select>
-          <button type="button" class="teal" style="padding:7px 10px; font-size:12px; white-space:nowrap;" onclick="handleAutoCheckWmPrice('dbEditSku', 'dbEditPrice', 'dbEditDesc', 'dbLookupStatus')" title="Opens WestMarine.com for this SKU & auto-fills from clipboard when you return">🔍 Auto-WM</button>
+          <button type="button" class="teal" style="padding:7px 10px; font-size:12px; white-space:nowrap;" onclick="handleAutoCheckWmPrice('dbEditSku', 'dbEditPrice', 'dbEditDesc', 'dbLookupStatus')" title="Open WM.com, auto-fills price">🔍 Auto-WM</button>
           <span id="dbLookupStatus" style="font-size:11px; color:#0f766e;"></span>
           <button type="button" class="success" style="padding:7px 12px; font-size:12px;" onclick="saveSkuFromDbEditor()">💾 Save SKU</button>
         </div>
@@ -3936,29 +3933,29 @@ function doPost(e) {
       </div>
 
       <div style="background:#f8fafc; padding:10px; border-radius:6px; border:1px solid #e2e8f0; margin-bottom:12px;">
-        <strong style="font-size:12px; display:block; margin-bottom:6px;">⚡ Import Additional CSV File (Crash-Free Stream Parser):</strong>
+        <strong style="font-size:12px; display:block; margin-bottom:6px;">⚡ Import CSV File:</strong>
         <input type="file" accept=".csv,.txt" onchange="importCsvFileNonBlocking(event)" style="font-size:12px; width:100%;">
         <div id="csvImportProgress" style="font-size:12px; color:#137333; margin-top:4px; font-weight:bold;"></div>
       </div>
 
       <div style="background:#f0fdfa; padding:10px; border-radius:6px; border:1px solid #99f6e4; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <div style="font-size:12px; color:#0f766e;">
-          <strong>☁️ Google Sheet SKU &amp; Price Sync:</strong> <span id="dbSyncStatsText">All 9,491 base SKUs cached locally (crash-free).</span>
+          <strong>☁️ Google Sheet Sync:</strong> <span id="dbSyncStatsText">All SKUs cached locally.</span>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="teal" style="padding:6px 10px; font-size:11.5px;" onclick="syncSheetConfigFromCloud(true)">🔄 Pull Prices from Sheet</button>
-          <button type="button" class="warning" style="padding:6px 10px; font-size:11.5px;" onclick="pushAllLocalPricesToSheet()">⬆️ Push Local Prices to Sheet</button>
+          <button type="button" class="teal" style="padding:6px 10px; font-size:11.5px;" onclick="syncSheetConfigFromCloud(true)">🔄 Pull Prices</button>
+          <button type="button" class="warning" style="padding:6px 10px; font-size:11.5px;" onclick="pushAllLocalPricesToSheet()">⬆️ Push Prices</button>
         </div>
       </div>
 
       <div style="display:flex; gap:8px; justify-content:space-between; flex-wrap:wrap;">
-        <button type="button" class="secondary" onclick="exportCustomPricesJson()">⬇ Backup Custom Edits</button>
+        <button type="button" class="secondary" onclick="exportCustomPricesJson()">⬇ Export Edits</button>
         <button type="button" class="secondary" onclick="closeDatabaseModal()">Close</button>
       </div>
     </div>
   </div>
 
-  <!-- PDF / IMAGE EXPORT MODAL -->
+<!-- PDF EXPORT MODAL -->
   <div id="pdfModal" class="modal-overlay">
     <div class="modal-content" style="text-align:center;">
       <h3 id="pdfModalHeaderTitle">📄 Save or Share Rigging Order / Quote</h3>
@@ -3969,7 +3966,7 @@ function doPost(e) {
         <button type="button" class="pdf-mode-btn active" id="btnPdfMode3Page" onclick="setPdfModalLayoutMode(false)">📚 3-Page Shop Packet (2 Copies + Barcodes)</button>
       </div>
 
-      <p style="font-size:13px; color:#555; margin-top:6px;" id="pdfModalSubNote">Generates a <strong>3-page PDF packet</strong>: <strong>2 full copies</strong> of the Rigging Order/Quote sheet (Customer &amp; Shop Copy) + a <strong>POS Barcode Scan Sheet</strong> with scannable Code 128 barcodes, written SKUs &amp; quantities:</p>
+      <p style="font-size:13px; color:#555; margin-top:6px;" id="pdfModalSubNote">Generates a 3-page PDF: 2 Rigging Order/Quote copies + POS Barcode sheet with scannable barcodes.</p>
       <div id="pdfCloudUploadStatus" style="display:none; font-size:12.5px; padding:8px 10px; border-radius:6px; background:#f0fdfa; border:1px solid #5eead4; color:#0f766e; margin-bottom:10px; font-weight:600;"></div>
       <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:14px 0;">
         <a id="directPdfDownloadLink" download="WestMarine_Rigging_Order.pdf" class="btn-label">⬇ Download PDF</a>
@@ -3979,8 +3976,7 @@ function doPost(e) {
         <button type="button" class="teal" onclick="uploadCurrentPdfToGoogleSheet()">☁️ Save PDF to Google Sheet</button>
       </div>
       <div style="margin-top:12px; border-top:1px solid #eee; padding-top:10px;">
-        <p style="font-size:12px; color:#666; margin-bottom:6px;">On mobile, you can also <strong>press and hold the form preview below</strong> and tap <strong>"Save to Photos"</strong>:</p>
-        <img id="renderedFormPreviewImg" alt="Completed Rigging Form" style="width:100%; max-height:280px; object-fit:contain; border:1px solid #ccc; border-radius:4px;" />
+        <p style="font-size:12px; color:#666; margin-bottom:6px;">On mobile: press & hold form preview, tap "Save to Photos"</p>
       </div>
       <div style="margin-top:12px;">
         <button type="button" class="secondary" onclick="document.getElementById('pdfModal').style.display='none'">Close</button>
@@ -4066,27 +4062,27 @@ function doPost(e) {
             <input type="radio" name="directAssignSubMode" id="daRadioSingle" value="SINGLE" checked onchange="onDirectAssignSubModeChange()" style="width:auto;"> 📌 Single Shop
           </label>
           <label style="font-size:12.5px; font-weight:bold; color:#1e293b; cursor:pointer; display:flex; align-items:center; gap:4px;">
-            <input type="radio" name="directAssignSubMode" id="daRadioSplit" value="SPLIT" onchange="onDirectAssignSubModeChange()" style="width:auto;"> 🔀 Split Builds Across Multiple Shops (1 Unified Bill)
+            <input type="radio" name="directAssignSubMode" id="daRadioSplit" value="SPLIT" onchange="onDirectAssignSubModeChange()" style="width:auto;"> 🔀 Split Builds Across Shops
           </label>
         </div>
 
         <div id="daSingleShopBox" class="form-group" style="margin-bottom:0;">
-          <label for="daSingleStoreSelect">Select Assigned Shop (Receives Mandatory "New Assignment" Pop-Up):</label>
+          <label for="daSingleStoreSelect">Select Shop:</label>
           <select id="daSingleStoreSelect"></select>
         </div>
 
         <div id="daSplitJobBox" style="display:none;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
-            <span style="font-size:12px; color:#312e81; font-weight:bold;">Split Quantities of Each Build Across Shops (1 Unified Customer Bill):</span>
-            <button type="button" class="secondary" style="padding:3px 8px; font-size:11px;" onclick="populateDirectAssignControls(TRACKED_JOBS.find(j=>j.id===activeBidModalJobId))">↺ Reset Split</button>
+            <span style="font-size:12px; color:#312e81; font-weight:bold;">Split Quantities Across Shops (1 Unified Bill):</span>
+            <button type="button" class="secondary" style="padding:3px 8px; font-size:11px;" onclick="populateDirectAssignControls(TRACKED_JOBS.find(j=>j.id===activeBidModalJobId))">↺ Reset</button>
           </div>
           <div id="daSplitItemsContainer" style="max-height:260px; overflow-y:auto; background:#fff; border:1px solid #c7d2fe; border-radius:6px; padding:8px;"></div>
         </div>
       </div>
 
       <div class="form-group">
-        <label for="bidManagerNoteInput">3. Manager Instructions for Receiving Stores (Optional):</label>
-        <textarea id="bidManagerNoteInput" rows="2" placeholder="e.g. Customer needs this by Friday 12/18. Ship completed rigging to Store #1299 or directly to customer..."></textarea>
+        <label for="bidManagerNoteInput">4. Manager Instructions (Optional):</label>
+        <textarea id="bidManagerNoteInput" rows="2" placeholder="e.g. Ship to Store #1299 or customer..."></textarea>
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:14px;">
