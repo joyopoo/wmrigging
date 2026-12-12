@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="WM Rigging">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <title>West Marine Rigging Service — Intake, Order, Quote, Job Bidding, Assignments & Live Job Tracker (v11.8)</title>
+  <title>West Marine Rigging Service — Intake, Order, Quote, Job Bidding, Assignments & Live Job Tracker (v11.9)</title>
   <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
   <script src="https://unpkg.com/tesseract.js@v5.0.3/dist/tesseract.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -3873,9 +3873,10 @@ function doPost(e) {
         <div class="form-group">
           <label id="confPriceLabel">Cost Ea. ($) — Saved for future:</label>
           <div style="display:flex; gap:6px; align-items:center;">
-            <input type="number" id="confPrice" step="0.01" placeholder="0.00" style="flex:1;">
-            <button type="button" class="teal" style="padding:8px 10px; font-size:12px; white-space:nowrap;" onclick="openWmPriceLookup(document.getElementById('confSku').value)" title="Open this SKU on WestMarine.com in a new tab to check live retail price">🔍 Check WM.com</button>
+            <input type="text" inputmode="decimal" id="confPrice" placeholder="0.00 or paste $XX.XX" style="flex:1;" oninput="sanitizePriceInput(this)">
+            <button type="button" class="teal" style="padding:8px 10px; font-size:12px; white-space:nowrap;" onclick="handleAutoCheckWmPrice('confSku', 'confPrice', 'confDesc', 'confLookupStatus')" title="Opens WestMarine.com for this SKU & auto-fills from clipboard when you return">🔍 Auto-Check WM.com</button>
           </div>
+          <div id="confLookupStatus" style="font-size:11px; color:#0f766e; margin-top:3px; min-height:14px;"></div>
         </div>
       </div>
       <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; margin-top:12px;">
@@ -3900,11 +3901,12 @@ function doPost(e) {
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <input type="text" id="dbEditSku" placeholder="SKU #" style="width:105px; padding:7px; font-size:13px; border:1px solid #bbb; border-radius:5px;">
           <input type="text" id="dbEditDesc" placeholder="New Description..." style="flex:1; min-width:150px; padding:7px; font-size:13px; border:1px solid #bbb; border-radius:5px;">
-          <input type="number" id="dbEditPrice" placeholder="Price ($)" step="0.01" style="width:88px; padding:7px; font-size:13px; border:1px solid #bbb; border-radius:5px;">
+          <input type="text" inputmode="decimal" id="dbEditPrice" placeholder="Price ($)" style="width:102px; padding:7px; font-size:13px; border:1px solid #bbb; border-radius:5px;" oninput="sanitizePriceInput(this)">
           <select id="dbEditBuildType" style="width:165px; padding:7px; font-size:12.5px; border:1px solid #bbb; border-radius:5px; background:#fff;" title="Assign exact Rope Type, Wire Type, Wire Fitting Type, or Chain Type (syncs to SKU Catalog Col E)">
             <option value="">— Auto Build Type —</option>
           </select>
-          <button type="button" class="teal" style="padding:7px 10px; font-size:12px; white-space:nowrap;" onclick="openWmPriceLookup(document.getElementById('dbEditSku').value)" title="Open this SKU on WestMarine.com in a new tab">🔍 WM.com</button>
+          <button type="button" class="teal" style="padding:7px 10px; font-size:12px; white-space:nowrap;" onclick="handleAutoCheckWmPrice('dbEditSku', 'dbEditPrice', 'dbEditDesc', 'dbLookupStatus')" title="Opens WestMarine.com for this SKU & auto-fills from clipboard when you return">🔍 Auto-WM</button>
+          <span id="dbLookupStatus" style="font-size:11px; color:#0f766e;"></span>
           <button type="button" class="success" style="padding:7px 12px; font-size:12px;" onclick="saveSkuFromDbEditor()">💾 Save SKU</button>
         </div>
       </div>
@@ -7598,6 +7600,62 @@ function doPost(e) {
       openConfirmModalForSku(sku, qty);
     }
 
+    let _pendingWmLookupTarget = null;
+
+    function parsePriceFromText(raw) {
+      if (raw === null || raw === undefined) return null;
+      const str = String(raw).trim();
+      if (!str) return null;
+      // Match first dollar/decimal price token like $49.99 or 14.50
+      const match = str.match(/\$?\s*(\d{1,6}(?:,\d{3})*(?:\.\d{1,2})?)/);
+      if (!match) return null;
+      const num = parseFloat(match[1].replace(/,/g, ""));
+      if (isNaN(num) || num <= 0 || num > 100000) return null;
+      return num.toFixed(2);
+    }
+
+    function sanitizePriceInput(inputEl) {
+      if (!inputEl) return;
+      const cleaned = String(inputEl.value || "").replace(/[^0-9.]/g, "");
+      const parts = cleaned.split(".");
+      const normalized = parts.length > 2 ? parts[0] + "." + parts.slice(1).join("") : cleaned;
+      if (inputEl.value !== normalized) {
+        inputEl.value = normalized;
+      }
+    }
+
+    async function tryAutoFillPriceFromClipboard(priceInputId, statusElId, silent = false) {
+      const priceEl = document.getElementById(priceInputId);
+      const statusEl = statusElId ? document.getElementById(statusElId) : null;
+      if (!priceEl) return false;
+      if (!navigator.clipboard || typeof navigator.clipboard.readText !== "function") {
+        if (!silent && statusEl) {
+          statusEl.textContent = "Copy the price on WM.com and paste ($XX.XX) directly into the box.";
+        }
+        return false;
+      }
+      try {
+        const clipText = await navigator.clipboard.readText();
+        const parsed = parsePriceFromText(clipText);
+        if (parsed) {
+          priceEl.value = parsed;
+          priceEl.dispatchEvent(new Event("input", { bubbles: true }));
+          priceEl.focus();
+          if (statusEl) {
+            statusEl.textContent = `✓ Auto-filled $${parsed} from clipboard`;
+          }
+          showAppToast(`💲 Auto-filled price <strong>$${parsed}</strong> from clipboard.`);
+          return true;
+        }
+      } catch (err) {
+        // Clipboard permission denied or not focused yet — no noise needed when silent
+      }
+      if (!silent && statusEl) {
+        statusEl.textContent = "Copy the price on WM.com — when you return here, it will auto-fill if clipboard access is allowed.";
+      }
+      return false;
+    }
+
     function openWmPriceLookup(rawSku) {
       const sku = String(rawSku || "").trim();
       if (!sku) {
@@ -7607,6 +7665,47 @@ function doPost(e) {
       const url = "https://www.westmarine.com/search?q=" + encodeURIComponent(sku);
       window.open(url, "_blank", "noopener,noreferrer");
     }
+
+    async function handleAutoCheckWmPrice(skuInputId, priceInputId, descInputId, statusElId) {
+      const skuEl = document.getElementById(skuInputId);
+      const sku = skuEl ? String(skuEl.value || "").trim() : "";
+      if (!sku) {
+        showAppToast("⚠️ Enter a SKU number first to look it up on WestMarine.com.", true);
+        return;
+      }
+
+      // First check if the user already copied a price before clicking
+      const filledImmediately = await tryAutoFillPriceFromClipboard(priceInputId, statusElId, true);
+      if (filledImmediately) return;
+
+      _pendingWmLookupTarget = {
+        sku: sku,
+        priceInputId: priceInputId,
+        descInputId: descInputId,
+        statusElId: statusElId,
+        openedAt: Date.now()
+      };
+
+      const statusEl = statusElId ? document.getElementById(statusElId) : null;
+      if (statusEl) {
+        statusEl.textContent = `Opened WM.com for SKU ${sku} — copy price there and return to auto-fill.`;
+      }
+      openWmPriceLookup(sku);
+    }
+
+    // When returning from the WM.com tab, check clipboard once for a newly copied price
+    document.addEventListener("visibilitychange", async () => {
+      if (document.visibilityState !== "visible" || !_pendingWmLookupTarget) return;
+      const target = _pendingWmLookupTarget;
+      if (Date.now() - target.openedAt > 5 * 60 * 1000) {
+        _pendingWmLookupTarget = null;
+        return;
+      }
+      const filled = await tryAutoFillPriceFromClipboard(target.priceInputId, target.statusElId, false);
+      if (filled) {
+        _pendingWmLookupTarget = null;
+      }
+    });
 
     function openConfirmModalForSku(rawSku, qty = 1, overrideDesc = null, overridePrice = null) {
       const sku = String(rawSku).trim();
