@@ -7657,7 +7657,7 @@ function doPost(e) {
       return false;
     }
 
-    function openWmPriceLookup(rawSku) {
+    async function openWmPriceLookup(rawSku) {
       const sku = String(rawSku || "").trim();
       if (!sku) {
         showAppToast("⚠️ Enter a SKU number first to look it up on WestMarine.com.", true);
@@ -7673,6 +7673,40 @@ function doPost(e) {
       const url = "https://www.westmarine.com/search?q=" + encodeURIComponent(sku);
       window.open(url, "_blank", "noopener,noreferrer");
     }
+
+    // =========================================================================
+    // 4. WM Lookup - Auto-fill with Price Save & Cloud Sync on Tab Return
+    // =========================================================================
+
+    // When returning from the WM.com tab, check clipboard once for a newly copied price
+    document.addEventListener("visibilitychange", async () => {
+      if (document.visibilityState !== "visible" || !_pendingWmLookupTarget) return;
+      const target = _pendingWmLookupTarget;
+      if (Date.now() - target.openedAt > 5 * 60 * 1000) {
+        _pendingWmLookupTarget = null;
+        return;
+      }
+
+      // Step 1: Try to auto-fill price from clipboard
+      const filled = await tryAutoFillPriceFromClipboard(target.priceInputId, target.statusElId, false);
+      if (!filled) {
+        // Fallback: prompt user to manually enter/confirm the price
+        await pasteOrPromptPriceIntoInput(target.priceInputId, target.statusElId);
+      }
+
+      // Step 2: Save the filled price to USER_OVERRIDES and push to Cloud backend
+      const priceEl = document.getElementById(target.priceInputId);
+      if (priceEl && priceEl.value) {
+        const priceVal = parseFloat(priceEl.value);
+        const descEl = document.getElementById("confDesc");
+        const desc = descEl ? descEl.value.trim() : "";
+
+        // Save to local overrides first
+        saveUserOverride(target.sku, desc, isNaN(priceVal) ? 0 : priceVal, true);
+
+        _pendingWmLookupTarget = null;
+      }
+    });
 
     async function pasteOrPromptPriceIntoInput(priceInputId, statusElId) {
       const priceEl = document.getElementById(priceInputId);
