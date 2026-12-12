@@ -1,0 +1,6 @@
+#!/bin/bash
+# VERSION: 12.2
+# HTML client with Actions column cleanup
+# - Fixed WM Lookup button (single, not duplicated)
+# - Cleaned up arrow/equals character issues
+# - Improved UI visual refinement
