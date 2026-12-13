@@ -26,7 +26,7 @@
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
     body { margin: 0; padding: clamp(8px, 1.4vw, 18px); background: #eef2f6; color: #0f172a; }
 
-    /* Top View Navigation Bar â€” dynamically matches active view width */
+    /* Top View Navigation Bar —” dynamically matches active view width */
     .top-nav-bar {
       width: 100%;
       max-width: 1060px;
@@ -889,7 +889,7 @@
       max-width: 138px;
       width: 100%;
     }
-    /* Compact 2-column action button grid â€” prevents horizontal scrollbar on all monitors */
+    /* Compact 2-column action button grid —” prevents horizontal scrollbar on all monitors */
     .tracker-actions-cell {
       width: 158px;
       min-width: 148px;
@@ -1482,15 +1482,15 @@
         <div class="store-picker-wrap">
           <label for="intakeStoreSelect">ðŸ¬ Store #:</label>
           <select id="intakeStoreSelect" onchange="userManuallyPickedStoreThisSession=true; onIntakeStoreSelectChange()">
-            <option value="16">#16 â€” San Diego, CA</option>
-            <option value="41">#41 â€” Annapolis, MD</option>
-            <option value="564">#564 â€” Kemah, TX</option>
-            <option value="1246">#1246 â€” Middletown/Newport, RI</option>
-            <option value="1283">#1283 â€” Newport Beach, CA</option>
-            <option value="1292">#1292 â€” Fort Lauderdale, FL</option>
-            <option value="1299" selected>#1299 â€” Sausalito, CA</option>
-            <option value="1333">#1333 â€” Seattle, WA</option>
-            <option value="PROD">PROD â€” Rock Hill Production Facility, SC</option>
+            <option value="16">#16 —” San Diego, CA</option>
+            <option value="41">#41 —” Annapolis, MD</option>
+            <option value="564">#564 —” Kemah, TX</option>
+            <option value="1246">#1246 —” Middletown/Newport, RI</option>
+            <option value="1283">#1283 —” Newport Beach, CA</option>
+            <option value="1292">#1292 —” Fort Lauderdale, FL</option>
+            <option value="1299" selected>#1299 —” Sausalito, CA</option>
+            <option value="1333">#1333 —” Seattle, WA</option>
+            <option value="PROD">PROD —” Rock Hill Production Facility, SC</option>
           </select>
         </div>
       </div>
@@ -1660,7 +1660,7 @@
               <option value="New Intake" selected>â˜… New Intake</option>
               <option value="Quote - 30 Day">â—† Quote - 30 Day</option>
               <option value="Open for Bid">ðŸ“¢ Open for Bid</option>
-              <option value="In Queue">â–¸ In Queue</option>
+              <option value="In Queue">Queue In Queue</option>
               <option value="Waiting on Parts">â—” Waiting on Parts</option>
               <option value="In Progress">â— In Progress</option>
             </select>
@@ -1715,7 +1715,7 @@
   <div id="formViewContainer">
     <div class="app-controls" id="appControlsBox">
       <div class="app-controls-header">
-        <h3 id="controlHeaderTitle">âš“ West Marine Sausalito #1299 â€” Rigging Service</h3>
+        <h3 id="controlHeaderTitle">âš“ West Marine Sausalito #1299 —” Rigging Service</h3>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <!-- Mode Toggle: Order vs Quote -->
           <div class="mode-switch-group" title="Switch between Standard Order and 30-Day Quote Mode">
@@ -1726,15 +1726,15 @@
           <div class="store-picker-wrap">
             <label for="storeSelect">ðŸ¬ Store #:</label>
             <select id="storeSelect" onchange="userManuallyPickedStoreThisSession=true; onStoreSelectionChange()">
-              <option value="16">#16 â€” San Diego, CA</option>
-              <option value="41">#41 â€” Annapolis, MD</option>
-              <option value="564">#564 â€” Kemah, TX</option>
-              <option value="1246">#1246 â€” Middletown/Newport, RI</option>
-              <option value="1283">#1283 â€” Newport Beach, CA</option>
-              <option value="1292">#1292 â€” Fort Lauderdale, FL</option>
-              <option value="1299" selected>#1299 â€” Sausalito, CA</option>
-              <option value="1333">#1333 â€” Seattle, WA</option>
-            <option value="PROD">PROD â€” Rock Hill Production Facility, SC</option>
+              <option value="16">#16 —” San Diego, CA</option>
+              <option value="41">#41 —” Annapolis, MD</option>
+              <option value="564">#564 —” Kemah, TX</option>
+              <option value="1246">#1246 —” Middletown/Newport, RI</option>
+              <option value="1283">#1283 —” Newport Beach, CA</option>
+              <option value="1292">#1292 —” Fort Lauderdale, FL</option>
+              <option value="1299" selected>#1299 —” Sausalito, CA</option>
+              <option value="1333">#1333 —” Seattle, WA</option>
+            <option value="PROD">PROD —” Rock Hill Production Facility, SC</option>
             </select>
           </div>
           <span class="badge" id="dbStatusBadge">9,491 SKUs Ready</span>
@@ -1745,7 +1745,7 @@
       <div class="load-intake-bar">
         <label for="loadLocationIntakeSelect" id="loadLocationIntakeLabel">ðŸ“‚ Load Intaked Job (#1299):</label>
         <select id="loadLocationIntakeSelect" onchange="onSelectLocationIntakeJob()">
-          <option value="">â€” Select a previously intaked job for this location â€”</option>
+          <option value="">—” Select a previously intaked job for this location —”</option>
         </select>
         <button type="button" class="teal" style="padding:7px 11px; font-size:12px;" onclick="syncJobsFromCloud(true)" title="Refresh list from Google Sheet">ðŸ”„</button>
       </div>
@@ -1757,7 +1757,7 @@
           <span id="editingJobCustLabel" style="margin-left:8px; color:#475569;"></span>
         </div>
         <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-          <a id="editingJobPdfLink" href="#" target="_blank" rel="noopener" class="btn-label success" style="display:none; padding:6px 10px; font-size:12px;">ðŸ“„ View Archived Bill PDF</a>
+          <a id="editingJobPdfLink" href="#" target="_blank" rel="noopener" class="btn-label success" style="display:none; padding:6px 10px; font-size:12px;">📄 View Archived Bill PDF</a>
           <button type="button" class="warning" id="btnConvertQuoteToOrder" style="display:none; padding:6px 10px; font-size:12px;" onclick="convertCurrentQuoteToOrder()">ðŸ”„ Convert Quote to Order</button>
           <button type="button" class="secondary" style="padding:6px 10px; font-size:12px;" onclick="startNewBlankJob()">+ New Blank Form</button>
         </div>
@@ -1800,11 +1800,11 @@
               <option value="New Intake">â˜… New Intake</option>
               <option value="Quote - 30 Day">â—† Quote - 30 Day</option>
               <option value="Open for Bid">ðŸ“¢ Open for Bid</option>
-              <option value="In Queue">â–¸ In Queue</option>
+              <option value="In Queue">Queue In Queue</option>
               <option value="Waiting on Parts">â—” Waiting on Parts</option>
               <option value="In Progress">â— In Progress</option>
               <option value="Ready for Pickup">âœ“ Ready for Pickup</option>
-              <option value="Completed">â–  Completed</option>
+              <option value="Completed">Completed Completed</option>
             </select>
           </span>
         </div>
@@ -1813,12 +1813,12 @@
           <button type="button" class="teal" onclick="saveCurrentJobToTracker()"><span data-title-emoji="Save to Job Tracker">ðŸ’¾</span> Save Job</button>
           <button type="button" class="magenta" onclick="startPutCurrentFormOutForBid()" title="Manager PIN required: Send this job out for bid to selected or all West Marine rigging shops">ðŸ“¢ Put Out for Bid</button>
           <div class="action-dropdown-wrap">
-            <button type="button" class="success" onclick="toggleToolbarMenu('pdfFinishMenu', event)"><span data-title-emoji="Preview / Print PDF">ðŸ“„</span> PDF &amp; Finish â–¾</button>
+            <button type="button" class="success" onclick="toggleToolbarMenu('pdfFinishMenu', event)"><span data-title-emoji="Preview / Print PDF">📄</span> PDF &amp; Finish â–¾</button>
             <div id="pdfFinishMenu" class="action-dropdown-menu">
               <button type="button" class="action-dropdown-item item-amber" onclick="closeAllToolbarMenus(); openSinglePageQuotePdfModal();"><span data-title-emoji="1-Page Quote PDF">ðŸ“‘</span> 1-Page Customer Quote PDF</button>
-              <button type="button" class="action-dropdown-item" onclick="closeAllToolbarMenus(); openPdfSaveModal();"><span data-title-emoji="Preview / Print PDF">ðŸ“„</span> Preview / Print 3-Page Packet</button>
+              <button type="button" class="action-dropdown-item" onclick="closeAllToolbarMenus(); openPdfSaveModal();"><span data-title-emoji="Preview / Print PDF">📄</span> Preview / Print 3-Page Packet</button>
               <div class="action-dropdown-divider"></div>
-              <button type="button" class="action-dropdown-item item-success" id="btnReadyPickupPrint" onclick="closeAllToolbarMenus(); markReadyForPickupAndPrintPdf();"><span data-title-emoji="Ready for Pickup / Print PDF">âœ…</span> Ready for Pickup &amp; Print PDF</button>
+              <button type="button" class="action-dropdown-item item-success" id="btnReadyPickupPrint" onclick="closeAllToolbarMenus(); markReadyForPickupAndPrintPdf();"><span data-title-emoji="Ready for Pickup / Print PDF">✅</span> Ready for Pickup &amp; Print PDF</button>
               <button type="button" class="action-dropdown-item item-teal" onclick="closeAllToolbarMenus(); completeCurrentOrderAndArchivePdf();"><span data-title-emoji="Mark Completed & Archive PDF">ðŸ</span> Mark Completed &amp; Archive PDF</button>
             </div>
           </div>
@@ -1847,13 +1847,13 @@
 
       <!-- QUOTE MODE BANNER (Visible when Quote Mode is selected) -->
       <div class="quote-mode-banner" id="quoteModeBanner">
-        ðŸ“‹ QUOTE ONLY â€” <span id="quoteBannerMainText">THIS QUOTE IS GOOD ONLY FOR 30 DAYS FROM DATE OF ISSUE</span> (<span id="quoteValidUntilSpan"></span>).<br>
+        ðŸ“‹ QUOTE ONLY —” <span id="quoteBannerMainText">THIS QUOTE IS GOOD ONLY FOR 30 DAYS FROM DATE OF ISSUE</span> (<span id="quoteValidUntilSpan"></span>).<br>
         <span id="quoteBannerTaxSpan" style="font-size:11.5px; font-weight:normal;">Applicable sales tax is NOT included in the stated price and will be added at checkout.</span>
       </div>
 
       <!-- PRO ACCOUNT PRICING NOTICE (Screen Only) -->
       <div class="pro-pricing-banner no-print" id="proPricingActiveBanner">
-        ⭐ PRO ACCOUNT PRICING ACTIVE â€” Any price edits on this form apply to this order ONLY and will NOT overwrite retail SKU catalog pricing.
+        ⭐ PRO ACCOUNT PRICING ACTIVE —” Any price edits on this form apply to this order ONLY and will NOT overwrite retail SKU catalog pricing.
       </div>
 
       <!-- Top Row: Order/Quote, Order Date, Completed Date, Receiving Associate, Order Completed By -->
@@ -1928,7 +1928,7 @@
       </div>
       <div class="order-info-split">
         <div class="notes-area">
-          <label>Description (all information required to complete build â€” SKUs, measurements, specs):</label>
+          <label>Description (all information required to complete build —” SKUs, measurements, specs):</label>
           <textarea id="metaOrderDescription" placeholder="e.g. 120' Warpspeed 3/8 Blue to shackle (provided) - Halyard..."></textarea>
         </div>
         <div class="notes-area">
@@ -1955,14 +1955,14 @@
         <tbody id="tableBody"></tbody>
         <tfoot>
           <tr>
-            <td colspan="4" class="total-label" id="totalRowLabel">Stated Total (Tax Not Included â€” Tax Will Be Added):</td>
+            <td colspan="4" class="total-label" id="totalRowLabel">Stated Total (Tax Not Included —” Tax Will Be Added):</td>
             <td class="total-val" id="grandTotal">$0.00</td>
           </tr>
         </tfoot>
       </table>
 
       </div>
-      <!-- Real-Time Swage Labor & Oval Press Validation Banner (Screen Only â€” Never Prints) -->
+      <!-- Real-Time Swage Labor & Oval Press Validation Banner (Screen Only —” Never Prints) -->
       <div id="swageValidationBanner" class="swage-alert-banner no-print"></div>
 
       <!-- Explicit Tax & Quote Terms Box -->
@@ -2021,7 +2021,7 @@
     <div class="tracker-board-card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
         <div>
-          <h3 style="margin:0; color:#003366; font-size:19px;"><span data-title-emoji="Live Job Tracker">ðŸ“‹</span> West Marine Rigging â€” Live Job Tracker Board</h3>
+          <h3 style="margin:0; color:#003366; font-size:19px;"><span data-title-emoji="Live Job Tracker">ðŸ“‹</span> West Marine Rigging —” Live Job Tracker Board</h3>
           <div style="font-size:12px; color:#64748b; margin-top:2px;" id="trackerLastSyncNote">
             Showing saved jobs. Configure <strong>â˜️ Multi-Device Sync</strong> to sync live between your phone and shop computer.
           </div>
@@ -2044,15 +2044,15 @@
       <div class="tracker-filter-bar">
         <select id="filterStoreSelect" onchange="onTrackerStoreFilterChange()">
           <option value="ALL">All Locations</option>
-          <option value="16">#16 â€” San Diego</option>
-          <option value="41">#41 â€” Annapolis</option>
-          <option value="564">#564 â€” Kemah</option>
-          <option value="1246">#1246 â€” Middletown/Newport</option>
-          <option value="1283">#1283 â€” Newport Beach</option>
-          <option value="1292">#1292 â€” Fort Lauderdale</option>
-          <option value="1299">#1299 â€” Sausalito</option>
-          <option value="1333">#1333 â€” Seattle</option>
-            <option value="PROD">PROD â€” Rock Hill Production Facility, SC</option>
+          <option value="16">#16 —” San Diego</option>
+          <option value="41">#41 —” Annapolis</option>
+          <option value="564">#564 —” Kemah</option>
+          <option value="1246">#1246 —” Middletown/Newport</option>
+          <option value="1283">#1283 —” Newport Beach</option>
+          <option value="1292">#1292 —” Fort Lauderdale</option>
+          <option value="1299">#1299 —” Sausalito</option>
+          <option value="1333">#1333 —” Seattle</option>
+            <option value="PROD">PROD —” Rock Hill Production Facility, SC</option>
         </select>
 
         <select id="filterTypeSelect" onchange="renderJobTrackerTable()">
@@ -2069,11 +2069,11 @@
           <option value="New Intake">â˜… New Intake</option>
           <option value="Quote - 30 Day">â—† Quote - 30 Day</option>
           <option value="Open for Bid">ðŸ“¢ Open for Bid</option>
-          <option value="In Queue">â–¸ In Queue</option>
+          <option value="In Queue">Queue In Queue</option>
           <option value="Waiting on Parts">â—” Waiting on Parts</option>
           <option value="In Progress">â— In Progress</option>
           <option value="Ready for Pickup">âœ“ Ready for Pickup</option>
-          <option value="Completed">â–  Completed</option>
+          <option value="Completed">Completed Completed</option>
         </select>
 
         <select id="sortTrackerSelect" onchange="onTrackerSortChange()" title="Sort Job Tracker">
@@ -2095,11 +2095,11 @@
         <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
           <strong>⏱️ Wait Highlight:</strong>
           <span><span class="age-swatch" id="legendSwatchFresh" style="background:#f0fdf4;"></span><span id="legendTextFresh">Fresh (&lt; 3d)</span></span>
-          <span><span class="age-swatch" id="legendSwatchWarn" style="background:#fef9c3;"></span><span id="legendTextWarn">Aging (3â€“6d)</span></span>
+          <span><span class="age-swatch" id="legendSwatchWarn" style="background:#fef9c3;"></span><span id="legendTextWarn">Aging (3—“6d)</span></span>
           <span><span class="age-swatch" id="legendSwatchUrgent" style="background:#fee2e2;"></span><span id="legendTextUrgent">Overdue (7d+)</span></span>
         </div>
         <div style="display:flex; gap:8px; align-items:center;">
-          <span style="font-size:11.5px; color:#64748b;">ðŸ’¡ Drag <strong>â˜°</strong> (or tap â–²/â–¼) to reorder</span>
+          <span style="font-size:11.5px; color:#64748b;">ðŸ’¡ Drag <strong>â˜°</strong> (or tap ↑/↓) to reorder</span>
           <button type="button" class="secondary" style="padding:4px 8px; font-size:11px;" onclick="openAgeHighlightModal()">âœŽ Edit Colors &amp; Days</button>
         </div>
       </div>
@@ -2178,8 +2178,8 @@
       </div>
 
       <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; margin-bottom:14px; font-size:12.5px;">
-        <div id="agePreviewFresh" style="padding:8px 12px; font-weight:bold; border-bottom:1px solid #e2e8f0;">ðŸŸ¢ Fresh Job Preview (0â€“2 days waiting)</div>
-        <div id="agePreviewWarn" style="padding:8px 12px; font-weight:bold; border-bottom:1px solid #e2e8f0;">ðŸŸ¡ Aging Job Preview (3â€“6 days waiting)</div>
+        <div id="agePreviewFresh" style="padding:8px 12px; font-weight:bold; border-bottom:1px solid #e2e8f0;">ðŸŸ¢ Fresh Job Preview (0—“2 days waiting)</div>
+        <div id="agePreviewWarn" style="padding:8px 12px; font-weight:bold; border-bottom:1px solid #e2e8f0;">ðŸŸ¡ Aging Job Preview (3—“6 days waiting)</div>
         <div id="agePreviewUrgent" style="padding:8px 12px; font-weight:bold;">ðŸ”´ Overdue Job Preview (7+ days waiting)</div>
       </div>
 
@@ -2205,7 +2205,7 @@
       <div class="form-group">
         <label>Sync Provider Type:</label>
         <select id="syncProviderSelect" onchange="onSyncProviderChange()">
-          <option value="GAS">Google Sheets Web App (Google Apps Script â€” Recommended)</option>
+          <option value="GAS">Google Sheets Web App (Google Apps Script —” Recommended)</option>
           <option value="FIREBASE">Firebase Realtime Database URL (Instant REST Sync)</option>
         </select>
       </div>
@@ -2225,7 +2225,7 @@
           <li><strong>Click Save (ðŸ’¾) BEFORE Deploy:</strong> In Apps Script, press <code>Ctrl+S</code> (or click ðŸ’¾) <em>before</em> clicking <strong>Deploy &rarr; New deployment</strong>. If you edit the code later, you must click <strong>Deploy &rarr; New deployment</strong> to generate a live build.</li>
           <li><strong>Set "Who has access" to <code>Anyone</code>:</strong> Do <em>not</em> select "Only myself" or "Anyone with a Google Account" (those redirect to a Google login screen and cause <code>Failed to fetch</code>).</li>
           <li><strong>Authorize Access:</strong> When deploying, click <strong>Authorize access</strong> &rarr; select your account &rarr; click <strong>Advanced</strong> &rarr; click <strong>Go to Untitled project (unsafe)</strong> &rarr; click <strong>Allow</strong>.</li>
-          <li><strong>Use a Personal Gmail Account:</strong> Corporate/work Google accounts often block external Web Apps. Click <strong>ðŸ” Test URL in Tab</strong> aboveâ€”if your URL is working, the tab will display <code>{"jobs":[]}</code>.</li>
+          <li><strong>Use a Personal Gmail Account:</strong> Corporate/work Google accounts often block external Web Apps. Click <strong>ðŸ” Test URL in Tab</strong> above—”if your URL is working, the tab will display <code>{"jobs":[]}</code>.</li>
         </ol>
       </div>
 
@@ -2242,17 +2242,17 @@
           <li>Click <strong>Deploy</strong>, authorize access, copy the <strong>Web app URL</strong> (ending in <code>/exec</code>), and paste it above!</li>
         </ol>
         <pre class="code-block" id="gasScriptCodeBlock">// ============================================================================
-// WEST MARINE RIGGING SERVICE â€” FULL SHEET-DRIVEN CONFIG, LIVE SYNC, BIDDING, SPLIT ASSIGNMENTS & PDF ARCHIVE (v11.2)
+// WEST MARINE RIGGING SERVICE —” FULL SHEET-DRIVEN CONFIG, LIVE SYNC, BIDDING, SPLIT ASSIGNMENTS & PDF ARCHIVE (v11.2)
 // Connects your Web App bi-directionally with all 8 Google Sheet tabs + Google Drive PDFs:
-//   1. "Dashboard"           â€” Shop-Specific Spotlight + All-Shops Network Overview
-//   2. "Current Jobs"        â€” Interactive Filter & Multi-Sort Active Jobs Board + Bill PDF links
-//   3. "Completed Jobs"      â€” Interactive Filter & Multi-Sort Completed Archive + Bill PDF links
-//   4. "Locations"           â€” All 8 Retail Shops + Rock Hill Production Facility + Per-Shop Staff/Marinas
-//   5. "SKU Catalog"         â€” Shared SKU list & live synced prices
-//   6. "Labor & Splice SKUs" â€” Editable Labor/Splice catalog & allowance rules
-//   7. "App Settings"        â€” Fallback chips, Statuses, Terms & Wait-Time Highlight Colors/Days
-//   8. "Master Data"         â€” 25-column Sync Database (Col V Days Elapsed; Col X RawJSON; Col Y Bill PDF URL)
-//   + Google Drive Folder    â€” "West Marine Rigging â€” Bill PDFs" (auto-organized by Store #)
+//   1. "Dashboard"           —” Shop-Specific Spotlight + All-Shops Network Overview
+//   2. "Current Jobs"        —” Interactive Filter & Multi-Sort Active Jobs Board + Bill PDF links
+//   3. "Completed Jobs"      —” Interactive Filter & Multi-Sort Completed Archive + Bill PDF links
+//   4. "Locations"           —” All 8 Retail Shops + Rock Hill Production Facility + Per-Shop Staff/Marinas
+//   5. "SKU Catalog"         —” Shared SKU list & live synced prices
+//   6. "Labor & Splice SKUs" —” Editable Labor/Splice catalog & allowance rules
+//   7. "App Settings"        —” Fallback chips, Statuses, Terms & Wait-Time Highlight Colors/Days
+//   8. "Master Data"         —” 25-column Sync Database (Col V Days Elapsed; Col X RawJSON; Col Y Bill PDF URL)
+//   + Google Drive Folder    —” "West Marine Rigging —” Bill PDFs" (auto-organized by Store #)
 // ============================================================================
 
 // v11.2 - Jan 2024: Initial release with multi-device sync, live job tracking, and bill PDF archive
@@ -2354,7 +2354,7 @@ function parseSheetDateValue(dateStr) {
 // GOOGLE DRIVE FINISHED BILL PDF ARCHIVER
 // ============================================================================
 function getOrCreatePdfArchiveFolder(storeCode) {
-  var rootFolderName = "West Marine Rigging â€” Bill PDFs";
+  var rootFolderName = "West Marine Rigging —” Bill PDFs";
   var parentFolder = null;
   try {
     var ssFile = DriveApp.getFileById(SpreadsheetApp.getActiveSpreadsheet().getId());
@@ -2459,12 +2459,12 @@ function formatContactPref(job) {
   if (job.prefCall) prefs.push("Call");
   if (job.prefText) prefs.push("Text");
   if (job.prefEmail) prefs.push("Email");
-  return prefs.length > 0 ? prefs.join(", ") : "â€”";
+  return prefs.length > 0 ? prefs.join(", ") : "—”";
 }
 
 function formatLineItemsSummary(job) {
   var items = job.lineItems || [];
-  if (items.length === 0) return "â€” (Initial Intake / No SKUs yet)";
+  if (items.length === 0) return "—” (Initial Intake / No SKUs yet)";
   var lines = [];
   for (var i = 0; i < items.length; i++) {
     var it = items[i];
@@ -2514,7 +2514,7 @@ function formatSampleAndNotes(job) {
       parts.push("Add'l: " + cleanAdd);
     }
   }
-  return parts.length > 0 ? parts.join("\n") : "â€”";
+  return parts.length > 0 ? parts.join("\n") : "—”";
 }
 
 function formatFriendlyTimestamp(isoStr) {
@@ -3213,7 +3213,7 @@ function doPost(e) {
         <button type="button" class="danger" onclick="disconnectCloudSync()">Disconnect Cloud URL</button>
         <div style="display:flex; gap:8px;">
           <button type="button" class="secondary" onclick="document.getElementById('cloudSetupModal').style.display='none'">Close</button>
-          <button type="button" class="success" onclick="saveCloudSyncSettings()">âœ… Save &amp; Test Sync</button>
+          <button type="button" class="success" onclick="saveCloudSyncSettings()">✅ Save &amp; Test Sync</button>
         </div>
       </div>
     </div>
@@ -3336,7 +3336,7 @@ function doPost(e) {
 
       <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:12px;">
         <button type="button" class="secondary" onclick="document.getElementById('quickCustomerModal').style.display='none'">Cancel</button>
-        <button type="button" class="success" onclick="saveQuickCustomerModal()">âœ… Apply to Form</button>
+        <button type="button" class="success" onclick="saveQuickCustomerModal()">✅ Apply to Form</button>
       </div>
     </div>
   </div>
@@ -3427,8 +3427,8 @@ function doPost(e) {
         <div class="form-group">
           <label>4. Eye Size Type:</label>
           <select id="swEyeModeSelect" onchange="recalcSpliceWizard()">
-            <option value="SMALL_STD" selected>Standard / Small Eye (6" or less â€” +0' extra)</option>
-            <option value="LARGE_EYE">Large Eye (Over 6" â€” adds full feet)</option>
+            <option value="SMALL_STD" selected>Standard / Small Eye (6" or less —” +0' extra)</option>
+            <option value="LARGE_EYE">Large Eye (Over 6" —” adds full feet)</option>
           </select>
         </div>
         <div class="form-group" id="swEyeLengthGroup" style="display:none;">
@@ -3463,7 +3463,7 @@ function doPost(e) {
 
       <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:12px; flex-wrap:wrap;">
         <button type="button" class="secondary" onclick="skipCurrentSplicePrompt()">Skip This Splice</button>
-        <button type="button" class="success" id="swConfirmBtn" onclick="applyCurrentSpliceAllowance()">âœ… Add +2' to Line &amp; Continue</button>
+        <button type="button" class="success" id="swConfirmBtn" onclick="applyCurrentSpliceAllowance()">✅ Add +2' to Line &amp; Continue</button>
       </div>
     </div>
   </div>
@@ -3477,7 +3477,7 @@ function doPost(e) {
         <h3 style="margin:0; color:#0f766e;"><span data-title-emoji="Quick Rope Build">ðŸª¢</span> Quick Rope Build</h3>
         <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
           <span class="badge" style="background:#f0fdfa; color:#0f766e; border:1px solid #99f6e4; font-size:11px;">âš™️ Types synced from Sheet App Settings</span>
-          <span class="badge" id="qrbProBadge" style="display:none; background:#dbeafe; color:#1e40af;">⭐ Pro Mode â€” Catalog Prices Protected</span>
+          <span class="badge" id="qrbProBadge" style="display:none; background:#dbeafe; color:#1e40af;">⭐ Pro Mode —” Catalog Prices Protected</span>
         </div>
       </div>
 
@@ -3513,7 +3513,7 @@ function doPost(e) {
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <div>
               <span style="font-size:11px; color:#065f46; font-weight:bold; text-transform:uppercase;">Matched Rope SKU:</span><br>
-              <strong id="qrbMatchedSkuText" style="color:#003366; font-size:13.5px;">â€”</strong>
+              <strong id="qrbMatchedSkuText" style="color:#003366; font-size:13.5px;">—”</strong>
               <span id="qrbMatchedDescText" style="color:#1e293b; margin-left:6px;"></span>
             </div>
             <div style="display:flex; align-items:center; gap:6px;">
@@ -3597,7 +3597,7 @@ function doPost(e) {
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div>
                 <span style="font-size:11px; color:#92400e; font-weight:bold; text-transform:uppercase;">Matched Chain SKU:</span><br>
-                <strong id="qrbMatchedChainSkuText" style="color:#003366; font-size:13px;">â€”</strong>
+                <strong id="qrbMatchedChainSkuText" style="color:#003366; font-size:13px;">—”</strong>
                 <span id="qrbMatchedChainDescText" style="color:#1e293b; margin-left:6px;"></span>
               </div>
               <div style="display:flex; align-items:center; gap:6px;">
@@ -3619,7 +3619,7 @@ function doPost(e) {
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="secondary" onclick="document.getElementById('quickRopeBuildModal').style.display='none'">Cancel</button>
           <button type="button" class="warning" onclick="applyQuickRopeBuildToForm(true)">+ Add &amp; Build Another</button>
-          <button type="button" class="success" onclick="applyQuickRopeBuildToForm(false)">âœ… Add Rope Build to Form</button>
+          <button type="button" class="success" onclick="applyQuickRopeBuildToForm(false)">✅ Add Rope Build to Form</button>
         </div>
       </div>
     </div>
@@ -3634,7 +3634,7 @@ function doPost(e) {
         <h3 style="margin:0; color:#312e81;"><span data-title-emoji="Quick Wire Build">â›“️</span> Quick Wire Build</h3>
         <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
           <span class="badge" style="background:#eef2ff; color:#312e81; border:1px solid #c7d2fe; font-size:11px;">âš™️ Types synced from Sheet App Settings</span>
-          <span class="badge" id="qwbProBadge" style="display:none; background:#dbeafe; color:#1e40af;">⭐ Pro Mode â€” Catalog Prices Protected</span>
+          <span class="badge" id="qwbProBadge" style="display:none; background:#dbeafe; color:#1e40af;">⭐ Pro Mode —” Catalog Prices Protected</span>
         </div>
       </div>
 
@@ -3670,7 +3670,7 @@ function doPost(e) {
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <div>
               <span style="font-size:11px; color:#065f46; font-weight:bold; text-transform:uppercase;">Matched Wire SKU:</span><br>
-              <strong id="qwbMatchedWireSkuText" style="color:#003366; font-size:13.5px;">â€”</strong>
+              <strong id="qwbMatchedWireSkuText" style="color:#003366; font-size:13.5px;">—”</strong>
               <span id="qwbMatchedWireDescText" style="color:#1e293b; margin-left:6px;"></span>
             </div>
             <div style="display:flex; align-items:center; gap:6px;">
@@ -3718,7 +3718,7 @@ function doPost(e) {
             </div>
             <div class="form-group" style="margin-bottom:5px;">
               <select id="qwbEnd1Type" onchange="qwbOnFittingTypeChange(1)">
-                <option value="NONE">â€” None / Bare End â€”</option>
+                <option value="NONE">—” None / Bare End —”</option>
                 <option value="MARINE_EYE" selected>Marine Eye</option>
                 <option value="TURNBUCKLE">Turnbuckle</option>
                 <option value="AIRCRAFT_EYE">Aircraft Eye</option>
@@ -3753,7 +3753,7 @@ function doPost(e) {
             </div>
             <div class="form-group" style="margin-bottom:5px;">
               <select id="qwbEnd2Type" onchange="qwbOnFittingTypeChange(2)">
-                <option value="NONE">â€” None / Bare End â€”</option>
+                <option value="NONE">—” None / Bare End —”</option>
                 <option value="MARINE_EYE">Marine Eye</option>
                 <option value="TURNBUCKLE" selected>Turnbuckle</option>
                 <option value="AIRCRAFT_EYE">Aircraft Eye</option>
@@ -3787,10 +3787,10 @@ function doPost(e) {
           <div class="form-group" style="margin-bottom:0;">
             <label>Swage Labor SKU (Auto-matched to wire size):</label>
             <select id="qwbSwageLaborSku" onchange="qwbOnSwageLaborChange()">
-              <option value="145419">145419 â€” SMALL SWAGE 1/16 - 3/16</option>
-              <option value="145427">145427 â€” MED SWAGE 7/32 - 9/32</option>
-              <option value="145435">145435 â€” LG SWAGE 5/16 - 1/2</option>
-              <option value="158198">158198 â€” OVAL PRESS 1/16 - 3/8 (+1' wire/press)</option>
+              <option value="145419">145419 —” SMALL SWAGE 1/16 - 3/16</option>
+              <option value="145427">145427 —” MED SWAGE 7/32 - 9/32</option>
+              <option value="145435">145435 —” LG SWAGE 5/16 - 1/2</option>
+              <option value="158198">158198 —” OVAL PRESS 1/16 - 3/8 (+1' wire/press)</option>
               <option value="NONE">None (Mechanical / Swageless / No Labor)</option>
             </select>
           </div>
@@ -3815,7 +3815,7 @@ function doPost(e) {
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="secondary" onclick="document.getElementById('quickWireBuildModal').style.display='none'">Cancel</button>
           <button type="button" class="warning" onclick="applyQuickWireBuildToForm(true)">+ Add &amp; Build Another</button>
-          <button type="button" class="success" onclick="applyQuickWireBuildToForm(false)">âœ… Add Wire Build to Form</button>
+          <button type="button" class="success" onclick="applyQuickWireBuildToForm(false)">✅ Add Wire Build to Form</button>
         </div>
       </div>
     </div>
@@ -3856,14 +3856,14 @@ function doPost(e) {
   <!-- SINGLE-SCAN CONFIRMATION & PRICE PROMPT MODAL -->
   <div id="confirmModal" class="modal-overlay">
     <div class="modal-content">
-      <h3>âœ… Confirm Item &amp; Price</h3>
+      <h3>✅ Confirm Item &amp; Price</h3>
       <p id="confSourceNote" style="font-size:12px; color:#137333; margin-top:-6px; margin-bottom:12px; font-weight:bold;"></p>
       <div class="form-group">
         <label>SKU Number:</label>
         <input type="text" id="confSku">
       </div>
       <div class="form-group">
-        <label id="confDescLabel">Description (Editable â€” Auto-saves to Catalog):</label>
+        <label id="confDescLabel">Description (Editable —” Auto-saves to Catalog):</label>
         <input type="text" id="confDesc" placeholder="Enter description...">
       </div>
       <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
@@ -3872,7 +3872,7 @@ function doPost(e) {
           <input type="number" id="confQty" value="1" min="0.01" step="any">
         </div>
         <div class="form-group">
-          <label id="confPriceLabel">Cost Ea. ($) â€” Saved for future:</label>
+          <label id="confPriceLabel">Cost Ea. ($) —” Saved for future:</label>
           <div style="display:flex; gap:6px; align-items:center;">
             <input type="text" inputmode="decimal" id="confPrice" placeholder="0.00 or paste $XX.XX" style="flex:1;" oninput="sanitizePriceInput(this)">
             <button type="button" class="teal" style="padding:8px 10px; font-size:12px; white-space:nowrap;" onclick="handleAutoCheckWmPrice('confSku', 'confPrice', 'confDesc', 'confLookupStatus')" title="Opens WestMarine.com for this SKU & auto-fills from clipboard when you return">ðŸ” Auto-Check WM.com</button>
@@ -3887,7 +3887,7 @@ function doPost(e) {
       <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; margin-top:12px;">
         <button type="button" class="secondary" onclick="closeConfirmModal()">Cancel</button>
         <button type="button" class="warning" onclick="confirmItemAndScanNext()">+ Add &amp; Scan Next</button>
-        <button type="button" class="success" onclick="confirmItemAndFinish()">âœ… Add to Form</button>
+        <button type="button" class="success" onclick="confirmItemAndFinish()">✅ Add to Form</button>
       </div>
     </div>
   </div>
@@ -3905,7 +3905,7 @@ function doPost(e) {
           <input type="text" id="dbEditDesc" placeholder="New Description..." style="flex:1; min-width:150px; padding:7px; font-size:13px; border:1px solid #bbb; border-radius:5px;">
           <input type="text" inputmode="decimal" id="dbEditPrice" placeholder="Price ($)" style="width:102px; padding:7px; font-size:13px; border:1px solid #bbb; border-radius:5px;" oninput="sanitizePriceInput(this)">
           <select id="dbEditBuildType" style="width:165px; padding:7px; font-size:12.5px; border:1px solid #bbb; border-radius:5px; background:#fff;" title="Assign Rope/Wire/Fitting/Chain Type (syncs to Col E)">
-            <option value="">â€” Auto Build Type â€”</option>
+            <option value="">—” Auto Build Type —”</option>
           </select>
           <button type="button" class="teal" style="padding:7px 10px; font-size:12px; white-space:nowrap;" onclick="handleAutoCheckWmPrice('dbEditSku', 'dbEditPrice', 'dbEditDesc', 'dbLookupStatus')" title="Open WM.com, auto-fills price">ðŸ” Auto-WM</button>
           <span id="dbLookupStatus" style="font-size:11px; color:#0f766e;"></span>
@@ -3958,7 +3958,7 @@ function doPost(e) {
 <!-- PDF EXPORT MODAL -->
   <div id="pdfModal" class="modal-overlay">
     <div class="modal-content" style="text-align:center;">
-      <h3 id="pdfModalHeaderTitle">ðŸ“„ Save or Share Rigging Order / Quote</h3>
+      <h3 id="pdfModalHeaderTitle">📄 Save or Share Rigging Order / Quote</h3>
 
       <!-- Single-Page Quote vs Full 3-Page Shop Packet Switcher -->
       <div class="pdf-mode-toggle" role="group" aria-label="PDF Page Format">
@@ -4130,14 +4130,14 @@ function doPost(e) {
 
       <div class="form-group">
         <label for="incomingBidStoreNote">Your Store's Note / Turnaround Estimate (Optional):</label>
-        <input type="text" id="incomingBidStoreNote" placeholder="e.g. Can start tomorrow and finish by Thursday â€” or booked out 2 weeks...">
+        <input type="text" id="incomingBidStoreNote" placeholder="e.g. Can start tomorrow and finish by Thursday —” or booked out 2 weeks...">
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:12px;">
         <button type="button" class="secondary" onclick="snoozeIncomingBidModal()">⏳ Review Later</button>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="danger" id="btnIncomingBidReject" onclick="respondToIncomingBid('REJECT')">âŒ Reject / Pass</button>
-          <button type="button" class="success" id="btnIncomingBidAccept" onclick="respondToIncomingBid('ACCEPT')">âœ… Accept Job</button>
+          <button type="button" class="success" id="btnIncomingBidAccept" onclick="respondToIncomingBid('ACCEPT')">✅ Accept Job</button>
         </div>
       </div>
     </div>
@@ -4195,7 +4195,7 @@ function doPost(e) {
       </div>
 
       <div style="display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:8px; margin-top:12px;">
-        <button type="button" class="indigo" id="btnAckIncomingAssign" onclick="acknowledgeIncomingAssignment()">âœ… Acknowledge Assignment</button>
+        <button type="button" class="indigo" id="btnAckIncomingAssign" onclick="acknowledgeIncomingAssignment()">✅ Acknowledge Assignment</button>
       </div>
     </div>
   </div>
@@ -4221,17 +4221,17 @@ function doPost(e) {
       </div>
       <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
         <button type="button" class="secondary" onclick="document.getElementById('completeSplitModal').style.display='none'">Cancel</button>
-        <button type="button" class="success" id="btnConfirmSplitComplete" onclick="submitCompleteSplitBuild()">âœ… Mark My Build Completed</button>
+        <button type="button" class="success" id="btnConfirmSplitComplete" onclick="submitCompleteSplitBuild()">✅ Mark My Build Completed</button>
       </div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 11G: WAITING ON PARTS â€” PO # & TRACKING # PROMPT                -->
+  <!-- MODAL 11G: WAITING ON PARTS —” PO # & TRACKING # PROMPT                -->
   <!-- ===================================================================== -->
   <div id="waitingPartsModal" class="modal-overlay" style="z-index:1180;">
     <div class="modal-content" style="max-width:480px; border-top:5px solid #ea580c;">
-      <h3 style="color:#c2410c; margin-top:0;">⏳ Waiting on Parts â€” Add PO # / Tracking #</h3>
+      <h3 style="color:#c2410c; margin-top:0;">⏳ Waiting on Parts —” Add PO # / Tracking #</h3>
       <p id="waitingPartsSubtitle" style="font-size:12.5px; color:#475569; margin-top:-4px; margin-bottom:12px;">
         Record the PO number or tracking number so anyone checking the Live Job Tracker can see what we're waiting on.
       </p>
@@ -4245,7 +4245,7 @@ function doPost(e) {
       </div>
       <div class="form-group">
         <label for="wpNoteInput">Parts / Vendor / ETA Note:</label>
-        <input type="text" id="wpNoteInput" placeholder="e.g. 3/8 Warpspeed Blue from Rock Hill â€” ETA Friday">
+        <input type="text" id="wpNoteInput" placeholder="e.g. 3/8 Warpspeed Blue from Rock Hill —” ETA Friday">
       </div>
       <div style="display:flex; justify-content:space-between; gap:8px; margin-top:14px;">
         <button type="button" class="secondary" onclick="document.getElementById('waitingPartsModal').style.display='none'">Skip for Now</button>
@@ -4401,7 +4401,7 @@ function doPost(e) {
       const store = getActiveStore();
       const validDays = parseInt(APP_SETTINGS.QUOTE_VALID_DAYS, 10) || 30;
       const modeText = currentFormMode === "QUOTE" ? `Rigging Quote (${validDays}-Day)` : "Rigging Service";
-      document.getElementById("controlHeaderTitle").textContent = `âš“ ${store.name} â€” ${modeText}`;
+      document.getElementById("controlHeaderTitle").textContent = `âš“ ${store.name} —” ${modeText}`;
       document.getElementById("storeInfoName").textContent = store.name;
       document.getElementById("storeInfoAddr").textContent = store.address;
       document.getElementById("storeInfoPhone").textContent = store.phone;
@@ -4428,7 +4428,7 @@ function doPost(e) {
       if (typeof updateTrackerBadgesAndStats === "function") {
         updateTrackerBadgesAndStats();
       }
-      const staffNote = (store.staff && store.staff.trim()) ? ` â€¢ Shop Staff: ${store.staff}` : "";
+      const staffNote = (store.staff && store.staff.trim()) ? ` —¢ Shop Staff: ${store.staff}` : "";
       setStatus(`âœ“ Switched store header to <strong>${store.name}</strong> (${store.address})${staffNote}.`);
     }
 
@@ -4507,7 +4507,7 @@ function doPost(e) {
         const qDays = parseInt(APP_SETTINGS.QUOTE_VALID_DAYS, 10) || 30;
         const qDisc = APP_SETTINGS.QUOTE_DISCLAIMER || `Quote is good for ${qDays} days only & subject to change.`;
         document.getElementById("orderInfoBannerTitle").textContent = `Quote Specifications (${qDisc})`;
-        document.getElementById("totalRowLabel").textContent = `Quoted Price (Tax Not Included â€” ${qDisc}):`;
+        document.getElementById("totalRowLabel").textContent = `Quoted Price (Tax Not Included —” ${qDisc}):`;
         const statusSel = document.getElementById("formJobStatus");
         if (statusSel.value === "New Intake") statusSel.value = "Quote - 30 Day";
       } else {
@@ -4518,14 +4518,14 @@ function doPost(e) {
         footerQ.style.display = "none";
         document.getElementById("metaDateLabel").textContent = "Order Date:";
         document.getElementById("orderInfoBannerTitle").textContent = "Order Information";
-        document.getElementById("totalRowLabel").textContent = "Stated Total (Tax Not Included â€” Tax Will Be Added):";
+        document.getElementById("totalRowLabel").textContent = "Stated Total (Tax Not Included —” Tax Will Be Added):";
         const statusSel = document.getElementById("formJobStatus");
         if (statusSel.value === "Quote - 30 Day") statusSel.value = "New Intake";
       }
       updateQuoteExpirationDisplay();
       onStoreSelectionChange();
       setStatus(isQ
-        ? `ðŸ“‹ <strong>Quote Mode Active:</strong> Form &amp; PDF now state this is a <strong>Quote Only â€” Good for 30 Days and Subject to Change</strong> (Tax not included).`
+        ? `ðŸ“‹ <strong>Quote Mode Active:</strong> Form &amp; PDF now state this is a <strong>Quote Only —” Good for 30 Days and Subject to Change</strong> (Tax not included).`
         : `ðŸ“¦ <strong>Order Mode Active:</strong> Standard Rigging Service Order mode (Tax not included / will be added).`
       );
     }
@@ -4797,7 +4797,7 @@ function doPost(e) {
       const desc = row.querySelector(".row-desc").value.trim();
       const cost = parseFloat(row.querySelector(".row-cost").value);
       if (isProPricingActive()) {
-        // Pro accounts have custom pricing â€” never overwrite the retail SKU catalog or Google Sheet prices!
+        // Pro accounts have custom pricing —” never overwrite the retail SKU catalog or Google Sheet prices!
         recalcTable();
         if (sku) {
           setStatus(`⭐ Pro pricing updated for <strong>${sku}</strong> on this order only (retail SKU catalog unchanged).`);
@@ -5391,7 +5391,7 @@ function doPost(e) {
       if (/\b5\/16\b/.test(d)) return "0.3125";
       if (/\b1\/4\b|\u00bc/.test(d)) return "0.25";
       if (/\b3\/16\b/.test(d)) return "0.1875";
-      if (/\b1\s*["â€]|\b1\s*in\b/.test(d)) return "1.0";
+      if (/\b1\s*["—]|\b1\s*in\b/.test(d)) return "1.0";
       return null;
     }
 
@@ -5403,7 +5403,7 @@ function doPost(e) {
       }
 
       activeSplicePrompt = splicePromptQueue.shift();
-      document.getElementById("swHeaderTitle").textContent = `ðŸª¢ Splice Allowance â€” ${activeSplicePrompt.desc}`;
+      document.getElementById("swHeaderTitle").textContent = `ðŸª¢ Splice Allowance —” ${activeSplicePrompt.desc}`;
       document.getElementById("swStepBadge").textContent = `Splice ${activeSplicePrompt.index} of ${activeSplicePrompt.total}`;
       document.getElementById("swSpliceTypeSelect").value = activeSplicePrompt.spliceType;
       document.getElementById("swEyeModeSelect").value = "SMALL_STD";
@@ -5424,8 +5424,8 @@ function doPost(e) {
       const manualOpt = document.createElement("option");
       manualOpt.value = "NONE";
       manualOpt.textContent = candidates.length > 0
-        ? "â€” Do not add to a table row (record in Order Description only) â€”"
-        : "â€” No rope rows on table yet (will record allowance in Order Description) â€”";
+        ? "—” Do not add to a table row (record in Order Description only) —”"
+        : "—” No rope rows on table yet (will record allowance in Order Description) —”";
       lineSelect.appendChild(manualOpt);
 
       if (candidates.length > 0) {
@@ -5537,7 +5537,7 @@ function doPost(e) {
     function updateSpliceWizardActionButtons() {
       const addFeet = parseFloat(document.getElementById("swFinalAddFeet").value) || 0;
       const hasMore = splicePromptQueue.length > 0;
-      document.getElementById("swConfirmBtn").textContent = `âœ… Add +${addFeet}' to Line` + (hasMore ? ` & Next Splice (${splicePromptQueue.length} left)` : " & Finish");
+      document.getElementById("swConfirmBtn").textContent = `✅ Add +${addFeet}' to Line` + (hasMore ? ` & Next Splice (${splicePromptQueue.length} left)` : " & Finish");
 
       const bulkBar = document.getElementById("swBulkActionBar");
       if (!bulkBar || !activeSplicePrompt) return;
@@ -5547,7 +5547,7 @@ function doPost(e) {
       if (activeSplicePrompt.total > 10 && remainingInBatch > 1) {
         const bulkTotalFeet = Math.round(addFeet * remainingInBatch * 100) / 100;
         const typeLabel = activeSplicePrompt.desc || "this splice type";
-        document.getElementById("swBulkBarLabel").textContent = `âš¡ Bulk Mode (${activeSplicePrompt.total}Ã— ${typeLabel}) â€” ${remainingInBatch} remaining in this splice type:`;
+        document.getElementById("swBulkBarLabel").textContent = `âš¡ Bulk Mode (${activeSplicePrompt.total}Ã— ${typeLabel}) —” ${remainingInBatch} remaining in this splice type:`;
         document.getElementById("swSkipAllBtn").textContent = `⏭️ Skip All (${remainingInBatch})`;
         document.getElementById("swApplyAllBtn").textContent = `âš¡ Apply All ${remainingInBatch} (+${bulkTotalFeet}' total)`;
         bulkBar.classList.add("visible");
@@ -5847,7 +5847,7 @@ function doPost(e) {
     function qrbGetAllOperationOptions() {
       const bySku = {};
       const list = [
-        { sku: "NONE", label: "â€” None / Select Operation â€”", desc: "", spliceType: null, allowQtyPerLine: false, price: 0 }
+        { sku: "NONE", label: "—” None / Select Operation —”", desc: "", spliceType: null, allowQtyPerLine: false, price: 0 }
       ];
       bySku["NONE"] = list[0];
 
@@ -5865,7 +5865,7 @@ function doPost(e) {
           const obj = {
             sku: sku,
             desc: desc,
-            label: `${sku} â€” ${desc}`,
+            label: `${sku} —” ${desc}`,
             spliceType: resolvedSpliceType,
             allowQtyPerLine: /per\s*ft|hour/i.test(desc),
             price: (item.price && Number(item.price) > 0) ? Number(item.price) : 0
@@ -6276,7 +6276,7 @@ function doPost(e) {
         qrbCurrentMatches.forEach(m => {
           const o = document.createElement("option");
           o.value = m.sku;
-          o.textContent = `${m.sku} â€” ${m.desc}` + (m.price > 0 ? ` ($${m.price.toFixed(2)}/ft)` : "");
+          o.textContent = `${m.sku} —” ${m.desc}` + (m.price > 0 ? ` ($${m.price.toFixed(2)}/ft)` : "");
           skuSel.appendChild(o);
         });
         multiWrap.style.display = "block";
@@ -6508,7 +6508,7 @@ function doPost(e) {
         list.forEach(m => {
           const o = document.createElement("option");
           o.value = m.sku;
-          o.textContent = `${m.sku} â€” ${m.desc}` + (m.price > 0 ? ` ($${m.price.toFixed(2)}/ft)` : "");
+          o.textContent = `${m.sku} —” ${m.desc}` + (m.price > 0 ? ` ($${m.price.toFixed(2)}/ft)` : "");
           skuSel.appendChild(o);
         });
         multiWrap.style.display = "block";
@@ -6725,7 +6725,7 @@ function doPost(e) {
       currentFormBuilds.push({
         id: "BLD-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
         type: "ROPE",
-        label: `[${finLen}' fin / ${cutPerUnit}' cut] ${qrbSelectedRopeRec.desc}${chainDescNote}` + (opNotes.length ? ` â€” ${opNotes.join(" | ")}` : ""),
+        label: `[${finLen}' fin / ${cutPerUnit}' cut] ${qrbSelectedRopeRec.desc}${chainDescNote}` + (opNotes.length ? ` —” ${opNotes.join(" | ")}` : ""),
         qty: buildQty,
         perUnitItems: qrbPerUnitItems
       });
@@ -6733,11 +6733,11 @@ function doPost(e) {
       if (document.getElementById("qrbAddToDescChk").checked) {
         const descBox = document.getElementById("metaOrderDescription");
         const summaryLine = `${buildQty}x [${finLen}' fin / ${cutPerUnit}' cut] ${qrbSelectedRopeRec.desc} (SKU ${qrbSelectedRopeRec.sku})${chainDescNote}`
-          + (opNotes.length ? ` â€” ${opNotes.join(" | ")}` : "");
+          + (opNotes.length ? ` —” ${opNotes.join(" | ")}` : "");
         descBox.value = (descBox.value ? descBox.value.trim() + "\n" : "") + summaryLine;
       }
 
-      const proNote = isPro ? " (⭐ Pro pricing â€” retail catalog unchanged)" : "";
+      const proNote = isPro ? " (⭐ Pro pricing —” retail catalog unchanged)" : "";
       setStatus(`ðŸª¢ Added Quick Rope Build: <strong>${buildQty}Ã— ${finLen}' finished</strong> (${totalRopeFt}' total cut)${totalChainFt > 0 ? ` + <strong>${totalChainFt}' chain</strong>` : ""} of <strong>${qrbSelectedRopeRec.desc}</strong>${proNote}.`);
 
       if (keepOpenForAnother) {
@@ -7040,7 +7040,7 @@ function doPost(e) {
       [1, 2].forEach(n => {
         const sel = document.getElementById(`qwbEnd${n}Type`);
         const prev = sel.value;
-        sel.innerHTML = '<option value="NONE">â€” None / Bare End â€”</option>';
+        sel.innerHTML = '<option value="NONE">—” None / Bare End —”</option>';
         qwbFittingTypeConfigs.forEach(ft => {
           const o = document.createElement("option");
           o.value = ft.id;
@@ -7158,7 +7158,7 @@ function doPost(e) {
           const o = document.createElement("option");
           o.value = m.sku;
           const gradeTag = (m.grade === "GENERAL") ? " [SS]" : "";
-          o.textContent = `${m.sku} â€” ${m.desc}${gradeTag}` + (m.price > 0 ? ` ($${m.price.toFixed(2)}/ft)` : "");
+          o.textContent = `${m.sku} —” ${m.desc}${gradeTag}` + (m.price > 0 ? ` ($${m.price.toFixed(2)}/ft)` : "");
           skuSel.appendChild(o);
         });
         multiWrap.style.display = "block";
@@ -7219,7 +7219,7 @@ function doPost(e) {
         const extraNote = (normType === "OVAL_PRESS" || sku === "158198") ? " (+1' wire/press)" : "";
         const o = document.createElement("option");
         o.value = sku;
-        o.textContent = `${sku} â€” ${item.desc}${extraNote}${pStr}`;
+        o.textContent = `${sku} —” ${item.desc}${extraNote}${pStr}`;
         sel.appendChild(o);
       });
       const noneOpt = document.createElement("option");
@@ -7318,7 +7318,7 @@ function doPost(e) {
       if (showedFallbackNote) {
         const note = document.createElement("div");
         note.style.cssText = "padding:5px 8px; background:#fffbeb; color:#92400e; font-size:11px; border-bottom:1px solid #fde68a;";
-        note.textContent = `No exact ${wireSize} tag found for ${qwbGetFittingLabel(typeVal)} â€” showing all ${allInCat.length} catalog options:`;
+        note.textContent = `No exact ${wireSize} tag found for ${qwbGetFittingLabel(typeVal)} —” showing all ${allInCat.length} catalog options:`;
         listEl.appendChild(note);
       }
 
@@ -7535,7 +7535,7 @@ function doPost(e) {
       if (document.getElementById("qwbAddToDescChk").checked) {
         const descBox = document.getElementById("metaOrderDescription");
         const lineTxt = `${buildQty}x [${cutPerUnit}'] ${qwbSelectedWireRec.desc} (SKU ${qwbSelectedWireRec.sku})`
-          + (endSummaryParts.length ? ` â€” ${endSummaryParts.join(" | ")}` : "");
+          + (endSummaryParts.length ? ` —” ${endSummaryParts.join(" | ")}` : "");
         descBox.value = (descBox.value ? descBox.value.trim() + "\n" : "") + lineTxt;
       }
 
@@ -7572,12 +7572,12 @@ function doPost(e) {
       currentFormBuilds.push({
         id: "BLD-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
         type: "WIRE",
-        label: `[${cutPerUnit}'] ${qwbSelectedWireRec.desc}` + (endSummaryParts.length ? ` â€” ${endSummaryParts.join(" | ")}` : ""),
+        label: `[${cutPerUnit}'] ${qwbSelectedWireRec.desc}` + (endSummaryParts.length ? ` —” ${endSummaryParts.join(" | ")}` : ""),
         qty: buildQty,
         perUnitItems: qwbPerUnitItems
       });
 
-      const proNote = isPro ? " (⭐ Pro pricing â€” retail catalog unchanged)" : "";
+      const proNote = isPro ? " (⭐ Pro pricing —” retail catalog unchanged)" : "";
       setStatus(`â›“️ Added Quick Wire Build: <strong>${buildQty}Ã— ${cutPerUnit}'</strong> (${totalWireFt}' total) of <strong>${qwbSelectedWireRec.desc}</strong>${proNote}.`);
 
       if (keepOpenForAnother) {
@@ -7649,10 +7649,10 @@ function doPost(e) {
           return true;
         }
       } catch (err) {
-        // Clipboard permission denied or not focused yet â€” no noise needed when silent
+        // Clipboard permission denied or not focused yet —” no noise needed when silent
       }
       if (!silent && statusEl) {
-        statusEl.textContent = "Copy the price on WM.com â€” when you return here, it will auto-fill if clipboard access is allowed.";
+        statusEl.textContent = "Copy the price on WM.com —” when you return here, it will auto-fill if clipboard access is allowed.";
       }
       return false;
     }
@@ -7760,7 +7760,7 @@ function doPost(e) {
 
       const statusEl = statusElId ? document.getElementById(statusElId) : null;
       if (statusEl) {
-        statusEl.textContent = `Opened WM.com for SKU ${sku} â€” copy price there and return to auto-fill.`;
+        statusEl.textContent = `Opened WM.com for SKU ${sku} —” copy price there and return to auto-fill.`;
       }
 
       // Open WM.com tab synchronously so pop-up blockers do not swallow the click
@@ -7816,13 +7816,13 @@ function doPost(e) {
       const priceLbl = document.getElementById("confPriceLabel");
       if (descLbl) {
         descLbl.textContent = isPro
-          ? "Description (Order Only â€” Retail Catalog Protected):"
-          : "Description (Editable â€” Auto-saves to Catalog):";
+          ? "Description (Order Only —” Retail Catalog Protected):"
+          : "Description (Editable —” Auto-saves to Catalog):";
       }
       if (priceLbl) {
         priceLbl.textContent = isPro
-          ? "⭐ Pro Cost Ea. ($) â€” Order ONLY (Not saved to SKU list):"
-          : "Cost Ea. ($) â€” Saved for future:";
+          ? "⭐ Pro Cost Ea. ($) —” Order ONLY (Not saved to SKU list):"
+          : "Cost Ea. ($) —” Saved for future:";
         priceLbl.style.color = isPro ? "#1d4ed8" : "#333";
       }
 
@@ -7830,12 +7830,12 @@ function doPost(e) {
       if (record) {
         noteEl.style.color = isPro ? "#1d4ed8" : "#137333";
         noteEl.textContent = `âœ“ Found in ${record.source}: "${record.desc}"`
-          + (isPro ? " â€” ⭐ Pro Mode: price edits will NOT overwrite retail SKU list." : (record.price === null ? " (Enter price below)" : ""));
+          + (isPro ? " —” ⭐ Pro Mode: price edits will NOT overwrite retail SKU list." : (record.price === null ? " (Enter price below)" : ""));
       } else {
         noteEl.style.color = isPro ? "#1d4ed8" : "#d97706";
         noteEl.textContent = isPro
-          ? "⭐ Pro Account Mode â€” Enter Description & Pro Price for this order only (will NOT overwrite retail catalog)."
-          : "New SKU â€” Enter Description & Price to save to catalog.";
+          ? "⭐ Pro Account Mode —” Enter Description & Pro Price for this order only (will NOT overwrite retail catalog)."
+          : "New SKU —” Enter Description & Price to save to catalog.";
       }
 
       document.getElementById("confirmModal").style.display = "flex";
@@ -7869,8 +7869,8 @@ function doPost(e) {
       }
 
       insertSkuDirectlyToTable(sku, qty, desc, hasPrice ? priceVal : null);
-      const proNote = isProPricingActive() ? " â€” ⭐ Pro price (retail catalog unchanged)" : "";
-      setStatus(`Added <strong>${sku}</strong> â€” ${desc || "Item"} (Qty: ${qty}${hasPrice ? ", $" + priceVal.toFixed(2) : ""})${proNote}`);
+      const proNote = isProPricingActive() ? " —” ⭐ Pro price (retail catalog unchanged)" : "";
+      setStatus(`Added <strong>${sku}</strong> —” ${desc || "Item"} (Qty: ${qty}${hasPrice ? ", $" + priceVal.toFixed(2) : ""})${proNote}`);
       return { sku, desc, qty };
     }
 
@@ -7918,7 +7918,7 @@ function doPost(e) {
         },
         () => {}
       ).then(() => {
-        document.getElementById("barcodeStatus").textContent = "Align barcode in box â€” scans once and prompts you.";
+        document.getElementById("barcodeStatus").textContent = "Align barcode in box —” scans once and prompts you.";
       }).catch(err => {
         document.getElementById("barcodeStatus").textContent = "Camera error: " + err;
       });
@@ -8021,7 +8021,7 @@ function doPost(e) {
     function populateDbBuildTypeDropdown(selectedVal = "") {
       const sel = document.getElementById("dbEditBuildType");
       if (!sel) return;
-      sel.innerHTML = '<option value="">â€” Auto Build Type â€”</option>';
+      sel.innerHTML = '<option value="">—” Auto Build Type —”</option>';
 
       const groups = [
         { label: "Rope Types", items: parseSheetTypeSettingList(APP_SETTINGS.ROPE_BUILD_TYPES, "Dinghy Control, Sta-Set, Warpspeed, Endura Braid, Nylon Double Braid, Nylon 3-Strand, 8-Plait") },
@@ -8110,7 +8110,7 @@ function doPost(e) {
         const bt = (ov && ov.buildType) ? ov.buildType : "";
         if (q && !sku.toLowerCase().includes(q) && !desc.toLowerCase().includes(q) && !bt.toLowerCase().includes(q)) continue;
 
-        const priceStr = (ov && ov.price > 0) ? "$" + Number(ov.price).toFixed(2) : "â€”";
+        const priceStr = (ov && ov.price > 0) ? "$" + Number(ov.price).toFixed(2) : "—”";
         const btBadge = bt
           ? `<span style="background:#e0f2fe; color:#0369a1; padding:2px 6px; border-radius:10px; font-size:11px; font-weight:bold; white-space:nowrap;">${bt}</span>`
           : `<span style="color:#94a3b8; font-size:11px;">Auto</span>`;
@@ -8341,7 +8341,7 @@ function doPost(e) {
           doc.setFontSize(8.5);
           doc.setTextColor(146, 64, 14);
           const qDaysPdf = parseInt(APP_SETTINGS.QUOTE_VALID_DAYS, 10) || 30;
-          doc.text(`QUOTE ONLY â€” GOOD FOR ${qDaysPdf} DAYS (VALID THROUGH ${expDateStr}) AND SUBJECT TO CHANGE. TAX NOT INCLUDED.`, 107, 31.3, { align: "center" });
+          doc.text(`QUOTE ONLY —” GOOD FOR ${qDaysPdf} DAYS (VALID THROUGH ${expDateStr}) AND SUBJECT TO CHANGE. TAX NOT INCLUDED.`, 107, 31.3, { align: "center" });
           doc.setTextColor(0, 0, 0);
           metaTopY = 38.0;
         }
@@ -8564,7 +8564,7 @@ function doPost(e) {
           doc.setFontSize(8);
           doc.setTextColor(100, 116, 139);
           const bcPageSuffix = totalBarcodePages > 1 ? ` (${p + 1} of ${totalBarcodePages})` : "";
-          doc.text(`POS BARCODE SCAN SHEET${bcPageSuffix}  â€¢  Scan each Code 128 barcode and enter Qty at register`, 107, 271, { align: "center" });
+          doc.text(`POS BARCODE SCAN SHEET${bcPageSuffix}  —¢  Scan each Code 128 barcode and enter Qty at register`, 107, 271, { align: "center" });
           doc.setTextColor(0, 0, 0);
         }
       }
@@ -8573,15 +8573,15 @@ function doPost(e) {
         // SINGLE-PAGE MODE: Clean 1-page Customer Quote / Order PDF for easy printing or emailing
         const qDaysFooter = parseInt(APP_SETTINGS.QUOTE_VALID_DAYS, 10) || 30;
         const singleFooterLabel = isQ
-          ? `CUSTOMER QUOTE â€” VALID FOR ${qDaysFooter} DAYS (THROUGH ${expDateStr}) â€” TAX NOT INCLUDED`
-          : `CUSTOMER COPY â€” ${store.name}`;
+          ? `CUSTOMER QUOTE —” VALID FOR ${qDaysFooter} DAYS (THROUGH ${expDateStr}) —” TAX NOT INCLUDED`
+          : `CUSTOMER COPY —” ${store.name}`;
         renderRiggingSheetPage(singleFooterLabel);
       } else {
         // FULL 3-PAGE SHOP PACKET: Copy 1 (Customer) + Copy 2 (Shop) + POS Barcode Scan Sheet
-        renderRiggingSheetPage("COPY 1 OF 2 â€” CUSTOMER COPY");
+        renderRiggingSheetPage("COPY 1 OF 2 —” CUSTOMER COPY");
 
         doc.addPage("letter", "portrait");
-        renderRiggingSheetPage("COPY 2 OF 2 â€” SHOP COPY");
+        renderRiggingSheetPage("COPY 2 OF 2 —” SHOP COPY");
 
         renderBarcodeScanPages();
       }
@@ -8629,14 +8629,14 @@ function doPost(e) {
       document.getElementById("pdfModalHeaderTitle").textContent = (
         currentPdfModalSinglePage
           ? (built.isQ ? "ðŸ“‘ 1-Page Rigging Quote PDF (Print / Email)" : "ðŸ“‘ 1-Page Customer Copy PDF (Print / Email)")
-          : (built.isQ ? "ðŸ“„ 3-Page Rigging Quote Packet" : "ðŸ“„ 3-Page Rigging Order Packet")
+          : (built.isQ ? "📄 3-Page Rigging Quote Packet" : "📄 3-Page Rigging Order Packet")
       ) + pdfKbStr;
 
       const subNote = document.getElementById("pdfModalSubNote");
       if (subNote) {
         if (currentPdfModalSinglePage) {
           subNote.innerHTML = built.isQ
-            ? `Generates a clean <strong>1-page Customer Quote PDF</strong> (30-day quote banner, line items &amp; tax notice â€” no duplicate Shop Copy or Barcode sheet) for easy printing or emailing.`
+            ? `Generates a clean <strong>1-page Customer Quote PDF</strong> (30-day quote banner, line items &amp; tax notice —” no duplicate Shop Copy or Barcode sheet) for easy printing or emailing.`
             : `Generates a clean <strong>1-page Customer Copy PDF</strong> (no duplicate Shop Copy or POS Barcode sheet) for easy printing or emailing.`;
         } else {
           subNote.innerHTML = `Generates a <strong>3-page PDF packet</strong>: <strong>2 full copies</strong> of the Rigging Order/Quote sheet (Customer &amp; Shop Copy) + a <strong>POS Barcode Scan Sheet</strong> with scannable Code 128 barcodes, written SKUs &amp; quantities.`;
@@ -8658,7 +8658,7 @@ function doPost(e) {
       if (cloudSt) {
         if (job.pdfUrl) {
           cloudSt.style.display = "block";
-          cloudSt.innerHTML = `âœ… Archived PDF already linked in Google Sheet: <a href="${job.pdfUrl}" target="_blank" rel="noopener" style="color:#0055a5; text-decoration:underline;">ðŸ“„ Open Saved Drive PDF</a>`;
+          cloudSt.innerHTML = `✅ Archived PDF already linked in Google Sheet: <a href="${job.pdfUrl}" target="_blank" rel="noopener" style="color:#0055a5; text-decoration:underline;">📄 Open Saved Drive PDF</a>`;
         } else {
           cloudSt.style.display = "none";
           cloudSt.innerHTML = "";
@@ -8725,7 +8725,7 @@ function doPost(e) {
       }
       // Fallback if pop-ups are blocked: open the PDF modal so user can download/print cleanly
       openPdfSaveModal({ singlePage: built.singlePage, forceQuote: !!options.forceQuote });
-      showAppToast(`ðŸ“„ Pop-up blocked â€” tap <strong>â¬‡ Download PDF</strong> in the window to print the ${pageDesc}.`, true);
+      showAppToast(`📄 Pop-up blocked —” tap <strong>â¬‡ Download PDF</strong> in the window to print the ${pageDesc}.`, true);
     }
 
     function printGenerated3PagePdf(jobOverride = null) {
@@ -8746,7 +8746,7 @@ function doPost(e) {
       if (dlLink) dlLink.click();
 
       const docType = meta.isQ ? "Rigging Quote" : "Rigging Order";
-      const boatPart = meta.boatVal ? ` â€” ${meta.boatVal}` : "";
+      const boatPart = meta.boatVal ? ` —” ${meta.boatVal}` : "";
       const subj = `${meta.store.name} ${docType}${boatPart}${meta.custName ? " (" + meta.custName + ")" : ""}`;
       const greeting = meta.custName ? `Hi ${meta.custName},` : "Hello,";
       const qDays = parseInt(APP_SETTINGS.QUOTE_VALID_DAYS, 10) || 30;
@@ -8775,7 +8775,7 @@ function doPost(e) {
       setTimeout(() => {
         window.location.href = mailtoUrl;
       }, 250);
-      showAppToast(`âœ‰️ Downloaded <strong>${latestPdfFileName}</strong> and opened your email draft â€” just attach the downloaded PDF and send!`, false);
+      showAppToast(`âœ‰️ Downloaded <strong>${latestPdfFileName}</strong> and opened your email draft —” just attach the downloaded PDF and send!`, false);
     }
 
     async function uploadCurrentPdfToGoogleSheet() {
@@ -8795,9 +8795,9 @@ function doPost(e) {
       const loaded = TRACKED_JOBS.find(j => j.id === activeLoadedJobId);
       if (cloudSt) {
         if (loaded && loaded.pdfUrl) {
-          cloudSt.innerHTML = `âœ… Saved to Google Drive &amp; linked in Google Sheet! <a href="${loaded.pdfUrl}" target="_blank" rel="noopener" style="color:#0055a5; text-decoration:underline;">ðŸ“„ Open Bill PDF</a>`;
+          cloudSt.innerHTML = `✅ Saved to Google Drive &amp; linked in Google Sheet! <a href="${loaded.pdfUrl}" target="_blank" rel="noopener" style="color:#0055a5; text-decoration:underline;">📄 Open Bill PDF</a>`;
         } else {
-          cloudSt.innerHTML = "âœ… Uploaded PDF to Google Drive! Refreshing Google Sheet link...";
+          cloudSt.innerHTML = "✅ Uploaded PDF to Google Drive! Refreshing Google Sheet link...";
         }
       }
     }
@@ -8853,7 +8853,7 @@ function doPost(e) {
         ctx.strokeRect(30, 84, 790, 30);
         ctx.fillStyle = "#92400e";
         ctx.font = "bold 13px Arial";
-        ctx.fillText(`QUOTE ONLY â€” ${APP_SETTINGS.QUOTE_DISCLAIMER || "Good for 30 days & subject to change."} (Valid through ${meta.expDateStr})`, 42, 104);
+        ctx.fillText(`QUOTE ONLY —” ${APP_SETTINGS.QUOTE_DISCLAIMER || "Good for 30 days & subject to change."} (Valid through ${meta.expDateStr})`, 42, 104);
         startY = 132;
       }
 
@@ -9259,18 +9259,18 @@ function doPost(e) {
       const bar = document.getElementById("intakeEditingBar");
       bar.style.display = "flex";
       document.getElementById("intakeEditingIdLabel").textContent = `${job.id} [${job.mode}]`;
-      document.getElementById("intakeEditingCustLabel").textContent = `${job.customerName} â€” ${job.boat || "No boat listed"} (${job.status})`;
+      document.getElementById("intakeEditingCustLabel").textContent = `${job.customerName} —” ${job.boat || "No boat listed"} (${job.status})`;
 
       if (CLOUD_SYNC_CONFIG.url) {
         setIntakeStatus(`â˜️ Syncing intake <strong>${job.id} (${job.customerName})</strong> to Live Job Tracker &amp; Google Sheet...`);
         const res = await pushJobToCloud(job);
         if (res && res.ok) {
-          setIntakeStatus(`âœ… Saved &amp; synced intake <strong>${job.id} (${job.customerName})</strong> to Live Job Tracker and Google Sheet!`);
+          setIntakeStatus(`✅ Saved &amp; synced intake <strong>${job.id} (${job.customerName})</strong> to Live Job Tracker and Google Sheet!`);
         } else {
           setIntakeStatus(`âš ️ Saved intake <strong>${job.id}</strong> locally on this device (Cloud endpoint unreachable).`);
         }
       } else {
-        setIntakeStatus(`âœ… Saved intake <strong>${job.id} (${job.customerName})</strong> to Live Job Tracker!`);
+        setIntakeStatus(`✅ Saved intake <strong>${job.id} (${job.customerName})</strong> to Live Job Tracker!`);
       }
       if (job.status === "Open for Bid" && (!job.bid || job.bid.status !== "OPEN")) {
         openPutOutForBidFlow(job.id);
@@ -9337,7 +9337,7 @@ function doPost(e) {
       const bar = document.getElementById("intakeEditingBar");
       bar.style.display = "flex";
       document.getElementById("intakeEditingIdLabel").textContent = `${job.id} [${job.mode || "INTAKE"}]`;
-      document.getElementById("intakeEditingCustLabel").textContent = `${job.customerName} â€” ${job.boat || "No boat listed"} (${job.status})`;
+      document.getElementById("intakeEditingCustLabel").textContent = `${job.customerName} —” ${job.boat || "No boat listed"} (${job.status})`;
 
       switchAppView("intake");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -9371,7 +9371,7 @@ function doPost(e) {
         tr.innerHTML = `
           <td>
             <strong style="color:#0f766e;">${job.id}</strong><br>
-            <span style="font-size:11.5px; color:#64748b;">${job.orderDate || "â€”"}</span>
+            <span style="font-size:11.5px; color:#64748b;">${job.orderDate || "—”"}</span>
             ${job.targetDate ? `<br><span style="font-size:11px; color:#c2410c; font-weight:bold;">⏰ Target: ${job.targetDate}</span>` : ""}
           </td>
           <td>
@@ -9380,17 +9380,17 @@ function doPost(e) {
           </td>
           <td>
             <strong>${job.customerName || "Walk-In"}</strong> ${(job.isPro || job.proAccountNum) ? `<span style="color:#b45309; font-weight:bold; font-size:11px;">â˜…PRO${job.proAccountNum ? " #" + String(job.proAccountNum).replace(/[&<>"']/g, '') : ""}</span>` : ""}<br>
-            <span style="font-size:12px; color:#334155;">ðŸ“ž ${job.phone || "â€”"}</span>
+            <span style="font-size:12px; color:#334155;">ðŸ“ž ${job.phone || "—”"}</span>
             ${job.email ? `<br><span style="font-size:11px; color:#64748b;">âœ‰️ ${job.email}</span>` : ""}
           </td>
           <td>
-            <strong style="color:#0055a5;">â›µ ${job.boat || "â€”"}</strong>
+            <strong style="color:#0055a5;">â›µ ${job.boat || "—”"}</strong>
             ${job.marina ? `<br><span style="font-size:11.5px; color:#475569;">ðŸ“ ${job.marina}</span>` : ""}
           </td>
           <td style="max-width:240px;">
             <div style="font-weight:bold; color:#1e293b;">${(job.orderDescription || "No request details").substring(0, 95)}</div>
             ${sampleBadge}
-            <div style="font-size:11px; color:#64748b; margin-top:2px;">Assoc: ${job.associate || "â€”"} | Rigger: ${job.completedBy || "â€”"}</div>
+            <div style="font-size:11px; color:#64748b; margin-top:2px;">Assoc: ${job.associate || "—”"} | Rigger: ${job.completedBy || "—”"}</div>
           </td>
           <td>
             <span class="status-select-pill ${getStatusCssClass(job.status)}" style="display:inline-block;">${job.status || "New Intake"}</span>
@@ -9510,9 +9510,9 @@ function doPost(e) {
         if (compEl && !compEl.value.trim()) {
           compEl.value = new Date().toLocaleDateString();
         }
-        showAppToast("ðŸ Status set to <strong>Completed</strong> â€” tap <strong>ðŸ Mark Completed &amp; Archive PDF</strong> or <strong>ðŸ’¾ Save to Job Tracker</strong> to archive the finished Bill PDF to your Google Sheet!", false);
+        showAppToast("ðŸ Status set to <strong>Completed</strong> —” tap <strong>ðŸ Mark Completed &amp; Archive PDF</strong> or <strong>ðŸ’¾ Save to Job Tracker</strong> to archive the finished Bill PDF to your Google Sheet!", false);
       } else if (isReadyForPickupStatus(st)) {
-        showAppToast("âœ… Status set to <strong>Ready for Pickup</strong> â€” tap <strong>ðŸ’¾ Save to Job Tracker</strong> or <strong>âœ… Ready for Pickup / Print PDF</strong> to reset the highlight timer to Days Done!", false);
+        showAppToast("✅ Status set to <strong>Ready for Pickup</strong> —” tap <strong>ðŸ’¾ Save to Job Tracker</strong> or <strong>✅ Ready for Pickup / Print PDF</strong> to reset the highlight timer to Days Done!", false);
       }
     }
 
@@ -9552,14 +9552,14 @@ function doPost(e) {
       updateEditingJobBanner(job);
       renderJobTrackerTable();
 
-      const msg = `${getTitleEmoji("Ready for Pickup / Print PDF", "âœ…")} Marked <strong>${job.id} (${job.customerName})</strong> Ready for Pickup (0d done) &amp; opened 3-page PDF Print dialog!`;
+      const msg = `${getTitleEmoji("Ready for Pickup / Print PDF", "✅")} Marked <strong>${job.id} (${job.customerName})</strong> Ready for Pickup (0d done) &amp; opened 3-page PDF Print dialog!`;
       setStatus(msg);
       showAppToast(msg, false);
 
       if (CLOUD_SYNC_CONFIG.url) {
         pushJobToCloud(job).then(res => {
           if (res && res.ok) {
-            setStatus(`âœ… Synced <strong>${job.id}</strong> as <strong>Ready for Pickup</strong> to Google Sheet &amp; opened 3-page PDF Print dialog!`);
+            setStatus(`✅ Synced <strong>${job.id}</strong> as <strong>Ready for Pickup</strong> to Google Sheet &amp; opened 3-page PDF Print dialog!`);
           }
         });
       }
@@ -9621,24 +9621,24 @@ function doPost(e) {
             saveTrackedJobsLocally();
             updateEditingJobBanner(job);
             renderJobTrackerTable();
-            const doneMsg = `âœ… Completed &amp; archived Bill PDF for <strong>${job.id}</strong>! Linked in Google Sheet (<a href="${res.pdfUrl}" target="_blank" rel="noopener" style="color:#5eead4; text-decoration:underline;">ðŸ“„ Open PDF</a>).`;
-            setStatus(`âœ… Completed &amp; archived Bill PDF for <strong>${job.id} (${job.customerName})</strong>! <a href="${res.pdfUrl}" target="_blank" rel="noopener" style="color:#0055a5; font-weight:bold;">ðŸ“„ Open Saved Bill PDF</a>`);
+            const doneMsg = `✅ Completed &amp; archived Bill PDF for <strong>${job.id}</strong>! Linked in Google Sheet (<a href="${res.pdfUrl}" target="_blank" rel="noopener" style="color:#5eead4; text-decoration:underline;">📄 Open PDF</a>).`;
+            setStatus(`✅ Completed &amp; archived Bill PDF for <strong>${job.id} (${job.customerName})</strong>! <a href="${res.pdfUrl}" target="_blank" rel="noopener" style="color:#0055a5; font-weight:bold;">📄 Open Saved Bill PDF</a>`);
             showAppToast(doneMsg, false);
           } else if (pdfPayload) {
             // Uploaded via opaque no-cors fallback; pull back saved pdfUrl shortly
-            setStatus(`âœ… Completed <strong>${job.id} (${job.customerName})</strong> &amp; uploaded finished Bill PDF to Google Sheet!`);
-            showAppToast(`âœ… Completed <strong>${job.id}</strong> &amp; sent Bill PDF to Google Drive + Sheet!`, false);
+            setStatus(`✅ Completed <strong>${job.id} (${job.customerName})</strong> &amp; uploaded finished Bill PDF to Google Sheet!`);
+            showAppToast(`✅ Completed <strong>${job.id}</strong> &amp; sent Bill PDF to Google Drive + Sheet!`, false);
             setTimeout(() => syncJobsFromCloud(false), 2600);
           } else {
-            setStatus(`âœ… Saved &amp; synced <strong>${job.id} (${job.customerName})</strong> to Cloud Job Tracker! Available on all devices.`);
+            setStatus(`✅ Saved &amp; synced <strong>${job.id} (${job.customerName})</strong> to Cloud Job Tracker! Available on all devices.`);
           }
         } else {
           const errHint = (res && res.error) ? ` (${res.error})` : "";
-          setStatus(`âš ️ Saved <strong>${job.id}</strong> locally on this device (Cloud sync failed${errHint}â€”check â˜️ Sync settings or re-authorize v9.7 Apps Script for Drive PDF access).`);
+          setStatus(`âš ️ Saved <strong>${job.id}</strong> locally on this device (Cloud sync failed${errHint}—”check â˜️ Sync settings or re-authorize v9.7 Apps Script for Drive PDF access).`);
           if (pdfPayload) showAppToast(`âš ️ Saved locally, but PDF upload failed${errHint}. Check v9.7 Apps Script deployment!`, true);
         }
       } else {
-        setStatus(`âœ… Saved <strong>${job.id} (${job.customerName})</strong> to Job Tracker! (Tap <strong>â˜️ Setup Multi-Device Sync</strong> at top-right to archive Bill PDFs to Google Sheet).`);
+        setStatus(`✅ Saved <strong>${job.id} (${job.customerName})</strong> to Job Tracker! (Tap <strong>â˜️ Setup Multi-Device Sync</strong> at top-right to archive Bill PDFs to Google Sheet).`);
       }
     }
 
@@ -9650,7 +9650,7 @@ function doPost(e) {
       }
       bar.style.display = "flex";
       document.getElementById("editingJobIdLabel").textContent = `${job.id} [${job.mode}]`;
-      document.getElementById("editingJobCustLabel").textContent = `${job.customerName} â€” ${job.boat || "No boat listed"} (${job.status})`;
+      document.getElementById("editingJobCustLabel").textContent = `${job.customerName} —” ${job.boat || "No boat listed"} (${job.status})`;
       document.getElementById("btnConvertQuoteToOrder").style.display = (job.mode === "QUOTE") ? "inline-flex" : "none";
       const pdfLinkEl = document.getElementById("editingJobPdfLink");
       if (pdfLinkEl) {
@@ -9800,7 +9800,7 @@ function doPost(e) {
       "âš“": "anchor", "ðŸ‘¤": "user", "ðŸ“": "edit", "âœ️": "edit", "ðŸ“‹": "clipboard",
       "ðŸª¢": "knot", "â›“️": "chain", "â›“": "chain", "ðŸ› ️": "wrench", "ðŸ› ": "wrench",
       "ðŸ·️": "tag", "ðŸ·": "tag", "ðŸ—„️": "database", "ðŸ—„": "database", "ðŸ’¾": "save",
-      "âœ…": "check", "ðŸ": "flag", "ðŸ“„": "document", "ðŸ–¨️": "printer", "ðŸ–¨": "printer",
+      "✅": "check", "ðŸ": "flag", "📄": "document", "ðŸ–¨️": "printer", "ðŸ–¨": "printer",
       "ðŸ“·": "camera", "ðŸ“¸": "camera", "ðŸ—‘️": "trash", "ðŸ—‘": "trash", "â˜️": "cloud", "â˜": "cloud",
       "âš™️": "gear", "âš™": "gear", "⏱️": "clock", "⏱": "clock", "⏳": "hourglass",
       "ðŸ“¥": "inbox", "ðŸ†•": "spark", "ðŸ“¦": "box", "ðŸ“‚": "folder", "ðŸ“": "folder",
@@ -9910,12 +9910,12 @@ function doPost(e) {
       const s = String(status || "").toLowerCase();
       if (s.includes("new") || s.includes("intake")) return "â˜…";
       if (s.includes("quote")) return "â—†";
-      if (s.includes("queue")) return "â–¸";
+      if (s.includes("queue")) return "Queue";
       if (s.includes("wait") || s.includes("part")) return "â—”";
       if (s.includes("progress")) return "â—";
       if (s.includes("ready") || s.includes("pickup")) return "âœ“";
-      if (s.includes("complet") || s.includes("done")) return "â– ";
-      return "â€¢";
+      if (s.includes("complet") || s.includes("done")) return "Completed";
+      return "—¢";
     }
 
     function parseEmojiMapSetting(rawStr) {
@@ -10075,7 +10075,7 @@ function doPost(e) {
       }
       if (prevMode !== job.mode && newStatus !== "Completed") {
         const disp = getJobTypeDisplay(job.mode);
-        showAppToast(`âœ“ Updated <strong>${job.id}</strong> status to <strong>${newStatus}</strong> â€” Job Type changed to <strong>${disp.label}</strong>.`, false);
+        showAppToast(`âœ“ Updated <strong>${job.id}</strong> status to <strong>${newStatus}</strong> —” Job Type changed to <strong>${disp.label}</strong>.`, false);
       }
       if (CLOUD_SYNC_CONFIG.url) {
         let pdfPayload = null;
@@ -10092,9 +10092,9 @@ function doPost(e) {
           saveTrackedJobsLocally();
           renderJobTrackerTable();
           if (activeLoadedJobId === jobId) updateEditingJobBanner(job);
-          showAppToast(`âœ… Completed <strong>${job.id}</strong> &amp; archived Bill PDF! (<a href="${res.pdfUrl}" target="_blank" rel="noopener" style="color:#5eead4; text-decoration:underline;">ðŸ“„ View PDF</a>)`, false);
+          showAppToast(`✅ Completed <strong>${job.id}</strong> &amp; archived Bill PDF! (<a href="${res.pdfUrl}" target="_blank" rel="noopener" style="color:#5eead4; text-decoration:underline;">📄 View PDF</a>)`, false);
         } else if (pdfPayload && res && res.ok) {
-          showAppToast(`âœ… Completed <strong>${job.id}</strong> &amp; uploaded Bill PDF to Google Drive + Sheet!`, false);
+          showAppToast(`✅ Completed <strong>${job.id}</strong> &amp; uploaded Bill PDF to Google Drive + Sheet!`, false);
           setTimeout(() => syncJobsFromCloud(false), 2600);
         } else if (pdfPayload && res && !res.ok) {
           showAppToast(`âš ️ Status saved locally, but PDF archive failed${res.error ? " (" + res.error + ")" : ""}. Make sure v9.7 Apps Script is deployed!`, true);
@@ -10134,7 +10134,7 @@ function doPost(e) {
         if (ok) {
           showAppToast(`ðŸ—‘️ Deleted <strong>${cleanId}</strong> from Tracker &amp; Google Sheet.`);
         } else {
-          showAppToast(`âš ️ Deleted <strong>${cleanId}</strong> locally â€” will retry cloud delete on next sync.`, true);
+          showAppToast(`âš ️ Deleted <strong>${cleanId}</strong> locally —” will retry cloud delete on next sync.`, true);
         }
       }
     }
@@ -10297,7 +10297,7 @@ function doPost(e) {
       if (swW) swW.style.background = cfg.warnColor;
       if (swU) swU.style.background = cfg.urgentColor;
       if (txF) txF.textContent = `Fresh (< ${cfg.warnDays}d)`;
-      if (txW) txW.textContent = `Aging (${cfg.warnDays}â€“${cfg.urgentDays - 1}d)`;
+      if (txW) txW.textContent = `Aging (${cfg.warnDays}—“${cfg.urgentDays - 1}d)`;
       if (txU) txU.textContent = `Overdue (${cfg.urgentDays}d+)`;
     }
 
@@ -10321,8 +10321,8 @@ function doPost(e) {
       const pf = document.getElementById("agePreviewFresh");
       const pw = document.getElementById("agePreviewWarn");
       const pu = document.getElementById("agePreviewUrgent");
-      if (pf) { pf.style.background = cf; pf.textContent = `ðŸŸ¢ Fresh Job Preview (0â€“${Math.max(0, w - 1)} days waiting)`; }
-      if (pw) { pw.style.background = cw; pw.textContent = `ðŸŸ¡ Aging Job Preview (${w}â€“${u - 1} days waiting)`; }
+      if (pf) { pf.style.background = cf; pf.textContent = `ðŸŸ¢ Fresh Job Preview (0—“${Math.max(0, w - 1)} days waiting)`; }
+      if (pw) { pw.style.background = cw; pw.textContent = `ðŸŸ¡ Aging Job Preview (${w}—“${u - 1} days waiting)`; }
       if (pu) { pu.style.background = cu; pu.textContent = `ðŸ”´ Overdue Job Preview (${u}+ days waiting)`; }
     }
 
@@ -10362,12 +10362,12 @@ function doPost(e) {
         showAppToast("â˜️ Syncing Wait-Time Highlight settings to Google Sheet...", false);
         const ok = await pushAppSettingsToCloud(updates);
         if (ok) {
-          showAppToast(`âœ… Wait-Time Highlight settings saved &amp; synced to <strong>App Settings</strong> &amp; <strong>Current Jobs</strong>!`, false);
+          showAppToast(`✅ Wait-Time Highlight settings saved &amp; synced to <strong>App Settings</strong> &amp; <strong>Current Jobs</strong>!`, false);
         } else {
           showAppToast("âš ️ Saved highlight settings locally (Google Sheet sync unreachable).", true);
         }
       } else {
-        showAppToast("âœ… Wait-Time Highlight settings saved locally!", false);
+        showAppToast("✅ Wait-Time Highlight settings saved locally!", false);
       }
     }
 
@@ -10382,13 +10382,13 @@ function doPost(e) {
       const intakes = locJobs.filter(j => (j.mode || "ORDER") === "INTAKE");
       const others = locJobs.filter(j => !intakes.includes(j));
 
-      let optsHtml = `<option value="">â€” Select a previously intaked job for ${formatStoreBadge(storeCode)} (${locJobs.length} open) â€”</option>`;
+      let optsHtml = `<option value="">—” Select a previously intaked job for ${formatStoreBadge(storeCode)} (${locJobs.length} open) —”</option>`;
       if (intakes.length > 0) {
         optsHtml += `<optgroup label="ðŸ†• Pending Customer Intakes (${intakes.length})">`;
         intakes.forEach(j => {
           const waitD = getJobWaitDays(j);
           const snippet = (j.orderDescription || j.boat || "No description").replace(/\s+/g, " ").substring(0, 38);
-          optsHtml += `<option value="${j.id}">${j.id} â€¢ ${j.customerName || "Walk-In"} â€” ${snippet} (${waitD}d)</option>`;
+          optsHtml += `<option value="${j.id}">${j.id} —¢ ${j.customerName || "Walk-In"} —” ${snippet} (${waitD}d)</option>`;
         });
         optsHtml += `</optgroup>`;
       }
@@ -10397,7 +10397,7 @@ function doPost(e) {
         others.forEach(j => {
           const waitD = getJobWaitDays(j);
           const snippet = (j.orderDescription || j.boat || "No description").replace(/\s+/g, " ").substring(0, 34);
-          optsHtml += `<option value="${j.id}">[${j.mode || "ORDER"}] ${j.id} â€¢ ${j.customerName || "Walk-In"} â€” ${snippet} (${waitD}d)</option>`;
+          optsHtml += `<option value="${j.id}">[${j.mode || "ORDER"}] ${j.id} —¢ ${j.customerName || "Walk-In"} —” ${snippet} (${waitD}d)</option>`;
         });
         optsHtml += `</optgroup>`;
       }
@@ -10588,7 +10588,7 @@ function doPost(e) {
         const highlightDays = isReady ? doneDays : waitDays;
 
         const waitEmoji = getTitleEmoji("Waiting", "⏱️");
-        const doneEmoji = getTitleEmoji("Days Done", "âœ…");
+        const doneEmoji = getTitleEmoji("Days Done", "✅");
         const compEmoji = getTitleEmoji("Completed", "ðŸ");
 
         let rowBg = "#ffffff";
@@ -10664,13 +10664,13 @@ function doPost(e) {
           <td class="drag-handle-cell">
             <span class="drag-grip" title="Drag to reorder">â˜°</span>
             <div class="reorder-mini-btns">
-              <button type="button" class="reorder-mini-btn" onclick="nudgeJobOrder('${job.id}', -1)" ${rowIdx === 0 ? "disabled" : ""} title="Move Up">â–²</button>
-              <button type="button" class="reorder-mini-btn" onclick="nudgeJobOrder('${job.id}', 1)" ${rowIdx === filtered.length - 1 ? "disabled" : ""} title="Move Down">â–¼</button>
+              <button type="button" class="reorder-mini-btn" onclick="nudgeJobOrder('${job.id}', -1)" ${rowIdx === 0 ? "disabled" : ""} title="Move Up">↑</button>
+              <button type="button" class="reorder-mini-btn" onclick="nudgeJobOrder('${job.id}', 1)" ${rowIdx === filtered.length - 1 ? "disabled" : ""} title="Move Down">↓</button>
             </div>
           </td>
           <td>
             <strong style="color:#003366;">${job.id}</strong><br>
-            <span style="font-size:11.5px; color:#475569;">Date: ${job.orderDate || "â€”"}</span><br>
+            <span style="font-size:11.5px; color:#475569;">Date: ${job.orderDate || "—”"}</span><br>
             ${waitBadgesHtml}
             ${isQ ? `<br><span style="font-size:11px; color:#b45309; font-weight:bold;">Valid thru: ${expDate}</span>` : ""}
             ${job.targetDate ? `<br><span style="font-size:11px; color:#c2410c; font-weight:bold;">⏰ Target: ${job.targetDate}</span>` : ""}
@@ -10682,8 +10682,8 @@ function doPost(e) {
           </td>
           <td>
             <strong>${job.customerName || "Walk-In"}</strong><br>
-            <span style="font-size:12px; color:#334155;">ðŸ“ž ${job.phone || "â€”"}</span><br>
-            <span style="font-size:11.5px; color:#0055a5; font-weight:bold;">â›µ ${job.boat || "â€”"}</span>
+            <span style="font-size:12px; color:#334155;">ðŸ“ž ${job.phone || "—”"}</span><br>
+            <span style="font-size:11.5px; color:#0055a5; font-weight:bold;">â›µ ${job.boat || "—”"}</span>
             ${job.marina ? `<br><span style="font-size:11px; color:#64748b;">ðŸ“ ${job.marina}</span>` : ""}
           </td>
           <td style="min-width:170px; max-width:340px;">
@@ -10695,7 +10695,7 @@ function doPost(e) {
               ${itemCount > 0 ? `${itemCount} SKU line(s): ${firstItems.substring(0, 65)}` : "Initial Intake (No SKUs priced yet)"}
             </div>
             <div style="font-size:11px; color:#475569; margin-top:2px;">
-              Assoc: ${job.associate || "â€”"} | Rigger: ${job.completedBy || "â€”"}
+              Assoc: ${job.associate || "—”"} | Rigger: ${job.completedBy || "—”"}
             </div>
           </td>
           <td>
@@ -10718,7 +10718,7 @@ function doPost(e) {
             <div class="tracker-actions-grid">
               <button type="button" class="teal" onclick="loadJobIntoIntakeTab('${job.id}')" title="Edit Customer Intake Info">ðŸ‘¤ Intake</button>
               <button type="button" onclick="loadJobIntoForm('${job.id}', false)" title="Open in 24-Row Quote/Order Form">ðŸ“ Form</button>
-              ${job.pdfUrl ? `<a href="${job.pdfUrl}" target="_blank" rel="noopener" class="btn-label success" title="Open Archived Bill PDF from Google Drive">â˜️ Bill PDF</a>` : `<button type="button" class="success" onclick="loadJobIntoForm('${job.id}', true)">ðŸ“„ PDF</button>`}
+              ${job.pdfUrl ? `<a href="${job.pdfUrl}" target="_blank" rel="noopener" class="btn-label success" title="Open Archived Bill PDF from Google Drive">â˜️ Bill PDF</a>` : `<button type="button" class="success" onclick="loadJobIntoForm('${job.id}', true)">📄 PDF</button>`}
               <button type="button" class="warning" onclick="openJobNotesViewer('${job.id}')" title="View or edit PO #, Tracking #, and Shop Notes">ðŸ“ Notes</button>
               ${renderTrackerSplitActionButtonsHtml(job)}
               ${(job.bid && job.bid.status === "OPEN")
@@ -10904,7 +10904,7 @@ function doPost(e) {
           const loc = STORES_BY_NUMBER[code];
           const badge = formatStoreBadge(loc.num);
           const shortName = loc.name.replace(/^West Marine\s+/i, "").replace(new RegExp("\\s*#" + loc.num + "$"), "");
-          htmlOpts += `<option value="${loc.num}">${badge} â€” ${shortName}</option>`;
+          htmlOpts += `<option value="${loc.num}">${badge} —” ${shortName}</option>`;
         });
         return htmlOpts;
       }
@@ -10962,7 +10962,7 @@ function doPost(e) {
       const chkQLbl = document.getElementById("isQuoteCheckboxLabel");
       if (chkQLbl) chkQLbl.textContent = `Quote (${qDays}-Day)`;
       const qBannerMain = document.getElementById("quoteBannerMainText");
-      if (qBannerMain) qBannerMain.textContent = `THIS QUOTE IS GOOD ONLY FOR ${qDays} DAYS FROM DATE OF ISSUE â€” ${qDisc.toUpperCase()}`;
+      if (qBannerMain) qBannerMain.textContent = `THIS QUOTE IS GOOD ONLY FOR ${qDays} DAYS FROM DATE OF ISSUE —” ${qDisc.toUpperCase()}`;
       const qBannerTax = document.getElementById("quoteBannerTaxSpan");
       if (qBannerTax) qBannerTax.textContent = taxMsg;
 
@@ -10973,7 +10973,7 @@ function doPost(e) {
 
       if (currentFormMode === "QUOTE") {
         document.getElementById("orderInfoBannerTitle").textContent = `Quote Specifications (${qDisc})`;
-        document.getElementById("totalRowLabel").textContent = `Quoted Price (Tax Not Included â€” ${qDisc}):`;
+        document.getElementById("totalRowLabel").textContent = `Quoted Price (Tax Not Included —” ${qDisc}):`;
       }
       updateQuoteExpirationDisplay();
 
@@ -11319,7 +11319,7 @@ function doPost(e) {
           });
         } catch (e2) {}
       }
-      showAppToast(`âœ… Pushed ${items.length} SKU price(s) to the <strong>SKU Catalog</strong> tab!`, false);
+      showAppToast(`✅ Pushed ${items.length} SKU price(s) to the <strong>SKU Catalog</strong> tab!`, false);
     }
 
     async function saveCloudSyncSettings() {
@@ -11567,7 +11567,7 @@ function doPost(e) {
         }
 
         const timeStr = new Date().toLocaleTimeString();
-        if (noteEl) noteEl.innerHTML = `ðŸŸ¢ <strong>Live Cloud Sync Active</strong> â€” Last synced at ${timeStr} (${TRACKED_JOBS.length} total jobs).`;
+        if (noteEl) noteEl.innerHTML = `ðŸŸ¢ <strong>Live Cloud Sync Active</strong> —” Last synced at ${timeStr} (${TRACKED_JOBS.length} total jobs).`;
         if (showNotification) setStatus(`âœ“ Synced ${TRACKED_JOBS.length} job(s) from Cloud Job Tracker at ${timeStr}.`);
       } catch (err) {
         if (noteEl) noteEl.innerHTML = `âš ️ Cloud sync unreachable (${err.message}). Tap <strong>â˜️ Live Sync</strong> at top-right to verify your deployment permissions ("Who has access: Anyone").`;
@@ -11834,7 +11834,7 @@ function doPost(e) {
 
       document.getElementById("bidVerifiedManagerBadge").textContent = `ðŸ”“ ${mgr.name} (${formatStoreBadge(mgr.storeNum)})`;
       document.getElementById("bidJobSummaryCard").innerHTML = `
-        <strong>${job.id}</strong> â€¢ ${job.customerName || "Walk-In"} (${job.boat || "No boat listed"}) â€¢
+        <strong>${job.id}</strong> —¢ ${job.customerName || "Walk-In"} (${job.boat || "No boat listed"}) —¢
         <strong style="color:#003366;">${job.grandTotal || "$0.00"}</strong> (${(job.lineItems || []).length} SKU lines)<br>
         <span style="color:#475569;">${(job.orderDescription || "No description").substring(0, 140)}</span>
       `;
@@ -11850,7 +11850,7 @@ function doPost(e) {
         return `
           <label class="bid-store-chk-label" style="${isOrig ? 'opacity:0.65;' : ''}">
             <input type="checkbox" class="bid-target-store-chk" value="${code}" ${isChecked ? "checked" : ""} style="width:auto;">
-            <span>${formatStoreBadge(code)} â€” ${st.name.replace("West Marine ", "").replace(" #" + code, "")}${isOrig ? " (Origin)" : ""}</span>
+            <span>${formatStoreBadge(code)} —” ${st.name.replace("West Marine ", "").replace(" #" + code, "")}${isOrig ? " (Origin)" : ""}</span>
           </label>
         `;
       }).join("");
@@ -11991,7 +11991,7 @@ function doPost(e) {
             <div>
               <strong style="color:#9d174d; font-size:14px;">ðŸ”” ${incoming.length} New Job${incoming.length > 1 ? "s" : ""} Available for Bid (${formatStoreBadge(myStore)})</strong>
               <div style="font-size:12px; color:#334155;">
-                Latest: <strong>${first.id}</strong> from ${formatStoreBadge(first.bid.originatingStore)} â€” ${first.customerName || "Customer"} (${first.grandTotal || "$0.00"})
+                Latest: <strong>${first.id}</strong> from ${formatStoreBadge(first.bid.originatingStore)} —” ${first.customerName || "Customer"} (${first.grandTotal || "$0.00"})
               </div>
             </div>
             <button type="button" class="magenta" style="padding:7px 13px; font-size:12.5px;" onclick="openIncomingBidModal('${first.id}')">ðŸ‘€ Review &amp; Respond</button>
@@ -12088,7 +12088,7 @@ function doPost(e) {
 
       document.getElementById("incomingBidHeaderMeta").innerHTML = `
         <strong>Originating Shop:</strong> ${origStoreObj.name} (Posted by ${job.bid.originatingManager || "Manager"})<br>
-        <strong>Job ID:</strong> ${job.id} &nbsp;|&nbsp; <strong>Customer:</strong> ${job.customerName || "Walk-In"} &nbsp;|&nbsp; <strong>Boat:</strong> ${job.boat || "â€”"}<br>
+        <strong>Job ID:</strong> ${job.id} &nbsp;|&nbsp; <strong>Customer:</strong> ${job.customerName || "Walk-In"} &nbsp;|&nbsp; <strong>Boat:</strong> ${job.boat || "—”"}<br>
         <strong>Quoted Value:</strong> <span style="color:#003366; font-weight:bold; font-size:14px;">${job.grandTotal || "$0.00"}</span> (+ Tax) &nbsp;|&nbsp;
         <strong>Target Date:</strong> ${job.targetDate || "Not specified"}
       `;
@@ -12105,7 +12105,7 @@ function doPost(e) {
       } else {
         itemsBody.innerHTML = items.map(it => `
           <tr>
-            <td><strong>${it.sku || "â€”"}</strong></td>
+            <td><strong>${it.sku || "—”"}</strong></td>
             <td>${it.desc || ""}</td>
             <td style="text-align:center;">${it.qty || ""}</td>
             <td style="text-align:right;">${it.cost ? "$" + it.cost : ""}</td>
@@ -12115,7 +12115,7 @@ function doPost(e) {
       }
 
       document.getElementById("incomingBidStoreNote").value = "";
-      document.getElementById("btnIncomingBidAccept").textContent = isFirstCome ? "âœ… Accept & Claim Job Now" : "âœ… Submit Bid / Accept";
+      document.getElementById("btnIncomingBidAccept").textContent = isFirstCome ? "✅ Accept & Claim Job Now" : "✅ Submit Bid / Accept";
       document.getElementById("incomingBidModal").style.display = "flex";
     }
 
@@ -12210,9 +12210,9 @@ function doPost(e) {
       if (decision === "ACCEPT") {
         const finalBidJob = (serverResult && serverResult.job) ? serverResult.job : job;
         if (job.bid.claimMode === "FIRST_COME") {
-          showAppToast(`âœ… <strong>${job.id}</strong> claimed by ${formatStoreBadge(myStore)} â€” opening print work order...`);
+          showAppToast(`✅ <strong>${job.id}</strong> claimed by ${formatStoreBadge(myStore)} —” opening print work order...`);
         } else {
-          showAppToast(`âœ… Bid submitted for <strong>${job.id}</strong> â€” opening print work order...`);
+          showAppToast(`✅ Bid submitted for <strong>${job.id}</strong> —” opening print work order...`);
         }
         try { printGenerated3PagePdf(finalBidJob); } catch (e) {}
       } else {
@@ -12228,7 +12228,7 @@ function doPost(e) {
       document.getElementById("reviewBidsJobIdBadge").textContent = job.id;
       const modeText = job.bid.claimMode === "FIRST_COME" ? "âš¡ First-Come, First-Served" : "ðŸ† Manager-Awarded";
       document.getElementById("reviewBidsSummaryBox").innerHTML = `
-        <strong>Customer:</strong> ${job.customerName || "Walk-In"} (${job.boat || "â€”"}) &nbsp;|&nbsp;
+        <strong>Customer:</strong> ${job.customerName || "Walk-In"} (${job.boat || "—”"}) &nbsp;|&nbsp;
         <strong>Total:</strong> ${job.grandTotal || "$0.00"} &nbsp;|&nbsp; <strong>Mode:</strong> ${modeText}<br>
         <strong>Originating Store:</strong> ${formatStoreBadge(job.bid.originatingStore)} (by ${job.bid.originatingManager || "Manager"})
         ${job.bid.note ? `<br><strong>Instructions:</strong> ${job.bid.note}` : ""}
@@ -12247,15 +12247,15 @@ function doPost(e) {
           let statusHtml = `<span style="color:#64748b; font-weight:bold;">⏳ Waiting for response</span>`;
           let awardBtn = "";
           if (r && r.decision === "ACCEPT") {
-            statusHtml = `<span style="color:#15803d; font-weight:bold;">âœ… Accepted</span>${r.note ? ` â€” <em>"${r.note}"</em>` : ""}`;
+            statusHtml = `<span style="color:#15803d; font-weight:bold;">✅ Accepted</span>${r.note ? ` —” <em>"${r.note}"</em>` : ""}`;
             awardBtn = `<button type="button" class="success" style="padding:6px 12px; font-size:12px;" onclick="awardJobToStore('${job.id}', '${code}')">ðŸ† Award to ${formatStoreBadge(code)}</button>`;
           } else if (r && r.decision === "REJECT") {
-            statusHtml = `<span style="color:#dc2626; font-weight:bold;">âŒ Declined</span>${r.note ? ` â€” <em>"${r.note}"</em>` : ""}`;
+            statusHtml = `<span style="color:#dc2626; font-weight:bold;">âŒ Declined</span>${r.note ? ` —” <em>"${r.note}"</em>` : ""}`;
           }
           return `
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:9px 10px; border:1px solid #e2e8f0; border-radius:7px; margin-bottom:6px; background:#fff;">
               <div style="font-size:12.5px;">
-                <strong>${formatStoreBadge(code)} â€” ${st.name.replace("West Marine ", "")}</strong><br>
+                <strong>${formatStoreBadge(code)} —” ${st.name.replace("West Marine ", "")}</strong><br>
                 ${statusHtml}
               </div>
               <div>${awardBtn}</div>
@@ -12420,7 +12420,7 @@ function doPost(e) {
       if (singleSel) {
         singleSel.innerHTML = Object.keys(STORES_BY_NUMBER).map(code => {
           const st = STORES_BY_NUMBER[code];
-          return `<option value="${code}">${formatStoreBadge(code)} â€” ${st.name.replace("West Marine ", "")}${code === origStore ? " (Origin)" : ""}</option>`;
+          return `<option value="${code}">${formatStoreBadge(code)} —” ${st.name.replace("West Marine ", "")}${code === origStore ? " (Origin)" : ""}</option>`;
         }).join("");
         const firstOther = Object.keys(STORES_BY_NUMBER).find(c => c !== origStore) || origStore;
         singleSel.value = firstOther;
@@ -12460,7 +12460,7 @@ function doPost(e) {
       }
       const storeOpts = Object.keys(STORES_BY_NUMBER).map(code => {
         const st = STORES_BY_NUMBER[code];
-        return `<option value="${code}">${formatStoreBadge(code)} â€” ${st.name.replace("West Marine ", "").replace(" #" + code, "")}</option>`;
+        return `<option value="${code}">${formatStoreBadge(code)} —” ${st.name.replace("West Marine ", "").replace(" #" + code, "")}</option>`;
       }).join("");
 
       container.innerHTML = daActiveBuildsDraft.map((b, bIdx) => {
@@ -12471,12 +12471,12 @@ function doPost(e) {
           ? "background:#dcfce7; color:#166534; border:1px solid #86efac;"
           : "background:#fee2e2; color:#991b1b; border:1px solid #fca5a5;";
         const badgeText = diff === 0
-          ? `${assignedSum} / ${b.totalQty} assigned âœ…`
+          ? `${assignedSum} / ${b.totalQty} assigned ✅`
           : (diff > 0 ? `${diff} remaining âš ️` : `Over by ${Math.abs(diff)} âš ️`);
 
         const modeToggleHtml = b.totalQty > 1 ? `
           <div style="display:inline-flex; border:1px solid #818cf8; border-radius:6px; overflow:hidden; margin-top:5px;">
-            <button type="button" onclick="daSetBuildViewMode(${bIdx}, 'UNITS')" style="padding:3px 8px; font-size:11px; border-radius:0; background:${b.viewMode === 'UNITS' ? '#3730a3' : '#fff'}; color:${b.viewMode === 'UNITS' ? '#fff' : '#312e81'};">Individual Units (1â€“${b.totalQty})</button>
+            <button type="button" onclick="daSetBuildViewMode(${bIdx}, 'UNITS')" style="padding:3px 8px; font-size:11px; border-radius:0; background:${b.viewMode === 'UNITS' ? '#3730a3' : '#fff'}; color:${b.viewMode === 'UNITS' ? '#fff' : '#312e81'};">Individual Units (1—“${b.totalQty})</button>
             <button type="button" onclick="daSetBuildViewMode(${bIdx}, 'QTY')" style="padding:3px 8px; font-size:11px; border-radius:0; background:${b.viewMode === 'QTY' ? '#3730a3' : '#fff'}; color:${b.viewMode === 'QTY' ? '#fff' : '#312e81'};">By Quantity</button>
           </div>
         ` : "";
@@ -12648,7 +12648,7 @@ function doPost(e) {
           const sc = a.storeNum;
           if (!perShopData[sc]) perShopData[sc] = { totalBuilds: 0, buildsSummary: [], skuMap: {} };
           perShopData[sc].totalBuilds += q;
-          perShopData[sc].buildsSummary.push(`${q} of ${b.totalQty}x â€” ${b.label}`);
+          perShopData[sc].buildsSummary.push(`${q} of ${b.totalQty}x —” ${b.label}`);
           (b.perUnitItems || []).forEach(pi => {
             const key = `${pi.sku || ""}||${pi.desc || ""}`;
             const addQty = Math.round((pi.qtyPerUnit || 0) * q * 100) / 100;
@@ -12734,7 +12734,7 @@ function doPost(e) {
       const origStoreObj = STORES_BY_NUMBER[origStoreCode] || { name: "Store " + formatStoreBadge(origStoreCode) };
       const itemsToShow = isSplit ? (splitPart.items || []) : (job.lineItems || []);
       const buildsListHtml = (isSplit && Array.isArray(splitPart.buildsSummary) && splitPart.buildsSummary.length)
-        ? `<div style="margin-bottom:6px; padding:6px 8px; background:#fff; border:1px solid #818cf8; border-radius:6px;"><strong style="color:#312e81;">ðŸ”€ Your Assigned Builds:</strong><br>${splitPart.buildsSummary.map(s => "â€¢ " + s).join("<br>")}</div>`
+        ? `<div style="margin-bottom:6px; padding:6px 8px; background:#fff; border:1px solid #818cf8; border-radius:6px;"><strong style="color:#312e81;">ðŸ”€ Your Assigned Builds:</strong><br>${splitPart.buildsSummary.map(s => "—¢ " + s).join("<br>")}</div>`
         : "";
 
       document.getElementById("incomingAssignBadge").textContent = isSplit
@@ -12743,9 +12743,9 @@ function doPost(e) {
 
       document.getElementById("incomingAssignHeaderMeta").innerHTML = `
         <strong>Assigned By:</strong> ${meta.assignedBy || "Manager"} (${origStoreObj.name})<br>
-        <strong>Job ID:</strong> ${job.id} &nbsp;|&nbsp; <strong>Customer:</strong> ${job.customerName || "Walk-In"} &nbsp;|&nbsp; <strong>Boat:</strong> ${job.boat || "â€”"}<br>
+        <strong>Job ID:</strong> ${job.id} &nbsp;|&nbsp; <strong>Customer:</strong> ${job.customerName || "Walk-In"} &nbsp;|&nbsp; <strong>Boat:</strong> ${job.boat || "—”"}<br>
         ${isSplit
-          ? `<strong>Billing:</strong> <span style="color:#312e81; font-weight:bold;">Unified Customer Bill handled by ${formatStoreBadge(origStoreCode)}</span> â€” Ship/transfer completed builds back to ${formatStoreBadge(origStoreCode)}.`
+          ? `<strong>Billing:</strong> <span style="color:#312e81; font-weight:bold;">Unified Customer Bill handled by ${formatStoreBadge(origStoreCode)}</span> —” Ship/transfer completed builds back to ${formatStoreBadge(origStoreCode)}.`
           : `<strong>Job Total:</strong> <span style="color:#003366; font-weight:bold;">${job.grandTotal || "$0.00"}</span> (+ Tax) &nbsp;|&nbsp; <strong>Target Date:</strong> ${job.targetDate || "Not specified"}`
         }
       `;
@@ -12765,7 +12765,7 @@ function doPost(e) {
         ? `<tr><td colspan="5" style="text-align:center; padding:12px; color:#64748b;">No SKU line items attached yet.</td></tr>`
         : itemsToShow.map(it => `
           <tr>
-            <td><strong>${it.sku || "â€”"}</strong></td>
+            <td><strong>${it.sku || "—”"}</strong></td>
             <td>${it.desc || ""}</td>
             <td style="text-align:center;">${it.qty || ""}</td>
             <td style="text-align:right;">${it.cost ? "$" + it.cost : ""}</td>
@@ -12800,7 +12800,7 @@ function doPost(e) {
           storeName: splitPart.storeName || job.storeName,
           lineItems: subItems,
           grandTotal: "$" + subTotal.toFixed(2),
-          orderDescription: `[SPLIT BUILD FOR ${formatStoreBadge(code)} â€” UNIFIED BILL AT ${formatStoreBadge(splitPart.originatingStore)}]\n${buildHeader}` + (job.orderDescription || ""),
+          orderDescription: `[SPLIT BUILD FOR ${formatStoreBadge(code)} —” UNIFIED BILL AT ${formatStoreBadge(splitPart.originatingStore)}]\n${buildHeader}` + (job.orderDescription || ""),
           transferToStore: splitPart.originatingStore || job.transferToStore
         });
       }
@@ -12858,11 +12858,11 @@ function doPost(e) {
       }
 
       btn.disabled = false;
-      btn.textContent = "âœ… Acknowledge Assignment";
+      btn.textContent = "✅ Acknowledge Assignment";
       saveTrackedJobsLocally();
       document.getElementById("incomingAssignModal").style.display = "none";
       renderJobTrackerTable();
-      showAppToast(`âœ… Assignment acknowledged for <strong>${job.id}</strong> â€” opening print work order...`);
+      showAppToast(`✅ Assignment acknowledged for <strong>${job.id}</strong> —” opening print work order...`);
       // Automatically open print page pop-up for this shop's work order / split build
       printShopSplitBuildPdf(job.id, myStore, true);
       setTimeout(() => checkAndShowIncomingBidPopup(), 600);
@@ -12876,7 +12876,7 @@ function doPost(e) {
       });
       if (pendingShops.length > 0) {
         const listStr = pendingShops.map(c => `${formatStoreBadge(c)} (${job.assignments[c].status || "Assigned"})`).join(", ");
-        alert(`âš ️ Cannot mark ${job.id} as Ready for Pickup or Completed yet!\n\nThe following split-build shop(s) must mark their build Completed first:\nâ€¢ ${listStr}`);
+        alert(`âš ️ Cannot mark ${job.id} as Ready for Pickup or Completed yet!\n\nThe following split-build shop(s) must mark their build Completed first:\n—¢ ${listStr}`);
         return false;
       }
       return true;
@@ -12952,11 +12952,11 @@ function doPost(e) {
       }
 
       btn.disabled = false;
-      btn.textContent = "âœ… Mark My Build Completed";
+      btn.textContent = "✅ Mark My Build Completed";
       saveTrackedJobsLocally();
       document.getElementById("completeSplitModal").style.display = "none";
       renderJobTrackerTable();
-      showAppToast(`âœ… <strong>${formatStoreBadge(activeCompleteSplitStoreCode)}</strong> marked split build completed${tracking ? " (Track#: " + tracking + ")" : ""}!`);
+      showAppToast(`✅ <strong>${formatStoreBadge(activeCompleteSplitStoreCode)}</strong> marked split build completed${tracking ? " (Track#: " + tracking + ")" : ""}!`);
     }
 
     function renderTrackerSplitProgressHtml(job) {
@@ -12966,9 +12966,9 @@ function doPost(e) {
       const chips = keys.map(code => {
         const a = job.assignments[code];
         const isDone = (a.status === "Completed");
-        const trk = a.trackingNum ? ` â€¢ #${a.trackingNum}` : "";
+        const trk = a.trackingNum ? ` —¢ #${a.trackingNum}` : "";
         const bCount = a.totalBuilds ? `${a.totalBuilds} bld` : `${(a.items || []).length} items`;
-        return `<span class="split-shop-chip ${isDone ? "done" : "pending"}" title="${(a.buildsSummary || []).join(" | ") || a.completionNote || ""}">${formatStoreBadge(code)}: ${isDone ? "âœ… Done" : (a.status || "Assigned")} (${bCount})${trk}</span>`;
+        return `<span class="split-shop-chip ${isDone ? "done" : "pending"}" title="${(a.buildsSummary || []).join(" | ") || a.completionNote || ""}">${formatStoreBadge(code)}: ${isDone ? "✅ Done" : (a.status || "Assigned")} (${bCount})${trk}</span>`;
       }).join("");
       return `<div class="split-progress-strip">${chips}</div>`;
     }
@@ -12978,11 +12978,11 @@ function doPost(e) {
       const myStore = getCurrentViewerStoreCode();
       const part = job.assignments[myStore];
       if (!part) return "";
-      let btns = `<button type="button" class="indigo" onclick="printShopSplitBuildPdf('${job.id}', '${myStore}')" title="Print Shop Build Sheet PDF for ${formatStoreBadge(myStore)}'s assigned items only">ðŸ“„ Split PDF</button>`;
+      let btns = `<button type="button" class="indigo" onclick="printShopSplitBuildPdf('${job.id}', '${myStore}')" title="Print Shop Build Sheet PDF for ${formatStoreBadge(myStore)}'s assigned items only">📄 Split PDF</button>`;
       if (part.status !== "Completed") {
         btns += `<button type="button" class="success" onclick="openCompleteSplitModal('${job.id}', '${myStore}')" title="Mark ${formatStoreBadge(myStore)}'s split build completed & add tracking #">ðŸ“¦ Done</button>`;
       } else {
-        btns += `<span style="font-size:10.5px; color:#15803d; font-weight:bold; display:flex; align-items:center; justify-content:center;">âœ… Built</span>`;
+        btns += `<span style="font-size:10.5px; color:#15803d; font-weight:bold; display:flex; align-items:center; justify-content:center;">✅ Built</span>`;
       }
       return btns;
     }
@@ -12991,8 +12991,8 @@ function doPost(e) {
       const sNotes = String(job.statusNotes || "").trim();
       const aNotes = String(job.additionalNotes || "").trim();
       if (!sNotes && !aNotes) return "";
-      const combined = [sNotes, aNotes].filter(Boolean).join(" â€¢ ");
-      const safePreview = combined.replace(/</g, "&lt;").replace(/>/g, "&gt;").substring(0, 110) + (combined.length > 110 ? "â€¦" : "");
+      const combined = [sNotes, aNotes].filter(Boolean).join(" —¢ ");
+      const safePreview = combined.replace(/</g, "&lt;").replace(/>/g, "&gt;").substring(0, 110) + (combined.length > 110 ? "—¦" : "");
       return `<div class="notes-preview-pill" onclick="openJobNotesViewer('${job.id}')" title="Click to view or edit full notes, PO #, and Tracking #">ðŸ“ ${safePreview}</div>`;
     }
 
@@ -13050,13 +13050,13 @@ function doPost(e) {
       const job = TRACKED_JOBS.find(j => j.id === jobId);
       if (!job) return;
       activeNotesViewerJobId = jobId;
-      document.getElementById("notesViewerJobBadge").textContent = `${job.id} â€¢ ${job.customerName || "Customer"}`;
+      document.getElementById("notesViewerJobBadge").textContent = `${job.id} —¢ ${job.customerName || "Customer"}`;
 
       const spBox = document.getElementById("notesViewerSplitSummary");
       if (job.assignments && typeof job.assignments === "object" && Object.keys(job.assignments).length > 0) {
         const lines = Object.keys(job.assignments).map(c => {
           const a = job.assignments[c];
-          return `<div><strong>${formatStoreBadge(c)}</strong>: ${a.status || "Assigned"}${a.trackingNum ? ` â€” <strong>Track#: ${a.trackingNum}</strong>` : ""}${a.carrier ? ` (${a.carrier})` : ""}${a.completionNote ? ` â€” <em>${a.completionNote}</em>` : ""}</div>`;
+          return `<div><strong>${formatStoreBadge(c)}</strong>: ${a.status || "Assigned"}${a.trackingNum ? ` —” <strong>Track#: ${a.trackingNum}</strong>` : ""}${a.carrier ? ` (${a.carrier})` : ""}${a.completionNote ? ` —” <em>${a.completionNote}</em>` : ""}</div>`;
         }).join("");
         spBox.innerHTML = `<strong style="color:#312e81;">ðŸ”€ Split Build Status &amp; Tracking:</strong>${lines}`;
         spBox.style.display = "block";
