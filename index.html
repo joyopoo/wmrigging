@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -1459,10 +1459,10 @@
     </div>
     <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
       <button type="button" class="sync-pill" id="configSyncPill" onclick="syncSheetConfigFromCloud(true)" title="Pull latest Locations, Staff, Labor SKUs, Settings & SKU Prices from Google Sheet">
-        âš™ï¸ <span id="configSyncStatusText">Sync Sheet Config</span>
+        âš™️ <span id="configSyncStatusText">Sync Sheet Config</span>
       </button>
       <button type="button" class="sync-pill" id="cloudSyncPill" onclick="openCloudSetupModal()">
-        â˜ï¸ <span id="cloudSyncStatusText">Setup Multi-Device Sync</span>
+        â˜️ <span id="cloudSyncStatusText">Setup Multi-Device Sync</span>
       </button>
     </div>
   </div>
@@ -1535,13 +1535,13 @@
           <div style="display:flex; gap:14px; align-items:center; padding-top:6px; font-size:13.5px;">
             <label style="font-weight:normal; cursor:pointer;"><input type="checkbox" style="width:auto" id="itPrefCall" checked> ðŸ“ž Call</label>
             <label style="font-weight:normal; cursor:pointer;"><input type="checkbox" style="width:auto" id="itPrefText" checked> ðŸ’¬ Text</label>
-            <label style="font-weight:normal; cursor:pointer;"><input type="checkbox" style="width:auto" id="itPrefEmail"> âœ‰ï¸ Email</label>
+            <label style="font-weight:normal; cursor:pointer;"><input type="checkbox" style="width:auto" id="itPrefEmail"> âœ‰️ Email</label>
           </div>
         </div>
         <div class="form-group">
           <label>Account Type &amp; Pro Account #:</label>
           <div style="display:flex; gap:8px; align-items:center; padding-top:4px; font-size:13.5px; flex-wrap:wrap;">
-            <label style="font-weight:bold; color:#003366; cursor:pointer; white-space:nowrap;"><input type="checkbox" style="width:auto" id="itIsPro"> â­ Pro Account</label>
+            <label style="font-weight:bold; color:#003366; cursor:pointer; white-space:nowrap;"><input type="checkbox" style="width:auto" id="itIsPro"> ⭐ Pro Account</label>
             <input type="text" id="itProAccountNum" placeholder="Pro Account #" style="flex:1; min-width:130px; padding:6px 8px; font-size:13px;" oninput="if(this.value.trim()) document.getElementById('itIsPro').checked = true;">
           </div>
         </div>
@@ -1668,7 +1668,7 @@
         </div>
 
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn-outline-danger" onclick="clearIntakeTabForm(false)">ðŸ—‘ï¸ Clear</button>
+          <button type="button" class="btn-outline-danger" onclick="clearIntakeTabForm(false)">ðŸ—‘️ Clear</button>
           <button type="button" class="warning" onclick="saveIntakeAndConvertToForm('QUOTE')" title="Save Intake and open in 24-row Quote Mode">ðŸ“‹ Build Quote</button>
           <button type="button" onclick="saveIntakeAndConvertToForm('ORDER')" title="Save Intake and open in 24-row Work Order Mode">ðŸ“¦ Build Order</button>
           <button type="button" class="magenta" onclick="startPutCurrentIntakeOutForBid()" title="Manager PIN required: Save this intake and send it out for bid to selected or all stores">ðŸ“¢ Put Out for Bid</button>
@@ -1775,15 +1775,15 @@
         <div class="toolbar-group-left">
           <span class="toolbar-group-label">Build &amp; Add:</span>
           <button type="button" class="teal" onclick="openQuickRopeBuildModal()" title="Guided Rope Build: pick rope type, size, color, finished length, splice allowance & duplicate qty"><span data-title-emoji="Quick Rope Build">ðŸª¢</span> Rope Build</button>
-          <button type="button" class="indigo" onclick="openQuickWireBuildModal()" title="Guided Wire Build: pick 1x19 or 7x19, 304/316 SS, size, end fittings, swage labor & duplicate qty"><span data-title-emoji="Quick Wire Build">â›“ï¸</span> Wire Build</button>
-          <button type="button" class="purple" onclick="openLaborModal()"><span data-title-emoji="Labor & Splice SKUs">ðŸ› ï¸</span> Labor &amp; Splice</button>
-          <button type="button" class="secondary" onclick="openDatabaseModal()"><span data-title-emoji="SKU Catalog">ðŸ—„ï¸</span> Catalog (<span id="skuCountSpan">9,491</span>)</button>
+          <button type="button" class="indigo" onclick="openQuickWireBuildModal()" title="Guided Wire Build: pick 1x19 or 7x19, 304/316 SS, size, end fittings, swage labor & duplicate qty"><span data-title-emoji="Quick Wire Build">â›“️</span> Wire Build</button>
+          <button type="button" class="purple" onclick="openLaborModal()"><span data-title-emoji="Labor & Splice SKUs">ðŸ› ️</span> Labor &amp; Splice</button>
+          <button type="button" class="secondary" onclick="openDatabaseModal()"><span data-title-emoji="SKU Catalog">ðŸ—„️</span> Catalog (<span id="skuCountSpan">9,491</span>)</button>
         </div>
         <div class="toolbar-group-right">
           <div class="action-dropdown-wrap">
-            <button type="button" class="secondary" onclick="toggleToolbarMenu('moreToolsMenu', event)">âš™ï¸ More Tools â–¾</button>
+            <button type="button" class="secondary" onclick="toggleToolbarMenu('moreToolsMenu', event)">âš™️ More Tools â–¾</button>
             <div id="moreToolsMenu" class="action-dropdown-menu">
-              <button type="button" class="action-dropdown-item" onclick="closeAllToolbarMenus(); openLiveOcrModal('tag');"><span data-title-emoji="Snap Shelf Tag">ðŸ·ï¸</span> Snap Shelf Tag (Camera OCR)</button>
+              <button type="button" class="action-dropdown-item" onclick="closeAllToolbarMenus(); openLiveOcrModal('tag');"><span data-title-emoji="Snap Shelf Tag">ðŸ·️</span> Snap Shelf Tag (Camera OCR)</button>
               <button type="button" class="action-dropdown-item" onclick="closeAllToolbarMenus(); openQuickCustomerModal();"><span data-title-emoji="Quick Customer Intake">ðŸ‘¤</span> Quick Customer Edit Modal</button>
             </div>
           </div>
@@ -1822,7 +1822,7 @@
               <button type="button" class="action-dropdown-item item-teal" onclick="closeAllToolbarMenus(); completeCurrentOrderAndArchivePdf();"><span data-title-emoji="Mark Completed & Archive PDF">ðŸ</span> Mark Completed &amp; Archive PDF</button>
             </div>
           </div>
-          <button type="button" class="btn-outline-danger" onclick="clearOrderForm()" title="Clear this form"><span data-title-emoji="Clear">ðŸ—‘ï¸</span> Clear</button>
+          <button type="button" class="btn-outline-danger" onclick="clearOrderForm()" title="Clear this form"><span data-title-emoji="Clear">ðŸ—‘️</span> Clear</button>
         </div>
       </div>
 
@@ -1853,7 +1853,7 @@
 
       <!-- PRO ACCOUNT PRICING NOTICE (Screen Only) -->
       <div class="pro-pricing-banner no-print" id="proPricingActiveBanner">
-        â­ PRO ACCOUNT PRICING ACTIVE â€” Any price edits on this form apply to this order ONLY and will NOT overwrite retail SKU catalog pricing.
+        ⭐ PRO ACCOUNT PRICING ACTIVE â€” Any price edits on this form apply to this order ONLY and will NOT overwrite retail SKU catalog pricing.
       </div>
 
       <!-- Top Row: Order/Quote, Order Date, Completed Date, Receiving Associate, Order Completed By -->
@@ -1861,7 +1861,7 @@
         <div class="field-line">
           <label style="cursor:pointer;"><input type="checkbox" style="width:auto" id="isOrder" checked onchange="onOrderQuoteCheckboxChange('ORDER')"> Order</label>
           <label style="margin-left:8px; cursor:pointer;"><input type="checkbox" style="width:auto" id="isQuote" onchange="onOrderQuoteCheckboxChange('QUOTE')"> <span id="isQuoteCheckboxLabel">Quote (30-Day)</span></label>
-          <label style="margin-left:8px; cursor:pointer; color:#003366;"><input type="checkbox" style="width:auto" id="isProCustomer" onchange="onProCustomerToggle()"> â­ Pro</label>
+          <label style="margin-left:8px; cursor:pointer; color:#003366;"><input type="checkbox" style="width:auto" id="isProCustomer" onchange="onProCustomerToggle()"> ⭐ Pro</label>
         </div>
         <div class="field-line">
           <label id="metaDateLabel">Order Date:</label>
@@ -2023,12 +2023,12 @@
         <div>
           <h3 style="margin:0; color:#003366; font-size:19px;"><span data-title-emoji="Live Job Tracker">ðŸ“‹</span> West Marine Rigging â€” Live Job Tracker Board</h3>
           <div style="font-size:12px; color:#64748b; margin-top:2px;" id="trackerLastSyncNote">
-            Showing saved jobs. Configure <strong>â˜ï¸ Multi-Device Sync</strong> to sync live between your phone and shop computer.
+            Showing saved jobs. Configure <strong>â˜️ Multi-Device Sync</strong> to sync live between your phone and shop computer.
           </div>
         </div>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <label style="font-size:12px; font-weight:bold; color:#0f172a; display:flex; align-items:center; gap:4px; background:#f1f5f9; padding:6px 10px; border-radius:6px; border:1px solid #cbd5e1; cursor:pointer;">
-            <input type="checkbox" id="autoRefreshToggle" checked onchange="toggleAutoRefresh()"> <span id="autoRefreshLabelText">â±ï¸ Auto-Sync (15s)</span>
+            <input type="checkbox" id="autoRefreshToggle" checked onchange="toggleAutoRefresh()"> <span id="autoRefreshLabelText">⏱️ Auto-Sync (15s)</span>
           </label>
           <button type="button" class="purple" style="padding:8px 11px; font-size:12.5px;" onclick="openAgeHighlightModal()" title="Customize wait-time highlight days & colors (syncs with Google Sheet)">ðŸŽ¨ Wait Colors</button>
           <button type="button" class="teal" style="padding:8px 12px; font-size:12.5px;" onclick="syncJobsFromCloud(true)">ðŸ”„ Sync Now</button>
@@ -2093,7 +2093,7 @@
       <!-- Wait-Time Color Highlight Legend (Editable in App & Google Sheet) -->
       <div class="age-legend-strip" id="ageLegendStrip">
         <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
-          <strong>â±ï¸ Wait Highlight:</strong>
+          <strong>⏱️ Wait Highlight:</strong>
           <span><span class="age-swatch" id="legendSwatchFresh" style="background:#f0fdf4;"></span><span id="legendTextFresh">Fresh (&lt; 3d)</span></span>
           <span><span class="age-swatch" id="legendSwatchWarn" style="background:#fef9c3;"></span><span id="legendTextWarn">Aging (3â€“6d)</span></span>
           <span><span class="age-swatch" id="legendSwatchUrgent" style="background:#fee2e2;"></span><span id="legendTextUrgent">Overdue (7d+)</span></span>
@@ -2197,7 +2197,7 @@
   <!-- ===================================================================== -->
   <div id="cloudSetupModal" class="modal-overlay">
     <div class="modal-content" style="max-width:700px;">
-      <h3>â˜ï¸ Multi-Device Live Job Tracker Sync Setup</h3>
+      <h3>â˜️ Multi-Device Live Job Tracker Sync Setup</h3>
       <p style="font-size:13px; color:#475569; margin-top:-6px;">
         Connect a free <strong>Google Sheet</strong> or <strong>Firebase Realtime Database</strong> so jobs uploaded from your phone appear immediately on your shop computer or tablet.
       </p>
@@ -2220,7 +2220,7 @@
 
       <!-- Troubleshooting Banner for "Failed to fetch" -->
       <div style="background:#fffbeb; border:1px solid #f59e0b; border-radius:8px; padding:10px 12px; margin-bottom:12px; font-size:12px; color:#92400e; line-height:1.45;">
-        <strong>ðŸ› ï¸ Seeing "Cloud sync unreachable (Failed to fetch)"? Check these 4 things:</strong>
+        <strong>ðŸ› ️ Seeing "Cloud sync unreachable (Failed to fetch)"? Check these 4 things:</strong>
         <ol style="margin:4px 0 0 18px; padding:0;">
           <li><strong>Click Save (ðŸ’¾) BEFORE Deploy:</strong> In Apps Script, press <code>Ctrl+S</code> (or click ðŸ’¾) <em>before</em> clicking <strong>Deploy &rarr; New deployment</strong>. If you edit the code later, you must click <strong>Deploy &rarr; New deployment</strong> to generate a live build.</li>
           <li><strong>Set "Who has access" to <code>Anyone</code>:</strong> Do <em>not</em> select "Only myself" or "Anyone with a Google Account" (those redirect to a Google login screen and cause <code>Failed to fetch</code>).</li>
@@ -2495,7 +2495,7 @@ function formatSampleAndNotes(job) {
   } else if (job.sampleNotes) {
     parts.push("ðŸ“¦ Sample: " + job.sampleNotes);
   }
-  if (job.targetDate) parts.push("â° Target Date: " + job.targetDate);
+  if (job.targetDate) parts.push("⏰ Target Date: " + job.targetDate);
   if (job.assignments && typeof job.assignments === "object") {
     var sKeys = Object.keys(job.assignments);
     if (sKeys.length > 0) {
@@ -3226,7 +3226,7 @@ function doPost(e) {
     <div class="modal-content">
       <h3>ðŸ‘¤ Fast Customer &amp; Order Intake</h3>
       <p style="font-size:12px; color:#555; margin-top:-6px; margin-bottom:10px;">
-        Type or tab through fields below, tap quick-chips, or use your phone keyboard's microphone ðŸŽ™ï¸ / text-scan `[â‰¡]` key for instant entry.
+        Type or tab through fields below, tap quick-chips, or use your phone keyboard's microphone ðŸŽ™️ / text-scan `[â‰¡]` key for instant entry.
       </p>
 
       <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
@@ -3305,7 +3305,7 @@ function doPost(e) {
         </div>
         <div class="form-group">
           <label style="display:flex; align-items:center; gap:6px; color:#003366;">
-            <input type="checkbox" style="width:auto" id="qcIsPro"> â­ Pro Account #:
+            <input type="checkbox" style="width:auto" id="qcIsPro"> ⭐ Pro Account #:
           </label>
           <input type="text" id="qcProAccountNum" placeholder="Pro Account #" oninput="if(this.value.trim()) document.getElementById('qcIsPro').checked = true;">
         </div>
@@ -3346,7 +3346,7 @@ function doPost(e) {
   <!-- ===================================================================== -->
   <div id="laborModal" class="modal-overlay">
     <div class="modal-content" style="max-width:720px;">
-      <h3><span data-title-emoji="Labor & Splice SKUs">ðŸ› ï¸</span> Rigging Service Labor &amp; Splice SKUs</h3>
+      <h3><span data-title-emoji="Labor & Splice SKUs">ðŸ› ️</span> Rigging Service Labor &amp; Splice SKUs</h3>
       <p style="font-size:12px; color:#444; margin-top:-6px; margin-bottom:10px;">
         Set the number of splices/units below and click any Labor SKU to add it to the form. Any <strong>Splice SKU</strong> will automatically launch the step-by-step <strong>Splice Allowance Calculator</strong>!
       </p>
@@ -3456,7 +3456,7 @@ function doPost(e) {
           âš¡ Bulk Quantity Detected (&gt; 10 splices for this type):
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:space-between;">
-          <button type="button" class="danger" id="swSkipAllBtn" onclick="skipAllCurrentSpliceType()" style="flex:1; justify-content:center;">â­ï¸ Skip All Remaining</button>
+          <button type="button" class="danger" id="swSkipAllBtn" onclick="skipAllCurrentSpliceType()" style="flex:1; justify-content:center;">⏭️ Skip All Remaining</button>
           <button type="button" class="purple" id="swApplyAllBtn" onclick="applyAllCurrentSpliceType()" style="flex:1.4; justify-content:center;">âš¡ Apply All Remaining</button>
         </div>
       </div>
@@ -3476,8 +3476,8 @@ function doPost(e) {
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #0d9488; padding-bottom:8px; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
         <h3 style="margin:0; color:#0f766e;"><span data-title-emoji="Quick Rope Build">ðŸª¢</span> Quick Rope Build</h3>
         <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-          <span class="badge" style="background:#f0fdfa; color:#0f766e; border:1px solid #99f6e4; font-size:11px;">âš™ï¸ Types synced from Sheet App Settings</span>
-          <span class="badge" id="qrbProBadge" style="display:none; background:#dbeafe; color:#1e40af;">â­ Pro Mode â€” Catalog Prices Protected</span>
+          <span class="badge" style="background:#f0fdfa; color:#0f766e; border:1px solid #99f6e4; font-size:11px;">âš™️ Types synced from Sheet App Settings</span>
+          <span class="badge" id="qrbProBadge" style="display:none; background:#dbeafe; color:#1e40af;">⭐ Pro Mode â€” Catalog Prices Protected</span>
         </div>
       </div>
 
@@ -3631,10 +3631,10 @@ function doPost(e) {
   <div id="quickWireBuildModal" class="modal-overlay">
     <div class="modal-content" style="max-width:780px;">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #3730a3; padding-bottom:8px; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
-        <h3 style="margin:0; color:#312e81;"><span data-title-emoji="Quick Wire Build">â›“ï¸</span> Quick Wire Build</h3>
+        <h3 style="margin:0; color:#312e81;"><span data-title-emoji="Quick Wire Build">â›“️</span> Quick Wire Build</h3>
         <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-          <span class="badge" style="background:#eef2ff; color:#312e81; border:1px solid #c7d2fe; font-size:11px;">âš™ï¸ Types synced from Sheet App Settings</span>
-          <span class="badge" id="qwbProBadge" style="display:none; background:#dbeafe; color:#1e40af;">â­ Pro Mode â€” Catalog Prices Protected</span>
+          <span class="badge" style="background:#eef2ff; color:#312e81; border:1px solid #c7d2fe; font-size:11px;">âš™️ Types synced from Sheet App Settings</span>
+          <span class="badge" id="qwbProBadge" style="display:none; background:#dbeafe; color:#1e40af;">⭐ Pro Mode â€” Catalog Prices Protected</span>
         </div>
       </div>
 
@@ -3836,7 +3836,7 @@ function doPost(e) {
   <!-- SHELF TAG CAMERA MODAL -->
   <div id="ocrCameraModal" class="modal-overlay">
     <div class="modal-content" style="text-align:center;">
-      <h3 id="ocrModalTitle">ðŸ·ï¸ Snap Shelf Tag (SKU, Desc &amp; Price)</h3>
+      <h3 id="ocrModalTitle">ðŸ·️ Snap Shelf Tag (SKU, Desc &amp; Price)</h3>
       <div class="video-container">
         <video id="liveVideo" autoplay playsinline muted></video>
       </div>
@@ -3895,7 +3895,7 @@ function doPost(e) {
   <!-- CRASH-FREE DATABASE MANAGER MODAL (WITH INLINE EDIT / ADD SKU) -->
   <div id="databaseModal" class="modal-overlay">
     <div class="modal-content">
-      <h3><span data-title-emoji="SKU Catalog">ðŸ—„ï¸</span> Fast SKU Catalog Manager</h3>
+      <h3><span data-title-emoji="SKU Catalog">ðŸ—„️</span> Fast SKU Catalog Manager</h3>
 
       <!-- Quick Add / Edit SKU Bar inside Catalog -->
       <div style="background:#f1f5f9; padding:10px; border-radius:6px; border:1px solid #cbd5e1; margin-bottom:10px;">
@@ -3940,11 +3940,11 @@ function doPost(e) {
 
       <div style="background:#f0fdfa; padding:10px; border-radius:6px; border:1px solid #99f6e4; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <div style="font-size:12px; color:#0f766e;">
-          <strong>â˜ï¸ Google Sheet Sync:</strong> <span id="dbSyncStatsText">All SKUs cached locally.</span>
+          <strong>â˜️ Google Sheet Sync:</strong> <span id="dbSyncStatsText">All SKUs cached locally.</span>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button type="button" class="teal" style="padding:6px 10px; font-size:11.5px;" onclick="syncSheetConfigFromCloud(true)">ðŸ”„ Pull Prices</button>
-          <button type="button" class="warning" style="padding:6px 10px; font-size:11.5px;" onclick="pushAllLocalPricesToSheet()">â¬†ï¸ Push Prices</button>
+          <button type="button" class="warning" style="padding:6px 10px; font-size:11.5px;" onclick="pushAllLocalPricesToSheet()">â¬†️ Push Prices</button>
         </div>
       </div>
 
@@ -3970,10 +3970,10 @@ function doPost(e) {
       <div id="pdfCloudUploadStatus" style="display:none; font-size:12.5px; padding:8px 10px; border-radius:6px; background:#f0fdfa; border:1px solid #5eead4; color:#0f766e; margin-bottom:10px; font-weight:600;"></div>
       <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:14px 0;">
         <a id="directPdfDownloadLink" download="WestMarine_Rigging_Order.pdf" class="btn-label">â¬‡ Download PDF</a>
-        <button type="button" class="purple" id="btnEmailQuotePdf" onclick="emailCurrentQuotePdf()">âœ‰ï¸ Email Quote</button>
-        <button type="button" class="warning" id="btnPrint3PagePdf" onclick="printActiveModalPdf()"><span data-title-emoji="Print">ðŸ–¨ï¸</span> Print (3-Page PDF)</button>
+        <button type="button" class="purple" id="btnEmailQuotePdf" onclick="emailCurrentQuotePdf()">âœ‰️ Email Quote</button>
+        <button type="button" class="warning" id="btnPrint3PagePdf" onclick="printActiveModalPdf()"><span data-title-emoji="Print">ðŸ–¨️</span> Print (3-Page PDF)</button>
         <button type="button" class="success" onclick="sharePdfFileNative()">ðŸ“² Share / Save to Phone</button>
-        <button type="button" class="teal" onclick="uploadCurrentPdfToGoogleSheet()">â˜ï¸ Save PDF to Google Sheet</button>
+        <button type="button" class="teal" onclick="uploadCurrentPdfToGoogleSheet()">â˜️ Save PDF to Google Sheet</button>
       </div>
       <div style="margin-top:12px; border-top:1px solid #eee; padding-top:10px;">
         <p style="font-size:12px; color:#666; margin-bottom:6px;">On mobile: press & hold form preview, tap "Save to Photos"</p>
@@ -4134,7 +4134,7 @@ function doPost(e) {
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:12px;">
-        <button type="button" class="secondary" onclick="snoozeIncomingBidModal()">â³ Review Later</button>
+        <button type="button" class="secondary" onclick="snoozeIncomingBidModal()">⏳ Review Later</button>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="danger" id="btnIncomingBidReject" onclick="respondToIncomingBid('REJECT')">âŒ Reject / Pass</button>
           <button type="button" class="success" id="btnIncomingBidAccept" onclick="respondToIncomingBid('ACCEPT')">âœ… Accept Job</button>
@@ -4231,7 +4231,7 @@ function doPost(e) {
   <!-- ===================================================================== -->
   <div id="waitingPartsModal" class="modal-overlay" style="z-index:1180;">
     <div class="modal-content" style="max-width:480px; border-top:5px solid #ea580c;">
-      <h3 style="color:#c2410c; margin-top:0;">â³ Waiting on Parts â€” Add PO # / Tracking #</h3>
+      <h3 style="color:#c2410c; margin-top:0;">⏳ Waiting on Parts â€” Add PO # / Tracking #</h3>
       <p id="waitingPartsSubtitle" style="font-size:12.5px; color:#475569; margin-top:-4px; margin-bottom:12px;">
         Record the PO number or tracking number so anyone checking the Live Job Tracker can see what we're waiting on.
       </p>
@@ -4776,7 +4776,7 @@ function doPost(e) {
       const banner = document.getElementById("proPricingActiveBanner");
       if (banner) banner.classList.toggle("visible", isPro);
       if (isPro) {
-        setStatus("â­ <strong>Pro Account Active:</strong> Any price edits on this form apply to this order only and will <strong>NOT</strong> overwrite the retail SKU catalog.");
+        setStatus("⭐ <strong>Pro Account Active:</strong> Any price edits on this form apply to this order only and will <strong>NOT</strong> overwrite the retail SKU catalog.");
       } else {
         setStatus("Retail pricing mode active (price edits auto-save to SKU catalog).");
       }
@@ -4800,7 +4800,7 @@ function doPost(e) {
         // Pro accounts have custom pricing â€” never overwrite the retail SKU catalog or Google Sheet prices!
         recalcTable();
         if (sku) {
-          setStatus(`â­ Pro pricing updated for <strong>${sku}</strong> on this order only (retail SKU catalog unchanged).`);
+          setStatus(`⭐ Pro pricing updated for <strong>${sku}</strong> on this order only (retail SKU catalog unchanged).`);
         }
         return;
       }
@@ -5057,7 +5057,7 @@ function doPost(e) {
         }
         parts.push(
           `<div class="swage-alert-row">` +
-            `<span>âš ï¸ <strong>Machine Swage Mismatch:</strong> Swage Labor = <strong>${machineLaborTotal}</strong> vs. Swage Fittings = <strong>${machineFittingTotal}</strong> (each swage labor must match a swage part).</span>` +
+            `<span>âš ️ <strong>Machine Swage Mismatch:</strong> Swage Labor = <strong>${machineLaborTotal}</strong> vs. Swage Fittings = <strong>${machineFittingTotal}</strong> (each swage labor must match a swage part).</span>` +
             btnHtml +
           `</div>`
         );
@@ -5071,7 +5071,7 @@ function doPost(e) {
         }
         parts.push(
           `<div class="swage-alert-row">` +
-            `<span>âš ï¸ <strong>Oval Press Mismatch:</strong> Oval Press Labor = <strong>${ovalLaborTotal}</strong> vs. Oval / Stop Sleeves = <strong>${ovalSleeveTotal}</strong> (each oval press must match a sleeve).</span>` +
+            `<span>âš ️ <strong>Oval Press Mismatch:</strong> Oval Press Labor = <strong>${ovalLaborTotal}</strong> vs. Oval / Stop Sleeves = <strong>${ovalSleeveTotal}</strong> (each oval press must match a sleeve).</span>` +
             btnHtml +
           `</div>`
         );
@@ -5548,7 +5548,7 @@ function doPost(e) {
         const bulkTotalFeet = Math.round(addFeet * remainingInBatch * 100) / 100;
         const typeLabel = activeSplicePrompt.desc || "this splice type";
         document.getElementById("swBulkBarLabel").textContent = `âš¡ Bulk Mode (${activeSplicePrompt.total}Ã— ${typeLabel}) â€” ${remainingInBatch} remaining in this splice type:`;
-        document.getElementById("swSkipAllBtn").textContent = `â­ï¸ Skip All (${remainingInBatch})`;
+        document.getElementById("swSkipAllBtn").textContent = `⏭️ Skip All (${remainingInBatch})`;
         document.getElementById("swApplyAllBtn").textContent = `âš¡ Apply All ${remainingInBatch} (+${bulkTotalFeet}' total)`;
         bulkBar.classList.add("visible");
       } else {
@@ -5625,7 +5625,7 @@ function doPost(e) {
       const spliceLabel = activeSplicePrompt.desc || "splice";
       const batchId = activeSplicePrompt.batchId;
       splicePromptQueue = splicePromptQueue.filter(p => p.batchId !== batchId);
-      setStatus(`â­ï¸ Skipped all <strong>${remainingCount} remaining</strong> allowance prompts for <strong>${spliceLabel}</strong>.`);
+      setStatus(`⏭️ Skipped all <strong>${remainingCount} remaining</strong> allowance prompts for <strong>${spliceLabel}</strong>.`);
       processNextSplicePromptInQueue();
     }
 
@@ -6600,7 +6600,7 @@ function doPost(e) {
             <span><strong>${totalRopeFt} ft</strong>${hasRopePrice ? ` &times; $${ropePrice.toFixed(2)} = <strong>$${ropeExt.toFixed(2)}</strong>` : " (enter price)"}</span>
           </div>`;
       } else {
-        linesHtml += `<div style="color:#b45309;">âš ï¸ Select a valid rope SKU above.</div>`;
+        linesHtml += `<div style="color:#b45309;">âš ️ Select a valid rope SKU above.</div>`;
       }
 
       if (includeChain && totalChainFt > 0) {
@@ -6608,7 +6608,7 @@ function doPost(e) {
         estTotal += cExt;
         linesHtml += `
           <div class="qb-summary-line" style="background:#fffbeb; padding:3px 4px; border-radius:4px;">
-            <span>â›“ï¸ <strong>[${qrbSelectedChainRec.sku}]</strong> ${qrbSelectedChainRec.desc}</span>
+            <span>â›“️ <strong>[${qrbSelectedChainRec.sku}]</strong> ${qrbSelectedChainRec.desc}</span>
             <span><strong>${totalChainFt} ft</strong>${hasChainPrice ? ` &times; $${chainPrice.toFixed(2)} = <strong>$${cExt.toFixed(2)}</strong>` : " (enter price)"}</span>
           </div>`;
       }
@@ -6737,7 +6737,7 @@ function doPost(e) {
         descBox.value = (descBox.value ? descBox.value.trim() + "\n" : "") + summaryLine;
       }
 
-      const proNote = isPro ? " (â­ Pro pricing â€” retail catalog unchanged)" : "";
+      const proNote = isPro ? " (⭐ Pro pricing â€” retail catalog unchanged)" : "";
       setStatus(`ðŸª¢ Added Quick Rope Build: <strong>${buildQty}Ã— ${finLen}' finished</strong> (${totalRopeFt}' total cut)${totalChainFt > 0 ? ` + <strong>${totalChainFt}' chain</strong>` : ""} of <strong>${qrbSelectedRopeRec.desc}</strong>${proNote}.`);
 
       if (keepOpenForAnother) {
@@ -7430,7 +7430,7 @@ function doPost(e) {
 
       let estTotal = 0;
       const extraTxt = ovalExtraPerUnit > 0 ? ` + ${ovalExtraPerUnit}' oval press = ${cutPerUnit}'` : "";
-      let htmlSum = `<div style="font-weight:bold; color:#003366; margin-bottom:6px;">â›“ï¸ Wire Build Summary (${buildQty}Ã— identical @ ${wireLen}'${extraTxt} ea.)</div>`;
+      let htmlSum = `<div style="font-weight:bold; color:#003366; margin-bottom:6px;">â›“️ Wire Build Summary (${buildQty}Ã— identical @ ${wireLen}'${extraTxt} ea.)</div>`;
 
       if (qwbSelectedWireRec) {
         const wExt = hasWirePrice ? (totalWireFt * wirePrice) : 0;
@@ -7441,7 +7441,7 @@ function doPost(e) {
             <span><strong>${totalWireFt} ft</strong>${hasWirePrice ? ` &times; $${wirePrice.toFixed(2)} = <strong>$${wExt.toFixed(2)}</strong>` : " (enter price)"}</span>
           </div>`;
       } else {
-        htmlSum += `<div style="color:#b45309;">âš ï¸ Select a matching wire SKU above.</div>`;
+        htmlSum += `<div style="color:#b45309;">âš ️ Select a matching wire SKU above.</div>`;
       }
 
       Object.values(fitMap).forEach(f => {
@@ -7577,8 +7577,8 @@ function doPost(e) {
         perUnitItems: qwbPerUnitItems
       });
 
-      const proNote = isPro ? " (â­ Pro pricing â€” retail catalog unchanged)" : "";
-      setStatus(`â›“ï¸ Added Quick Wire Build: <strong>${buildQty}Ã— ${cutPerUnit}'</strong> (${totalWireFt}' total) of <strong>${qwbSelectedWireRec.desc}</strong>${proNote}.`);
+      const proNote = isPro ? " (⭐ Pro pricing â€” retail catalog unchanged)" : "";
+      setStatus(`â›“️ Added Quick Wire Build: <strong>${buildQty}Ã— ${cutPerUnit}'</strong> (${totalWireFt}' total) of <strong>${qwbSelectedWireRec.desc}</strong>${proNote}.`);
 
       if (keepOpenForAnother) {
         document.getElementById("qwbBuildQty").value = 1;
@@ -7660,7 +7660,7 @@ function doPost(e) {
     async function openWmPriceLookup(rawSku) {
       const sku = String(rawSku || "").trim();
       if (!sku) {
-        showAppToast("âš ï¸ Enter a SKU number first to look it up on WestMarine.com.", true);
+        showAppToast("âš ️ Enter a SKU number first to look it up on WestMarine.com.", true);
         return;
       }
 
@@ -7746,7 +7746,7 @@ function doPost(e) {
       const skuEl = document.getElementById(skuInputId);
       const sku = skuEl ? String(skuEl.value || "").trim() : "";
       if (!sku) {
-        showAppToast("âš ï¸ Enter a SKU number first to look it up on WestMarine.com.", true);
+        showAppToast("âš ️ Enter a SKU number first to look it up on WestMarine.com.", true);
         return;
       }
 
@@ -7821,7 +7821,7 @@ function doPost(e) {
       }
       if (priceLbl) {
         priceLbl.textContent = isPro
-          ? "â­ Pro Cost Ea. ($) â€” Order ONLY (Not saved to SKU list):"
+          ? "⭐ Pro Cost Ea. ($) â€” Order ONLY (Not saved to SKU list):"
           : "Cost Ea. ($) â€” Saved for future:";
         priceLbl.style.color = isPro ? "#1d4ed8" : "#333";
       }
@@ -7830,11 +7830,11 @@ function doPost(e) {
       if (record) {
         noteEl.style.color = isPro ? "#1d4ed8" : "#137333";
         noteEl.textContent = `âœ“ Found in ${record.source}: "${record.desc}"`
-          + (isPro ? " â€” â­ Pro Mode: price edits will NOT overwrite retail SKU list." : (record.price === null ? " (Enter price below)" : ""));
+          + (isPro ? " â€” ⭐ Pro Mode: price edits will NOT overwrite retail SKU list." : (record.price === null ? " (Enter price below)" : ""));
       } else {
         noteEl.style.color = isPro ? "#1d4ed8" : "#d97706";
         noteEl.textContent = isPro
-          ? "â­ Pro Account Mode â€” Enter Description & Pro Price for this order only (will NOT overwrite retail catalog)."
+          ? "⭐ Pro Account Mode â€” Enter Description & Pro Price for this order only (will NOT overwrite retail catalog)."
           : "New SKU â€” Enter Description & Price to save to catalog.";
       }
 
@@ -7869,7 +7869,7 @@ function doPost(e) {
       }
 
       insertSkuDirectlyToTable(sku, qty, desc, hasPrice ? priceVal : null);
-      const proNote = isProPricingActive() ? " â€” â­ Pro price (retail catalog unchanged)" : "";
+      const proNote = isProPricingActive() ? " â€” ⭐ Pro price (retail catalog unchanged)" : "";
       setStatus(`Added <strong>${sku}</strong> â€” ${desc || "Item"} (Qty: ${qty}${hasPrice ? ", $" + priceVal.toFixed(2) : ""})${proNote}`);
       return { sku, desc, qty };
     }
@@ -8645,13 +8645,13 @@ function doPost(e) {
 
       const printBtn = document.getElementById("btnPrint3PagePdf");
       if (printBtn) {
-        const printEmoji = typeof getTitleEmoji === "function" ? getTitleEmoji("Print", "ðŸ–¨ï¸") : "ðŸ–¨ï¸";
+        const printEmoji = typeof getTitleEmoji === "function" ? getTitleEmoji("Print", "ðŸ–¨️") : "ðŸ–¨️";
         printBtn.innerHTML = `<span data-title-emoji="Print">${printEmoji}</span> ${currentPdfModalSinglePage ? "Print (1-Page PDF)" : "Print (3-Page PDF)"}`;
       }
 
       const emailBtn = document.getElementById("btnEmailQuotePdf");
       if (emailBtn) {
-        emailBtn.textContent = built.isQ ? "âœ‰ï¸ Email Quote" : "âœ‰ï¸ Email Customer";
+        emailBtn.textContent = built.isQ ? "âœ‰️ Email Quote" : "âœ‰️ Email Customer";
       }
 
       const cloudSt = document.getElementById("pdfCloudUploadStatus");
@@ -8775,18 +8775,18 @@ function doPost(e) {
       setTimeout(() => {
         window.location.href = mailtoUrl;
       }, 250);
-      showAppToast(`âœ‰ï¸ Downloaded <strong>${latestPdfFileName}</strong> and opened your email draft â€” just attach the downloaded PDF and send!`, false);
+      showAppToast(`âœ‰️ Downloaded <strong>${latestPdfFileName}</strong> and opened your email draft â€” just attach the downloaded PDF and send!`, false);
     }
 
     async function uploadCurrentPdfToGoogleSheet() {
       if (!CLOUD_SYNC_CONFIG.url || CLOUD_SYNC_CONFIG.provider !== "GAS") {
-        alert("Connect your Google Sheet Web App URL under â˜ï¸ Live Sync first.");
+        alert("Connect your Google Sheet Web App URL under â˜️ Live Sync first.");
         return;
       }
       const cloudSt = document.getElementById("pdfCloudUploadStatus");
       if (cloudSt) {
         cloudSt.style.display = "block";
-        cloudSt.innerHTML = "â˜ï¸ Uploading PDF to Google Drive &amp; linking in Google Sheet...";
+        cloudSt.innerHTML = "â˜️ Uploading PDF to Google Drive &amp; linking in Google Sheet...";
       }
       await saveCurrentJobToTracker(true, {
         singlePage: currentPdfModalSinglePage,
@@ -9262,12 +9262,12 @@ function doPost(e) {
       document.getElementById("intakeEditingCustLabel").textContent = `${job.customerName} â€” ${job.boat || "No boat listed"} (${job.status})`;
 
       if (CLOUD_SYNC_CONFIG.url) {
-        setIntakeStatus(`â˜ï¸ Syncing intake <strong>${job.id} (${job.customerName})</strong> to Live Job Tracker &amp; Google Sheet...`);
+        setIntakeStatus(`â˜️ Syncing intake <strong>${job.id} (${job.customerName})</strong> to Live Job Tracker &amp; Google Sheet...`);
         const res = await pushJobToCloud(job);
         if (res && res.ok) {
           setIntakeStatus(`âœ… Saved &amp; synced intake <strong>${job.id} (${job.customerName})</strong> to Live Job Tracker and Google Sheet!`);
         } else {
-          setIntakeStatus(`âš ï¸ Saved intake <strong>${job.id}</strong> locally on this device (Cloud endpoint unreachable).`);
+          setIntakeStatus(`âš ️ Saved intake <strong>${job.id}</strong> locally on this device (Cloud endpoint unreachable).`);
         }
       } else {
         setIntakeStatus(`âœ… Saved intake <strong>${job.id} (${job.customerName})</strong> to Live Job Tracker!`);
@@ -9372,7 +9372,7 @@ function doPost(e) {
           <td>
             <strong style="color:#0f766e;">${job.id}</strong><br>
             <span style="font-size:11.5px; color:#64748b;">${job.orderDate || "â€”"}</span>
-            ${job.targetDate ? `<br><span style="font-size:11px; color:#c2410c; font-weight:bold;">â° Target: ${job.targetDate}</span>` : ""}
+            ${job.targetDate ? `<br><span style="font-size:11px; color:#c2410c; font-weight:bold;">⏰ Target: ${job.targetDate}</span>` : ""}
           </td>
           <td>
             <strong>${formatStoreBadge(job.storeNum)}</strong><br>
@@ -9381,7 +9381,7 @@ function doPost(e) {
           <td>
             <strong>${job.customerName || "Walk-In"}</strong> ${(job.isPro || job.proAccountNum) ? `<span style="color:#b45309; font-weight:bold; font-size:11px;">â˜…PRO${job.proAccountNum ? " #" + String(job.proAccountNum).replace(/[&<>"']/g, '') : ""}</span>` : ""}<br>
             <span style="font-size:12px; color:#334155;">ðŸ“ž ${job.phone || "â€”"}</span>
-            ${job.email ? `<br><span style="font-size:11px; color:#64748b;">âœ‰ï¸ ${job.email}</span>` : ""}
+            ${job.email ? `<br><span style="font-size:11px; color:#64748b;">âœ‰️ ${job.email}</span>` : ""}
           </td>
           <td>
             <strong style="color:#0055a5;">â›µ ${job.boat || "â€”"}</strong>
@@ -9397,7 +9397,7 @@ function doPost(e) {
           </td>
           <td class="tracker-actions-cell">
             <div class="tracker-actions-grid">
-              <button type="button" class="teal" onclick="loadJobIntoIntakeTab('${job.id}')">âœï¸ Edit</button>
+              <button type="button" class="teal" onclick="loadJobIntoIntakeTab('${job.id}')">âœ️ Edit</button>
               ${(job.bid && job.bid.status === "OPEN")
                 ? `<button type="button" class="magenta" onclick="openReviewBidsModal('${job.id}')">ðŸ† Bids (${Object.keys(job.bid.responses || {}).length})</button>`
                 : `<button type="button" class="magenta" onclick="openPutOutForBidFlow('${job.id}')" title="Manager PIN: Put out for bid or Direct Assign">ðŸ“¢ Bid</button>`
@@ -9607,8 +9607,8 @@ function doPost(e) {
 
       if (CLOUD_SYNC_CONFIG.url) {
         const syncMsg = pdfPayload
-          ? `â˜ï¸ Saving <strong>${job.id}</strong> &amp; archiving finished <strong>Bill PDF</strong> to Google Drive + Sheet...`
-          : `â˜ï¸ Saving &amp; syncing <strong>${job.id} (${job.customerName})</strong> to Live Job Tracker...`;
+          ? `â˜️ Saving <strong>${job.id}</strong> &amp; archiving finished <strong>Bill PDF</strong> to Google Drive + Sheet...`
+          : `â˜️ Saving &amp; syncing <strong>${job.id} (${job.customerName})</strong> to Live Job Tracker...`;
         setStatus(syncMsg);
         if (pdfPayload) showAppToast(syncMsg, false);
 
@@ -9634,11 +9634,11 @@ function doPost(e) {
           }
         } else {
           const errHint = (res && res.error) ? ` (${res.error})` : "";
-          setStatus(`âš ï¸ Saved <strong>${job.id}</strong> locally on this device (Cloud sync failed${errHint}â€”check â˜ï¸ Sync settings or re-authorize v9.7 Apps Script for Drive PDF access).`);
-          if (pdfPayload) showAppToast(`âš ï¸ Saved locally, but PDF upload failed${errHint}. Check v9.7 Apps Script deployment!`, true);
+          setStatus(`âš ️ Saved <strong>${job.id}</strong> locally on this device (Cloud sync failed${errHint}â€”check â˜️ Sync settings or re-authorize v9.7 Apps Script for Drive PDF access).`);
+          if (pdfPayload) showAppToast(`âš ️ Saved locally, but PDF upload failed${errHint}. Check v9.7 Apps Script deployment!`, true);
         }
       } else {
-        setStatus(`âœ… Saved <strong>${job.id} (${job.customerName})</strong> to Job Tracker! (Tap <strong>â˜ï¸ Setup Multi-Device Sync</strong> at top-right to archive Bill PDFs to Google Sheet).`);
+        setStatus(`âœ… Saved <strong>${job.id} (${job.customerName})</strong> to Job Tracker! (Tap <strong>â˜️ Setup Multi-Device Sync</strong> at top-right to archive Bill PDFs to Google Sheet).`);
       }
     }
 
@@ -9797,19 +9797,19 @@ function doPost(e) {
     };
 
     const WM_EMOJI_TO_ICON_NAME = {
-      "âš“": "anchor", "ðŸ‘¤": "user", "ðŸ“": "edit", "âœï¸": "edit", "ðŸ“‹": "clipboard",
-      "ðŸª¢": "knot", "â›“ï¸": "chain", "â›“": "chain", "ðŸ› ï¸": "wrench", "ðŸ› ": "wrench",
-      "ðŸ·ï¸": "tag", "ðŸ·": "tag", "ðŸ—„ï¸": "database", "ðŸ—„": "database", "ðŸ’¾": "save",
-      "âœ…": "check", "ðŸ": "flag", "ðŸ“„": "document", "ðŸ–¨ï¸": "printer", "ðŸ–¨": "printer",
-      "ðŸ“·": "camera", "ðŸ“¸": "camera", "ðŸ—‘ï¸": "trash", "ðŸ—‘": "trash", "â˜ï¸": "cloud", "â˜": "cloud",
-      "âš™ï¸": "gear", "âš™": "gear", "â±ï¸": "clock", "â±": "clock", "â³": "hourglass",
+      "âš“": "anchor", "ðŸ‘¤": "user", "ðŸ“": "edit", "âœ️": "edit", "ðŸ“‹": "clipboard",
+      "ðŸª¢": "knot", "â›“️": "chain", "â›“": "chain", "ðŸ› ️": "wrench", "ðŸ› ": "wrench",
+      "ðŸ·️": "tag", "ðŸ·": "tag", "ðŸ—„️": "database", "ðŸ—„": "database", "ðŸ’¾": "save",
+      "âœ…": "check", "ðŸ": "flag", "ðŸ“„": "document", "ðŸ–¨️": "printer", "ðŸ–¨": "printer",
+      "ðŸ“·": "camera", "ðŸ“¸": "camera", "ðŸ—‘️": "trash", "ðŸ—‘": "trash", "â˜️": "cloud", "â˜": "cloud",
+      "âš™️": "gear", "âš™": "gear", "⏱️": "clock", "⏱": "clock", "⏳": "hourglass",
       "ðŸ“¥": "inbox", "ðŸ†•": "spark", "ðŸ“¦": "box", "ðŸ“‚": "folder", "ðŸ“": "folder",
-      "ðŸ”„": "sync", "âš ï¸": "warning", "âš ": "warning", "âš¡": "bolt", "ðŸŽ¨": "palette",
+      "ðŸ”„": "sync", "âš ️": "warning", "âš ": "warning", "âš¡": "bolt", "ðŸŽ¨": "palette",
       "ðŸ¬": "store", "ðŸ“ž": "phone", "â›µ": "boat", "ðŸ“": "pin", "ðŸ“Œ": "pin",
-      "âœ‰ï¸": "mail", "âœ‰": "mail", "ðŸ’¬": "chat", "ðŸ”": "search", "ðŸ“…": "calendar",
-      "ðŸ’²": "dollar", "ðŸ’¡": "bulb", "ðŸ”¥": "fire", "ðŸ“²": "mobile", "â°": "alarm",
-      "âž•": "plus", "â­ï¸": "skip", "â­": "skip", "ðŸŽ™ï¸": "mic", "ðŸŽ™": "mic",
-      "ðŸ“Š": "chart", "â­": "star", "ðŸŸ¢": "dot-green", "ðŸŸ¡": "dot-yellow", "ðŸ”´": "dot-red"
+      "âœ‰️": "mail", "âœ‰": "mail", "ðŸ’¬": "chat", "ðŸ”": "search", "ðŸ“…": "calendar",
+      "ðŸ’²": "dollar", "ðŸ’¡": "bulb", "ðŸ”¥": "fire", "ðŸ“²": "mobile", "⏰": "alarm",
+      "âž•": "plus", "⏭️": "skip", "⏭": "skip", "ðŸŽ™️": "mic", "ðŸŽ™": "mic",
+      "ðŸ“Š": "chart", "⭐": "star", "ðŸŸ¢": "dot-green", "ðŸŸ¡": "dot-yellow", "ðŸ”´": "dot-red"
     };
 
     function resolveIconName(tokenOrEmoji, fallbackName = "pin") {
@@ -10081,7 +10081,7 @@ function doPost(e) {
         let pdfPayload = null;
         if (newStatus === "Completed" && CLOUD_SYNC_CONFIG.provider === "GAS") {
           try {
-            showAppToast(`â˜ï¸ Marking <strong>${job.id}</strong> Completed &amp; archiving finished Bill PDF to Google Sheet...`, false);
+            showAppToast(`â˜️ Marking <strong>${job.id}</strong> Completed &amp; archiving finished Bill PDF to Google Sheet...`, false);
             const built = buildRiggingPdfFromJob(job);
             pdfPayload = { pdfBase64: built.base64, pdfFileName: built.fileName };
           } catch (e) {}
@@ -10097,7 +10097,7 @@ function doPost(e) {
           showAppToast(`âœ… Completed <strong>${job.id}</strong> &amp; uploaded Bill PDF to Google Drive + Sheet!`, false);
           setTimeout(() => syncJobsFromCloud(false), 2600);
         } else if (pdfPayload && res && !res.ok) {
-          showAppToast(`âš ï¸ Status saved locally, but PDF archive failed${res.error ? " (" + res.error + ")" : ""}. Make sure v9.7 Apps Script is deployed!`, true);
+          showAppToast(`âš ️ Status saved locally, but PDF archive failed${res.error ? " (" + res.error + ")" : ""}. Make sure v9.7 Apps Script is deployed!`, true);
         }
       }
     }
@@ -10132,9 +10132,9 @@ function doPost(e) {
       if (CLOUD_SYNC_CONFIG.url) {
         const ok = await deleteJobFromCloud(cleanId);
         if (ok) {
-          showAppToast(`ðŸ—‘ï¸ Deleted <strong>${cleanId}</strong> from Tracker &amp; Google Sheet.`);
+          showAppToast(`ðŸ—‘️ Deleted <strong>${cleanId}</strong> from Tracker &amp; Google Sheet.`);
         } else {
-          showAppToast(`âš ï¸ Deleted <strong>${cleanId}</strong> locally â€” will retry cloud delete on next sync.`, true);
+          showAppToast(`âš ️ Deleted <strong>${cleanId}</strong> locally â€” will retry cloud delete on next sync.`, true);
         }
       }
     }
@@ -10359,12 +10359,12 @@ function doPost(e) {
       document.getElementById("ageHighlightModal").style.display = "none";
 
       if (CLOUD_SYNC_CONFIG.url && CLOUD_SYNC_CONFIG.provider === "GAS") {
-        showAppToast("â˜ï¸ Syncing Wait-Time Highlight settings to Google Sheet...", false);
+        showAppToast("â˜️ Syncing Wait-Time Highlight settings to Google Sheet...", false);
         const ok = await pushAppSettingsToCloud(updates);
         if (ok) {
           showAppToast(`âœ… Wait-Time Highlight settings saved &amp; synced to <strong>App Settings</strong> &amp; <strong>Current Jobs</strong>!`, false);
         } else {
-          showAppToast("âš ï¸ Saved highlight settings locally (Google Sheet sync unreachable).", true);
+          showAppToast("âš ️ Saved highlight settings locally (Google Sheet sync unreachable).", true);
         }
       } else {
         showAppToast("âœ… Wait-Time Highlight settings saved locally!", false);
@@ -10587,7 +10587,7 @@ function doPost(e) {
         const doneDays = isReady ? getJobDoneDays(job) : 0;
         const highlightDays = isReady ? doneDays : waitDays;
 
-        const waitEmoji = getTitleEmoji("Waiting", "â±ï¸");
+        const waitEmoji = getTitleEmoji("Waiting", "⏱️");
         const doneEmoji = getTitleEmoji("Days Done", "âœ…");
         const compEmoji = getTitleEmoji("Completed", "ðŸ");
 
@@ -10673,7 +10673,7 @@ function doPost(e) {
             <span style="font-size:11.5px; color:#475569;">Date: ${job.orderDate || "â€”"}</span><br>
             ${waitBadgesHtml}
             ${isQ ? `<br><span style="font-size:11px; color:#b45309; font-weight:bold;">Valid thru: ${expDate}</span>` : ""}
-            ${job.targetDate ? `<br><span style="font-size:11px; color:#c2410c; font-weight:bold;">â° Target: ${job.targetDate}</span>` : ""}
+            ${job.targetDate ? `<br><span style="font-size:11px; color:#c2410c; font-weight:bold;">⏰ Target: ${job.targetDate}</span>` : ""}
           </td>
           <td>
             <strong>${formatStoreBadge(job.storeNum)}</strong><br>
@@ -10718,14 +10718,14 @@ function doPost(e) {
             <div class="tracker-actions-grid">
               <button type="button" class="teal" onclick="loadJobIntoIntakeTab('${job.id}')" title="Edit Customer Intake Info">ðŸ‘¤ Intake</button>
               <button type="button" onclick="loadJobIntoForm('${job.id}', false)" title="Open in 24-Row Quote/Order Form">ðŸ“ Form</button>
-              ${job.pdfUrl ? `<a href="${job.pdfUrl}" target="_blank" rel="noopener" class="btn-label success" title="Open Archived Bill PDF from Google Drive">â˜ï¸ Bill PDF</a>` : `<button type="button" class="success" onclick="loadJobIntoForm('${job.id}', true)">ðŸ“„ PDF</button>`}
+              ${job.pdfUrl ? `<a href="${job.pdfUrl}" target="_blank" rel="noopener" class="btn-label success" title="Open Archived Bill PDF from Google Drive">â˜️ Bill PDF</a>` : `<button type="button" class="success" onclick="loadJobIntoForm('${job.id}', true)">ðŸ“„ PDF</button>`}
               <button type="button" class="warning" onclick="openJobNotesViewer('${job.id}')" title="View or edit PO #, Tracking #, and Shop Notes">ðŸ“ Notes</button>
               ${renderTrackerSplitActionButtonsHtml(job)}
               ${(job.bid && job.bid.status === "OPEN")
                 ? `<button type="button" class="magenta" onclick="openReviewBidsModal('${job.id}')" title="View store bid responses or award this job">ðŸ† Bids (${Object.keys(job.bid.responses || {}).length})</button>`
                 : (!isCompleted ? `<button type="button" class="magenta" onclick="openPutOutForBidFlow('${job.id}')" title="Manager PIN: Put out for bid or Direct Assign">ðŸ“¢ Bid</button>` : `<span></span>`)
               }
-              <button type="button" class="btn-outline-danger" onclick="deleteJobFromTracker('${job.id}')" title="Delete this job">ðŸ—‘ï¸ Del</button>
+              <button type="button" class="btn-outline-danger" onclick="deleteJobFromTracker('${job.id}')" title="Delete this job">ðŸ—‘️ Del</button>
             </div>
           </td>
         `;
@@ -10980,7 +10980,7 @@ function doPost(e) {
       // 4. Apply SYNC_INTERVAL_SEC to live auto-refresh timer & label
       const syncSec = Math.max(5, parseInt(APP_SETTINGS.SYNC_INTERVAL_SEC, 10) || 15);
       const arLbl = document.getElementById("autoRefreshLabelText");
-      if (arLbl) arLbl.textContent = `â±ï¸ Auto-Sync (${syncSec}s)`;
+      if (arLbl) arLbl.textContent = `⏱️ Auto-Sync (${syncSec}s)`;
       toggleAutoRefresh();
 
       // 5. Apply DEFAULT_STORE if changed in the Google Sheet
@@ -11176,16 +11176,16 @@ function doPost(e) {
         } else {
           // Detected older Apps Script deployment that doesn't support ?action=config yet!
           if (pillEl) pillEl.classList.add("warning-pill");
-          if (pillTxt) pillTxt.textContent = "âš ï¸ Update Apps Script";
-          const warnMsg = `âš ï¸ Your Google Apps Script is on an older deployment that only syncs Jobs. Open <strong>â˜ï¸ Live Sync</strong>, copy the <strong>v11.0 Apps Script</strong>, paste &amp; Save in Extensions &rarr; Apps Script, then click <strong>Deploy &rarr; Manage deployments &rarr; Edit &rarr; New version &rarr; Deploy</strong>!`;
+          if (pillTxt) pillTxt.textContent = "âš ️ Update Apps Script";
+          const warnMsg = `âš ️ Your Google Apps Script is on an older deployment that only syncs Jobs. Open <strong>â˜️ Live Sync</strong>, copy the <strong>v11.0 Apps Script</strong>, paste &amp; Save in Extensions &rarr; Apps Script, then click <strong>Deploy &rarr; Manage deployments &rarr; Edit &rarr; New version &rarr; Deploy</strong>!`;
           setStatus(warnMsg);
           setIntakeStatus(warnMsg);
           if (showNotification) showAppToast(warnMsg, true);
         }
       } catch (err) {
         if (pillEl) pillEl.classList.add("warning-pill");
-        if (pillTxt) pillTxt.textContent = "âš ï¸ Config Sync Error";
-        const errMsg = `âš ï¸ Could not sync Sheet config (${err.message}). Using locally cached settings.`;
+        if (pillTxt) pillTxt.textContent = "âš ️ Config Sync Error";
+        const errMsg = `âš ️ Could not sync Sheet config (${err.message}). Using locally cached settings.`;
         setStatus(errMsg);
         if (showNotification) showAppToast(errMsg, true);
       }
@@ -11282,7 +11282,7 @@ function doPost(e) {
 
     async function pushAllLocalPricesToSheet() {
       if (!CLOUD_SYNC_CONFIG.url || CLOUD_SYNC_CONFIG.provider !== "GAS") {
-        alert("Connect your Google Sheet Web App URL under â˜ï¸ Live Sync first.");
+        alert("Connect your Google Sheet Web App URL under â˜️ Live Sync first.");
         return;
       }
       const items = [];
@@ -11298,7 +11298,7 @@ function doPost(e) {
         alert("No local priced SKUs to push.");
         return;
       }
-      showAppToast(`â¬†ï¸ Pushing ${items.length} locally saved SKU price(s) to Google Sheet...`, false);
+      showAppToast(`â¬†️ Pushing ${items.length} locally saved SKU price(s) to Google Sheet...`, false);
       const bodyStr = JSON.stringify({ action: "bulk_upsert_skus", items: items });
       try {
         await fetch(CLOUD_SYNC_CONFIG.url, {
@@ -11331,7 +11331,7 @@ function doPost(e) {
       }
       if (prov === "GAS") {
         if (url.includes("/edit") || url.endsWith("/dev")) {
-          alert("âš ï¸ That looks like the Apps Script Editor or Test (/dev) link. Please copy the deployed Web App URL that ends with '/exec'.");
+          alert("âš ️ That looks like the Apps Script Editor or Test (/dev) link. Please copy the deployed Web App URL that ends with '/exec'.");
           return;
         }
       }
@@ -11570,8 +11570,8 @@ function doPost(e) {
         if (noteEl) noteEl.innerHTML = `ðŸŸ¢ <strong>Live Cloud Sync Active</strong> â€” Last synced at ${timeStr} (${TRACKED_JOBS.length} total jobs).`;
         if (showNotification) setStatus(`âœ“ Synced ${TRACKED_JOBS.length} job(s) from Cloud Job Tracker at ${timeStr}.`);
       } catch (err) {
-        if (noteEl) noteEl.innerHTML = `âš ï¸ Cloud sync unreachable (${err.message}). Tap <strong>â˜ï¸ Live Sync</strong> at top-right to verify your deployment permissions ("Who has access: Anyone").`;
-        if (showNotification) setStatus(`âš ï¸ Cloud sync unreachable (${err.message}). Tap <strong>â˜ï¸ Live Sync</strong> to check deployment settings.`);
+        if (noteEl) noteEl.innerHTML = `âš ️ Cloud sync unreachable (${err.message}). Tap <strong>â˜️ Live Sync</strong> at top-right to verify your deployment permissions ("Who has access: Anyone").`;
+        if (showNotification) setStatus(`âš ️ Cloud sync unreachable (${err.message}). Tap <strong>â˜️ Live Sync</strong> to check deployment settings.`);
       }
     }
 
@@ -11746,7 +11746,7 @@ function doPost(e) {
         return;
       }
       btn.disabled = true;
-      btn.textContent = "â³ Verifying...";
+      btn.textContent = "⏳ Verifying...";
       errEl.style.display = "none";
       const result = await verifyManagerPinWithCloud(pin);
       btn.disabled = false;
@@ -11878,7 +11878,7 @@ function doPost(e) {
       }
       const btn = document.getElementById("btnConfirmPostBid");
       btn.disabled = true;
-      btn.textContent = "â³ Sending Bid...";
+      btn.textContent = "⏳ Sending Bid...";
 
       const origStore = String(job.storeNum || getActiveStore().num).trim().replace(/^#/, "");
       const existingResponses = (job.bid && job.bid.responses) ? job.bid.responses : {};
@@ -12178,7 +12178,7 @@ function doPost(e) {
 
       if (serverResult && serverResult.alreadyClaimed) {
         document.getElementById("incomingBidModal").style.display = "none";
-        showAppToast(`âš ï¸ <strong>${job.id}</strong> was already claimed by ${formatStoreBadge(serverResult.claimedBy)}.`, true);
+        showAppToast(`âš ️ <strong>${job.id}</strong> was already claimed by ${formatStoreBadge(serverResult.claimedBy)}.`, true);
         await syncJobsFromCloud(false);
         return;
       }
@@ -12244,7 +12244,7 @@ function doPost(e) {
         listEl.innerHTML = targets.map(code => {
           const st = STORES_BY_NUMBER[code] || { name: "Store " + formatStoreBadge(code) };
           const r = resps[code];
-          let statusHtml = `<span style="color:#64748b; font-weight:bold;">â³ Waiting for response</span>`;
+          let statusHtml = `<span style="color:#64748b; font-weight:bold;">⏳ Waiting for response</span>`;
           let awardBtn = "";
           if (r && r.decision === "ACCEPT") {
             statusHtml = `<span style="color:#15803d; font-weight:bold;">âœ… Accepted</span>${r.note ? ` â€” <em>"${r.note}"</em>` : ""}`;
@@ -12472,7 +12472,7 @@ function doPost(e) {
           : "background:#fee2e2; color:#991b1b; border:1px solid #fca5a5;";
         const badgeText = diff === 0
           ? `${assignedSum} / ${b.totalQty} assigned âœ…`
-          : (diff > 0 ? `${diff} remaining âš ï¸` : `Over by ${Math.abs(diff)} âš ï¸`);
+          : (diff > 0 ? `${diff} remaining âš ️` : `Over by ${Math.abs(diff)} âš ️`);
 
         const modeToggleHtml = b.totalQty > 1 ? `
           <div style="display:inline-flex; border:1px solid #818cf8; border-radius:6px; overflow:hidden; margin-top:5px;">
@@ -12596,7 +12596,7 @@ function doPost(e) {
       const mgrName = VERIFIED_BID_MANAGER ? VERIFIED_BID_MANAGER.name : (job.associate || "Manager");
       const btn = document.getElementById("btnConfirmPostBid");
       btn.disabled = true;
-      btn.textContent = "â³ Assigning...";
+      btn.textContent = "⏳ Assigning...";
 
       if (!isSplit) {
         const targetStore = document.getElementById("daSingleStoreSelect").value;
@@ -12823,7 +12823,7 @@ function doPost(e) {
       const myStore = getCurrentViewerStoreCode();
       const btn = document.getElementById("btnAckIncomingAssign");
       btn.disabled = true;
-      btn.textContent = "â³ Acknowledging...";
+      btn.textContent = "⏳ Acknowledging...";
 
       let serverJob = null;
       if (CLOUD_SYNC_CONFIG.url && CLOUD_SYNC_CONFIG.provider === "GAS") {
@@ -12876,7 +12876,7 @@ function doPost(e) {
       });
       if (pendingShops.length > 0) {
         const listStr = pendingShops.map(c => `${formatStoreBadge(c)} (${job.assignments[c].status || "Assigned"})`).join(", ");
-        alert(`âš ï¸ Cannot mark ${job.id} as Ready for Pickup or Completed yet!\n\nThe following split-build shop(s) must mark their build Completed first:\nâ€¢ ${listStr}`);
+        alert(`âš ️ Cannot mark ${job.id} as Ready for Pickup or Completed yet!\n\nThe following split-build shop(s) must mark their build Completed first:\nâ€¢ ${listStr}`);
         return false;
       }
       return true;
@@ -12910,7 +12910,7 @@ function doPost(e) {
 
       const btn = document.getElementById("btnConfirmSplitComplete");
       btn.disabled = true;
-      btn.textContent = "â³ Saving...";
+      btn.textContent = "⏳ Saving...";
 
       let serverJob = null;
       if (CLOUD_SYNC_CONFIG.url && CLOUD_SYNC_CONFIG.provider === "GAS") {
@@ -13043,7 +13043,7 @@ function doPost(e) {
       }
 
       document.getElementById("waitingPartsModal").style.display = "none";
-      showAppToast("â³ Saved PO / Tracking info to Job Notes!");
+      showAppToast("⏳ Saved PO / Tracking info to Job Notes!");
     }
 
     function openJobNotesViewer(jobId) {
