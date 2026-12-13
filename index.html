@@ -8665,25 +8665,45 @@ function doPost(e) {
         }
       }
 
-
-    function openSinglePageQuotePdfModal() {
-      openPdfSaveModal({ singlePage: true, forceQuote: true });
+    try {
+      if (typeof renderFormPreviewCanvas === "function") {
+        renderFormPreviewCanvas(built);
+      }
+    } catch (previewErr) {
+      console.warn("Preview canvas render warning:", previewErr);
     }
+  }
 
-    let latestPrintPdfUrl = null;
+  function setPdfModalLayoutMode(isSinglePage) {
+    currentPdfModalSinglePage = !!isSinglePage;
+    if (!isSinglePage) {
+      currentPdfModalForceQuote = false;
+    }
+    refreshPdfModalContent();
+  }
 
-    function printGeneratedPdf(jobOverride = null, options = {}) {
-      const job = jobOverride || collectCurrentFormAsJobObject();
-      const built = buildRiggingPdfFromJob(job, options);
-
-      // Keep clean download/archive copy without autoPrint embedded
-      latestPdfBlob = built.blob;
-      latestPdfBase64 = built.base64;
-      latestPdfFileName = built.fileName;
-      latestPdfMeta = built;
-
-      const dlLink = document.getElementById("directPdfDownloadLink");
-      if (dlLink) {
+  function openPdfSaveModal(options = {}) {
+    const isQuoteMode = String(currentFormMode || "").toUpperCase() === "QUOTE";
+    currentPdfModalForceQuote = Boolean(options.forceQuote || isQuoteMode);
+    currentPdfModalSinglePage = (options.singlePage !== undefined)
+      ? !!options.singlePage
+      : isQuoteMode;
+    try {
+      refreshPdfModalContent();
+    } catch (refreshErr) {
+      console.error("Error refreshing PDF modal content:", refreshErr);
+    }
+    const pdfModalEl = document.getElementById("pdfModal");
+    if (pdfModalEl) {
+      pdfModalEl.style.display = "flex";
+    } else {
+      console.error("Missing #pdfModal element; falling back to direct PDF print.");
+      printGeneratedPdf(null, {
+        singlePage: currentPdfModalSinglePage,
+        forceQuote: currentPdfModalForceQuote
+      });
+    }
+  }
         dlLink.href = URL.createObjectURL(latestPdfBlob);
         dlLink.download = built.fileName;
       }
