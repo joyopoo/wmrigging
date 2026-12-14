@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="WM Rigging">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <title>WM Rigging (v11.12)</title>
+  <title>WM Rigging (v11.13)</title>
   <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
   <script src="https://unpkg.com/tesseract.js@v5.0.3/dist/tesseract.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -3931,7 +3931,7 @@ function doPost(e) {
           <select id="dbEditBuildType" style="width:165px; padding:7px; font-size:12.5px; border:1px solid #bbb; border-radius:5px; background:#fff;" title="Assign exact Rope Type, Wire Type, Wire Fitting Type, or Chain Type (syncs to SKU Catalog Col E)">
             <option value="">— Auto Build Type —</option>
           </select>
-          <button type="button" class="teal" style="padding:7px 10px; font-size:12px; white-space:nowrap;" onclick="handleAutoCheckWmPrice('dbEditSku', 'dbEditPrice', 'dbEditDesc', 'dbLookupStatus')" title="Opens WestMarine.com for this SKU & auto-fills from clipboard when you return">🔍 Auto-WM</button>
+          <button type="button" class="teal" style="padding:7px 10px; font-size:12px; white-space:nowrap;" onclick="openWmLookupAndPriceModal(document.getElementById('dbEditSku').value, 'dbEditPrice', 'dbEditDesc', 'dbLookupStatus')" title="Opens WestMarine.com AND opens the price paste pop-up so you can paste & save right away">🔍 Auto-WM</button>
           <button type="button" class="warning" style="padding:7px 10px; font-size:12px; white-space:nowrap;" onclick="openPricePasteModal(document.getElementById('dbEditSku').value, 'dbEditPrice', 'dbEditDesc', 'dbLookupStatus', true)" title="Open pop-up to paste price and save directly to catalog list">📋 Paste Price</button>
           <button type="button" class="success" style="padding:7px 12px; font-size:12px;" onclick="saveSkuFromDbEditor()">💾 Save SKU</button>
           <span id="dbLookupStatus" style="font-size:11px; color:#0f766e;"></span>
@@ -7699,6 +7699,18 @@ function doPost(e) {
 
     let _pricePasteCtx = null;
 
+    function openWmLookupAndPriceModal(rawSku, priceInputId = null, descInputId = null, statusElId = null) {
+      const sku = String(rawSku || "").trim();
+      if (!sku) {
+        showAppToast("⚠️ Enter a SKU number first to look it up on WestMarine.com.", true);
+        return;
+      }
+      // Open WestMarine.com in a new tab AND immediately open the in-app price paste pop-up
+      // so it's waiting & focused when you switch back with the copied price
+      openWmPriceLookup(sku);
+      openPricePasteModal(sku, priceInputId, descInputId, statusElId, true);
+    }
+
     function openPricePasteModal(rawSku, priceInputId = null, descInputId = null, statusElId = null, saveImmediatelyToCatalog = false) {
       const sku = String(rawSku || "").trim();
       if (!sku) {
@@ -7778,6 +7790,9 @@ function doPost(e) {
         }
       }
 
+      if (ctx && ctx.sku) {
+        _lastHighlightedCatalogSku = ctx.sku;
+      }
       closePricePasteModal();
       if (typeof renderDatabaseTable === "function") {
         renderDatabaseTable();
@@ -7835,7 +7850,29 @@ function doPost(e) {
 
     // When returning from the WM.com tab, check clipboard once for a newly copied price
     document.addEventListener("visibilitychange", async () => {
-      if (document.visibilityState !== "visible" || !_pendingWmLookupTarget) return;
+      if (document.visibilityState !== "visible") return;
+
+      // If the in-app Price Paste Modal is open, try pre-filling the newly copied price into it
+      const ppmModal = document.getElementById("pricePasteModal");
+      if (ppmModal && ppmModal.style.display === "flex") {
+        const ppmInput = document.getElementById("ppmPriceInput");
+        if (ppmInput) {
+          ppmInput.focus();
+          if (navigator.clipboard && typeof navigator.clipboard.readText === "function") {
+            try {
+              const clip = await navigator.clipboard.readText();
+              const parsed = parsePriceFromText(clip);
+              if (parsed) {
+                ppmInput.value = parsed;
+                ppmInput.select();
+                showAppToast(`💲 Detected <strong>$${parsed}</strong> from clipboard — press Enter or click Set & Save Price.`);
+              }
+            } catch (e) {}
+          }
+        }
+      }
+
+      if (!_pendingWmLookupTarget) return;
       const target = _pendingWmLookupTarget;
       if (Date.now() - target.openedAt > 5 * 60 * 1000) {
         _pendingWmLookupTarget = null;
@@ -8144,9 +8181,13 @@ function doPost(e) {
       document.getElementById("dbEditBuildType").value = "";
     }
 
+    let _lastHighlightedCatalogSku = "";
+
     function renderDatabaseTable() {
       const q = (document.getElementById("dbSearchInput").value || "").trim().toLowerCase();
       const tbodyEl = document.getElementById("dbTableBody");
+      const scrollContainer = tbodyEl ? tbodyEl.closest("div") : null;
+      const prevScrollTop = scrollContainer ? scrollContainer.scrollTop : 0;
       tbodyEl.innerHTML = "";
 
       let count = 0;
@@ -8165,13 +8206,17 @@ function doPost(e) {
         const safeSku = sku.replace(/'/g, "");
 
         const tr = document.createElement("tr");
+        if (_lastHighlightedCatalogSku && sku === _lastHighlightedCatalogSku) {
+          tr.style.background = "#dcfce7";
+          tr.style.transition = "background 1.2s ease";
+        }
         tr.innerHTML = `
           <td style="padding:6px; border-bottom:1px solid #eee;"><strong>${sku}</strong></td>
           <td style="padding:6px; border-bottom:1px solid #eee;">${desc}</td>
           <td style="padding:6px; border-bottom:1px solid #eee;">${btBadge}</td>
           <td style="padding:6px; border-bottom:1px solid #eee;">${priceStr}</td>
           <td style="padding:6px; border-bottom:1px solid #eee; white-space:nowrap;">
-            <button type="button" class="teal" style="padding:4px 7px; font-size:11px; margin-right:3px;" onclick="openWmPriceLookup('${safeSku}')" title="Check live price on WestMarine.com">🔍 WM</button>
+            <button type="button" class="teal" style="padding:4px 7px; font-size:11px; margin-right:3px;" onclick="openWmLookupAndPriceModal('${safeSku}')" title="Opens WestMarine.com AND opens the price paste pop-up so you can paste & save right away">🔍 WM</button>
             <button type="button" class="warning" style="padding:4px 7px; font-size:11px; margin-right:3px;" onclick="openPricePasteModal('${safeSku}', null, null, null, true)" title="Open pop-up to paste & save price for this SKU">💲 Price</button>
             <button type="button" class="secondary" style="padding:4px 7px; font-size:11px; margin-right:3px;" onclick="loadSkuIntoDbEditor('${safeSku}')">✎ Edit</button>
             <button type="button" style="padding:4px 8px; font-size:11px;" onclick="selectSkuFromDb('${safeSku}')">+ Use</button>
@@ -8180,6 +8225,9 @@ function doPost(e) {
         tbodyEl.appendChild(tr);
         count++;
         if (count >= MAX_VISIBLE) break;
+      }
+      if (scrollContainer && prevScrollTop > 0) {
+        scrollContainer.scrollTop = prevScrollTop;
       }
     }
 
