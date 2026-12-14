@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="WM Rigging">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <title>West Marine Rigging Service — Intake, Order, Quote, Job Bidding, Assignments & Live Job Tracker (v11.10)</title>
+  <title>West Marine Rigging Service — Intake, Order, Quote, Job Bidding, Assignments & Live Job Tracker (v11.11)</title>
   <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
   <script src="https://unpkg.com/tesseract.js@v5.0.3/dist/tesseract.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -3891,6 +3891,28 @@ function doPost(e) {
     </div>
   </div>
 
+  <!-- QUICK PRICE PASTE / ENTRY MODAL FOR FAST SKU CATALOG -->
+  <div id="pricePasteModal" class="modal-overlay" style="z-index:1250;">
+    <div class="modal-content" style="max-width:430px;">
+      <h3>💲 Paste &amp; Save SKU Price</h3>
+      <p id="ppmSubtitle" style="font-size:12.5px; color:#475569; margin-top:-6px; margin-bottom:10px;">
+        Paste or type the WestMarine.com price below to update the catalog and list right away.
+      </p>
+      <div class="form-group">
+        <label for="ppmSkuDisplay">SKU:</label>
+        <input type="text" id="ppmSkuDisplay" readonly style="background:#f1f5f9; font-weight:bold; color:#003366;">
+      </div>
+      <div class="form-group">
+        <label for="ppmPriceInput">Price ($):</label>
+        <input type="text" inputmode="decimal" id="ppmPriceInput" placeholder="$0.00 or 0.00" oninput="sanitizePriceInput(this)" onkeydown="if(event.key==='Enter'){event.preventDefault(); applyPricePasteModal();}" style="font-size:16px; font-weight:bold;">
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; margin-top:12px;">
+        <button type="button" class="secondary" onclick="closePricePasteModal()">Cancel</button>
+        <button type="button" class="success" onclick="applyPricePasteModal()">💾 Set &amp; Save Price</button>
+      </div>
+    </div>
+  </div>
+
   <!-- CRASH-FREE DATABASE MANAGER MODAL (WITH INLINE EDIT / ADD SKU) -->
   <div id="databaseModal" class="modal-overlay">
     <div class="modal-content">
@@ -3910,8 +3932,9 @@ function doPost(e) {
             <option value="">— Auto Build Type —</option>
           </select>
           <button type="button" class="teal" style="padding:7px 10px; font-size:12px; white-space:nowrap;" onclick="handleAutoCheckWmPrice('dbEditSku', 'dbEditPrice', 'dbEditDesc', 'dbLookupStatus')" title="Opens WestMarine.com for this SKU & auto-fills from clipboard when you return">🔍 Auto-WM</button>
-          <span id="dbLookupStatus" style="font-size:11px; color:#0f766e;"></span>
+          <button type="button" class="warning" style="padding:7px 10px; font-size:12px; white-space:nowrap;" onclick="openPricePasteModal(document.getElementById('dbEditSku').value, 'dbEditPrice', 'dbEditDesc', 'dbLookupStatus', true)" title="Open pop-up to paste price and save directly to catalog list">📋 Paste Price</button>
           <button type="button" class="success" style="padding:7px 12px; font-size:12px;" onclick="saveSkuFromDbEditor()">💾 Save SKU</button>
+          <span id="dbLookupStatus" style="font-size:11px; color:#0f766e;"></span>
         </div>
       </div>
 
@@ -4648,6 +4671,10 @@ function doPost(e) {
       } catch (e) {}
       if (syncToCloud && typeof pushSingleSkuToCloud === "function") {
         pushSingleSkuToCloud(cleanSku, desc, cleanPrice, buildType !== undefined ? finalBuildType : undefined);
+      }
+      const dbModalEl = document.getElementById("databaseModal");
+      if (dbModalEl && dbModalEl.style.display === "flex" && typeof renderDatabaseTable === "function") {
+        renderDatabaseTable();
       }
     }
 
@@ -7670,38 +7697,100 @@ function doPost(e) {
       window.open(url, "_blank", "noopener,noreferrer");
     }
 
-    async function pasteOrPromptPriceIntoInput(priceInputId, statusElId) {
-      const priceEl = document.getElementById(priceInputId);
-      const statusEl = statusElId ? document.getElementById(statusElId) : null;
-      if (!priceEl) return;
+    let _pricePasteCtx = null;
 
+    function openPricePasteModal(rawSku, priceInputId = null, descInputId = null, statusElId = null, saveImmediatelyToCatalog = false) {
+      const sku = String(rawSku || "").trim();
+      if (!sku) {
+        showAppToast("⚠️ Enter or select a SKU first.", true);
+        return;
+      }
+      const rec = typeof lookupSkuRecord === "function" ? lookupSkuRecord(sku) : null;
+      const existingPriceEl = priceInputId ? document.getElementById(priceInputId) : null;
+      const currentVal = existingPriceEl && String(existingPriceEl.value || "").trim()
+        ? String(existingPriceEl.value || "").trim()
+        : (rec && rec.price > 0 ? Number(rec.price).toFixed(2) : "");
+
+      _pricePasteCtx = {
+        sku: sku,
+        desc: (descInputId && document.getElementById(descInputId) && document.getElementById(descInputId).value.trim())
+          ? document.getElementById(descInputId).value.trim()
+          : ((rec && rec.desc) ? rec.desc : (BASE_SKUS[sku] || "")),
+        priceInputId: priceInputId,
+        statusElId: statusElId,
+        saveImmediatelyToCatalog: saveImmediatelyToCatalog
+      };
+
+      document.getElementById("ppmSkuDisplay").value = sku + (_pricePasteCtx.desc ? " — " + _pricePasteCtx.desc : "");
+      const ppmInput = document.getElementById("ppmPriceInput");
+      ppmInput.value = currentVal;
+      document.getElementById("pricePasteModal").style.display = "flex";
+
+      // Try reading clipboard automatically into the pop-up input if available
       if (navigator.clipboard && typeof navigator.clipboard.readText === "function") {
-        try {
-          const clip = await navigator.clipboard.readText();
+        navigator.clipboard.readText().then(clip => {
           const parsed = parsePriceFromText(clip);
-          if (parsed) {
-            priceEl.value = parsed;
-            priceEl.dispatchEvent(new Event("input", { bubbles: true }));
-            priceEl.focus();
-            if (statusEl) statusEl.textContent = `✓ Pasted $${parsed} from clipboard`;
-            showAppToast(`💲 Pasted price <strong>$${parsed}</strong>.`);
-            return;
+          if (parsed && (!currentVal || parsePriceFromText(currentVal) === parsed)) {
+            ppmInput.value = parsed;
           }
-        } catch (err) {}
+        }).catch(() => {});
       }
 
-      const entered = window.prompt("Enter or paste the WestMarine.com price (e.g. $24.99):", priceEl.value || "");
-      if (entered !== null && String(entered).trim() !== "") {
-        const parsed = parsePriceFromText(entered) || String(entered).replace(/[^0-9.]/g, "");
-        if (parsed) {
-          const num = parseFloat(parsed);
-          const finalVal = !isNaN(num) && num > 0 ? num.toFixed(2) : parsed;
-          priceEl.value = finalVal;
-          priceEl.dispatchEvent(new Event("input", { bubbles: true }));
-          priceEl.focus();
-          if (statusEl) statusEl.textContent = `✓ Set price to $${finalVal}`;
+      setTimeout(() => {
+        ppmInput.focus();
+        ppmInput.select();
+      }, 40);
+    }
+
+    function closePricePasteModal() {
+      document.getElementById("pricePasteModal").style.display = "none";
+      _pricePasteCtx = null;
+    }
+
+    function applyPricePasteModal() {
+      const ctx = _pricePasteCtx;
+      const rawVal = document.getElementById("ppmPriceInput").value;
+      const parsed = parsePriceFromText(rawVal) || String(rawVal || "").replace(/[^0-9.]/g, "");
+      const num = parseFloat(parsed);
+      if (!parsed || isNaN(num) || num <= 0) {
+        showAppToast("⚠️ Enter a valid price greater than $0.00.", true);
+        return;
+      }
+      const formatted = num.toFixed(2);
+
+      if (ctx) {
+        if (ctx.priceInputId) {
+          const priceEl = document.getElementById(ctx.priceInputId);
+          if (priceEl) {
+            priceEl.value = formatted;
+            priceEl.dispatchEvent(new Event("input", { bubbles: true }));
+          }
+        }
+        if (ctx.statusElId) {
+          const stEl = document.getElementById(ctx.statusElId);
+          if (stEl) stEl.textContent = `✓ Saved $${formatted}`;
+        }
+        if (ctx.saveImmediatelyToCatalog && typeof saveUserOverride === "function") {
+          const descToSave = ctx.desc || BASE_SKUS[ctx.sku] || "";
+          if (descToSave) {
+            saveUserOverride(ctx.sku, descToSave, num, true);
+          }
         }
       }
+
+      closePricePasteModal();
+      if (typeof renderDatabaseTable === "function") {
+        renderDatabaseTable();
+      }
+      showAppToast(`💲 Updated SKU <strong>${ctx ? ctx.sku : ""}</strong> price to <strong>$${formatted}</strong>.`);
+    }
+
+    async function pasteOrPromptPriceIntoInput(priceInputId, statusElId) {
+      const priceEl = document.getElementById(priceInputId);
+      const skuElId = priceInputId === "confPrice" ? "confSku" : (priceInputId === "dbEditPrice" ? "dbEditSku" : null);
+      const descElId = priceInputId === "confPrice" ? "confDesc" : (priceInputId === "dbEditPrice" ? "dbEditDesc" : null);
+      const skuVal = skuElId && document.getElementById(skuElId) ? document.getElementById(skuElId).value.trim() : "SKU";
+      openPricePasteModal(skuVal || "SKU", priceInputId, descElId, statusElId, priceInputId === "dbEditPrice");
     }
 
     function handleAutoCheckWmPrice(skuInputId, priceInputId, descInputId, statusElId) {
@@ -8083,6 +8172,7 @@ function doPost(e) {
           <td style="padding:6px; border-bottom:1px solid #eee;">${priceStr}</td>
           <td style="padding:6px; border-bottom:1px solid #eee; white-space:nowrap;">
             <button type="button" class="teal" style="padding:4px 7px; font-size:11px; margin-right:3px;" onclick="openWmPriceLookup('${safeSku}')" title="Check live price on WestMarine.com">🔍 WM</button>
+            <button type="button" class="warning" style="padding:4px 7px; font-size:11px; margin-right:3px;" onclick="openPricePasteModal('${safeSku}', null, null, null, true)" title="Open pop-up to paste & save price for this SKU">💲 Price</button>
             <button type="button" class="secondary" style="padding:4px 7px; font-size:11px; margin-right:3px;" onclick="loadSkuIntoDbEditor('${safeSku}')">✎ Edit</button>
             <button type="button" style="padding:4px 8px; font-size:11px;" onclick="selectSkuFromDb('${safeSku}')">+ Use</button>
           </td>
