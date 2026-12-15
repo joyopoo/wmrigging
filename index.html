@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="WM Rigging">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <title>WM Rigging (v11.15)</title>
+  <title>WM Rigging (v11.16)</title>
   <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
   <script src="https://unpkg.com/tesseract.js@v5.0.3/dist/tesseract.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -13515,12 +13515,28 @@ function doPost(e) {
       showAppToast(`📝 Updated notes for <strong>${job.id}</strong>!`);
     }
 
+    // Sync discreet bottom version badge across all pages (hidden when printing)
+    (function renderDiscreetVersionFooter() {
+      const ver = (document.title.match(/\((v[0-9.]+)\)/i) || [null, "v11.16"])[1];
+      let el = document.getElementById("wmVersionFooter");
+      if (!el) {
+        el = document.createElement("div");
+        el.id = "wmVersionFooter";
+        el.className = "no-print";
+        el.style.cssText = "text-align:center;font-size:11px;color:#94a3b8;opacity:0.72;padding:10px 0 6px 0;user-select:all;";
+        document.body.appendChild(el);
+      }
+      el.textContent = "WM Rigging " + ver;
+    })();
+
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker.register("./sw.js").then(reg => {
+        if (reg && typeof reg.update === "function") reg.update().catch(() => {});
+      }).catch(() => {});
     });
   }
   </script>
 </body>
 </html>
-<!-- v10.6 release -->
+<!-- v11.16 release -->
