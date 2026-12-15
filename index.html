@@ -5304,7 +5304,7 @@ function doPost(e) {
       return "145419";                         // 1/16" - 3/16"
     }
 
-    let lastSwageValidationState = null;
+    var lastSwageValidationState = null;
 
     function fixSwageLaborMismatch(kind) {
       if (!lastSwageValidationState) return;
@@ -9387,13 +9387,13 @@ function doPost(e) {
     // 11. LIVE MULTI-DEVICE JOB TRACKER & CLOUD SYNC ENGINE
     // =========================================================================
     activeLoadedJobId = activeLoadedJobId || null;
-    let TRACKED_JOBS = [];
-    const DEFAULT_CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbyOutgR2Ea77CB2NUmUrx6h3WA6F7tHbmaRpE_7l9oasZmtwaiyBWlSEQs60DAE7fGI/exec";
-    let CLOUD_SYNC_CONFIG = {
+    var TRACKED_JOBS = [];
+    var DEFAULT_CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbyOutgR2Ea77CB2NUmUrx6h3WA6F7tHbmaRpE_7l9oasZmtwaiyBWlSEQs60DAE7fGI/exec";
+    var CLOUD_SYNC_CONFIG = {
       provider: "GAS", // "GAS" or "FIREBASE"
       url: DEFAULT_CLOUD_SYNC_URL
     };
-    let autoRefreshTimer = null;
+    var autoRefreshTimer = null;
 
 
     function isIntakeStatus(status) {
@@ -13536,6 +13536,48 @@ function doPost(e) {
       }).catch(() => {});
     });
   }
+  </script>
+  <div id="wmVersionFooter" class="no-print" style="text-align:center;font-size:11px;color:#94a3b8;opacity:0.78;padding:12px 0 8px 0;user-select:all;">WM Rigging v11.16</div>
+  <script>
+    (function ensureFooterAndButtons() {
+      var m = document.title.match(/\((v[0-9.]+)\)/i);
+      var ver = m ? m[1] : "v11.16";
+      var f = document.getElementById("wmVersionFooter");
+      if (!f) {
+        f = document.createElement("div");
+        f.id = "wmVersionFooter";
+        f.className = "no-print";
+        f.style.cssText = "text-align:center;font-size:11px;color:#94a3b8;opacity:0.78;padding:12px 0 8px 0;user-select:all;";
+        document.body.appendChild(f);
+      }
+      f.textContent = "WM Rigging " + ver;
+
+      var cfgBtn = document.getElementById("configSyncPill");
+      if (cfgBtn && !cfgBtn.getAttribute("data-wired")) {
+        cfgBtn.setAttribute("data-wired", "1");
+        cfgBtn.addEventListener("click", function(ev) {
+          if (typeof syncSheetConfigFromCloud === "function") {
+            syncSheetConfigFromCloud(true);
+          } else {
+            var b = document.getElementById("appToastBanner");
+            if (b) { b.style.display = "block"; b.innerHTML = "Sync function not initialized yet. Try hard-refreshing (Ctrl+Shift+R / Cmd+Shift+R)."; }
+          }
+        });
+      }
+
+      var syncBtn = document.getElementById("cloudSyncPill");
+      if (syncBtn && !syncBtn.getAttribute("data-wired")) {
+        syncBtn.setAttribute("data-wired", "1");
+        syncBtn.addEventListener("click", function() {
+          if (typeof openCloudSetupModal === "function") {
+            openCloudSetupModal();
+          } else {
+            var mEl = document.getElementById("cloudSetupModal");
+            if (mEl) mEl.style.display = "flex";
+          }
+        });
+      }
+    })();
   </script>
 </body>
 </html>
