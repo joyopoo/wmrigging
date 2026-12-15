@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="WM Rigging">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <title>WM Rigging (v11.13)</title>
+  <title>WM Rigging (v11.14)</title>
   <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
   <script src="https://unpkg.com/tesseract.js@v5.0.3/dist/tesseract.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -1439,6 +1439,56 @@
       table.rigging-table tr.swage-mismatch-row, table.rigging-table tr.swage-mismatch-row td, table.rigging-table tr.swage-mismatch-row .row-qty { background: #fff !important; border-color: #222 !important; }
       table.rigging-table tr.swage-mismatch-row input, table.rigging-table tr.swage-mismatch-row .row-ext { color: #111 !important; font-weight: normal !important; }
     }
+  
+      /* v11.14: Compact mode for up to +5 overflow items (25-29 rows on final page) & page breaks */
+      table.compact-overflow-table th,
+      table.compact-overflow-table td {
+        padding: 2px 5px;
+        font-size: 11px;
+        line-height: 1.2;
+      }
+      table.compact-overflow-table input {
+        font-size: 11px;
+        padding: 1px 3px;
+      }
+      tr.page-break-divider td {
+        background: #e2e8f0;
+        color: #0f172a;
+        font-weight: 700;
+        font-size: 11px;
+        text-align: center;
+        letter-spacing: 0.4px;
+        padding: 5px 8px;
+        border-top: 2px solid #003366;
+        border-bottom: 1.5px solid #003366;
+      }
+      .draft-restore-banner {
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: #ecfeff;
+        border: 1px solid #0891b2;
+        color: #0e7490;
+        padding: 8px 12px;
+        border-radius: 6px;
+        margin-bottom: 10px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .draft-restore-banner.visible {
+        display: flex;
+      }
+      @media print {
+        tr.page-break-divider {
+          break-before: page;
+          page-break-before: always;
+        }
+        .draft-restore-banner {
+          display: none !important;
+        }
+      }
+
   </style>
 </head>
 <body>
@@ -4729,23 +4779,297 @@ function doPost(e) {
     // =========================================================================
     // 3. INITIALIZE 24-ROW RIGGING FORM & SYNC FIELDS
     // =========================================================================
-    const TOTAL_ROWS = 24;
+    const BASE_ROWS = 24;
+    const MAX_EXTRA_ROWS = 5; // Up to 29 rows fit compactly on a page before spilling 6 rows onto the next page
+    const TOTAL_ROWS = BASE_ROWS;
     const tbody = document.getElementById("tableBody");
+    const DRAFT_STORAGE_KEY = "wm_rigging_unsaved_draft_v1";
+    let lastNotifiedPageCount = 1;
+    let isRestoringDraft = false;
+    let draftSaveTimer = null;
+
+    function computePagesNeeded(itemCount) {
+      const n = Math.max(0, Number(itemCount) || 0);
+      if (n <= BASE_ROWS) return 1;
+      return Math.max(1, Math.ceil((n - MAX_EXTRA_ROWS) / BASE_ROWS));
+    }
+
+    function showOverflowToast(msg) {
+      if (typeof setStatus === "function") setStatus(msg, "#0f766e");
+      let toast = document.getElementById("wmOverflowToast");
+      if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "wmOverflowToast";
+        toast.style.cssText = "position:fixed;bottom:18px;right:18px;z-index:9999;background:#003366;color:#fff;padding:10px 14px;border-radius:8px;font-size:12px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,0.25);max-width:340px;transition:opacity 0.25s;";
+        document.body.appendChild(toast);
+      }
+      toast.textContent = msg;
+      toast.style.opacity = "1";
+      toast.style.display = "block";
+      clearTimeout(toast._hideTimer);
+      toast._hideTimer = setTimeout(() => {
+        toast.style.opacity = "0";
+        setTimeout(() => { toast.style.display = "none"; }, 260);
+      }, 4200);
+    }
+
+    function buildSingleItemRowHtml(rowIndex, item = null) {
+      const skuVal = item && item.sku ? String(item.sku).replace(/"/g, "&quot;") : "";
+      const descVal = item && item.desc ? String(item.desc).replace(/"/g, "&quot;") : "";
+      const qtyVal = item && item.qty !== undefined && item.qty !== null ? String(item.qty).replace(/"/g, "&quot;") : "";
+      const costVal = item && item.cost !== undefined && item.cost !== null ? String(item.cost).replace(/"/g, "&quot;") : "";
+      const extNum = (parseFloat(qtyVal) * parseFloat(costVal));
+      const extText = (item && item.ext) ? String(item.ext) : (!isNaN(extNum) && qtyVal !== "" && costVal !== "" ? extNum.toFixed(2) : "");
+      return `
+        <td><input type="text" class="row-sku" value="${skuVal}" onchange="onRowSkuEdit(${rowIndex})" placeholder=""></td>
+        <td><input type="text" class="row-desc" value="${descVal}" onchange="onRowDescOrCostEdit(${rowIndex})"></td>
+        <td><input type="number" class="row-qty text-center" step="any" value="${qtyVal}" oninput="recalcTable()"></td>
+        <td><input type="number" class="row-cost text-right" step="0.01" value="${costVal}" oninput="recalcTable()" onchange="onRowDescOrCostEdit(${rowIndex})"></td>
+        <td class="row-ext text-right">${extText}</td>
+      `;
+    }
+
+    function readCurrentTableItems() {
+      const items = [];
+      tbody.querySelectorAll("tr.item-row").forEach(row => {
+        const sku = row.querySelector(".row-sku").value.trim();
+        const desc = row.querySelector(".row-desc").value.trim();
+        const qty = row.querySelector(".row-qty").value.trim();
+        const cost = row.querySelector(".row-cost").value.trim();
+        let ext = row.querySelector(".row-ext").textContent.trim();
+        if (!ext && qty && cost && !isNaN(parseFloat(qty)) && !isNaN(parseFloat(cost))) {
+          ext = (parseFloat(qty) * parseFloat(cost)).toFixed(2);
+        }
+        if (sku || desc || qty || cost) {
+          items.push({ sku, desc, qty, cost, ext });
+        }
+      });
+      return items;
+    }
+
+    function renderPaginatedTable(items = null, options = {}) {
+      const sourceItems = Array.isArray(items) ? items : readCurrentTableItems();
+      const nonEmptyCount = sourceItems.filter(it => it && (it.sku || it.desc || it.qty || it.cost)).length;
+      const pagesNeeded = computePagesNeeded(nonEmptyCount);
+
+      // Partition items across pagesNeeded:
+      // Preceding pages (0 .. pagesNeeded - 2) take BASE_ROWS (24) each.
+      // Final page (pagesNeeded - 1) takes all remaining items (up to 29 compact, or 30+ triggers next page).
+      const pageSlices = [];
+      let cursor = 0;
+      for (let pIdx = 0; pIdx < pagesNeeded; pIdx++) {
+        if (pIdx < pagesNeeded - 1) {
+          pageSlices.push(sourceItems.slice(cursor, cursor + BASE_ROWS));
+          cursor += BASE_ROWS;
+        } else {
+          pageSlices.push(sourceItems.slice(cursor));
+        }
+      }
+
+      const tableEl = tbody.closest("table");
+      const finalSlice = pageSlices[pageSlices.length - 1] || [];
+      const finalIsCompact = finalSlice.length > BASE_ROWS;
+      if (tableEl) {
+        tableEl.classList.toggle("compact-overflow-table", finalIsCompact && pagesNeeded === 1);
+      }
+
+      tbody.innerHTML = "";
+      let globalRowIdx = 0;
+
+      pageSlices.forEach((slice, pIdx) => {
+        if (pIdx > 0) {
+          const divTr = document.createElement("tr");
+          divTr.className = "page-break-divider";
+          divTr.innerHTML = `<td colspan="5">--- PAGE ${pIdx + 1} CONTINUATION (ITEMS ${pIdx * BASE_ROWS + 1}+) ---</td>`;
+          tbody.appendChild(divTr);
+        }
+
+        const rowCountForPage = Math.max(BASE_ROWS, slice.length);
+        const isFinalPage = (pIdx === pageSlices.length - 1);
+        const pageCompact = isFinalPage && slice.length > BASE_ROWS;
+
+        for (let r = 0; r < rowCountForPage; r++) {
+          const item = slice[r] || null;
+          const tr = document.createElement("tr");
+          tr.className = "item-row" + (pageCompact ? " compact-row" : "");
+          tr.innerHTML = buildSingleItemRowHtml(globalRowIdx, item);
+          tbody.appendChild(tr);
+          globalRowIdx++;
+        }
+      });
+
+      if (!options.silent && pagesNeeded > lastNotifiedPageCount) {
+        const movedCount = Math.max(6, finalSlice.length);
+        showOverflowToast(`Page ${pagesNeeded - 1} reached capacity — moved ${movedCount} items onto Page ${pagesNeeded}.`);
+      } else if (!options.silent && finalIsCompact && nonEmptyCount === BASE_ROWS + 1) {
+        showOverflowToast(`Item ${nonEmptyCount} added — fitting up to 29 items compactly on one page.`);
+      }
+      lastNotifiedPageCount = pagesNeeded;
+
+      if (typeof recalcTable === "function") recalcTable();
+    }
+
+    function ensureRowCapacityForCount(targetCount) {
+      const currentRows = tbody.querySelectorAll("tr.item-row").length;
+      if (targetCount > currentRows || computePagesNeeded(targetCount) !== lastNotifiedPageCount) {
+        renderPaginatedTable(null, { silent: false });
+      }
+    }
+
+    function saveDraftSnapshot(immediate = false) {
+      if (isRestoringDraft) return;
+      const doWrite = () => {
+        try {
+          const items = readCurrentTableItems();
+          const confirmVisible = document.getElementById("confirmModal") && document.getElementById("confirmModal").style.display === "flex";
+          const draft = {
+            savedAt: Date.now(),
+            activeLoadedJobId: activeLoadedJobId || null,
+            currentFormMode: currentFormMode || "ORDER",
+            storeNum: document.getElementById("storeSelect") ? document.getElementById("storeSelect").value : "",
+            isPro: !!(document.getElementById("isProCustomer") && document.getElementById("isProCustomer").checked),
+            proAccountNum: document.getElementById("metaProAccountNum") ? document.getElementById("metaProAccountNum").value : "",
+            status: document.getElementById("formJobStatus") ? document.getElementById("formJobStatus").value : "",
+            orderDate: document.getElementById("metaDate") ? document.getElementById("metaDate").value : "",
+            completedDate: document.getElementById("metaCompletedDate") ? document.getElementById("metaCompletedDate").value : "",
+            assoc: document.getElementById("metaAssoc") ? document.getElementById("metaAssoc").value : "",
+            customerName: document.getElementById("metaCustomerName") ? document.getElementById("metaCustomerName").value : "",
+            phone: document.getElementById("metaPhone") ? document.getElementById("metaPhone").value : "",
+            email: document.getElementById("metaEmail") ? document.getElementById("metaEmail").value : "",
+            boat: document.getElementById("metaBoat") ? document.getElementById("metaBoat").value : "",
+            shippingAddress: document.getElementById("metaShippingAddress") ? document.getElementById("metaShippingAddress").value : "",
+            orderDescription: document.getElementById("metaOrderDescription") ? document.getElementById("metaOrderDescription").value : "",
+            statusNotes: document.getElementById("metaStatusNotes") ? document.getElementById("metaStatusNotes").value : "",
+            additionalNotes: document.getElementById("metaNotes") ? document.getElementById("metaNotes").value : "",
+            shipDate: document.getElementById("footerShipDate") ? document.getElementById("footerShipDate").value : "",
+            shippedVia: document.getElementById("footerShippedVia") ? document.getElementById("footerShippedVia").value : "",
+            trackingNum: document.getElementById("footerTracking") ? document.getElementById("footerTracking").value : "",
+            transferStore: document.getElementById("footerTrf") ? document.getElementById("footerTrf").value : "",
+            delivPickup: !!(document.getElementById("delivPickup") && document.getElementById("delivPickup").checked),
+            delivShip: !!(document.getElementById("delivShip") && document.getElementById("delivShip").checked),
+            prefCall: !!(document.getElementById("prefCall") && document.getElementById("prefCall").checked),
+            prefText: !!(document.getElementById("prefText") && document.getElementById("prefText").checked),
+            prefEmail: !!(document.getElementById("prefEmail") && document.getElementById("prefEmail").checked),
+            lineItems: items,
+            modalState: confirmVisible ? {
+              sku: document.getElementById("confSku") ? document.getElementById("confSku").value : "",
+              desc: document.getElementById("confDesc") ? document.getElementById("confDesc").value : "",
+              qty: document.getElementById("confQty") ? document.getElementById("confQty").value : "1",
+              price: document.getElementById("confPrice") ? document.getElementById("confPrice").value : ""
+            } : null
+          };
+          const hasMeaningfulData = draft.lineItems.length > 0 || (draft.customerName || "").trim() !== "" || (draft.boat || "").trim() !== "" || (draft.orderDescription || "").trim() !== "" || !!draft.modalState;
+          if (hasMeaningfulData) {
+            localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
+          }
+        } catch (e) {}
+      };
+      if (immediate) {
+        clearTimeout(draftSaveTimer);
+        doWrite();
+      } else {
+        clearTimeout(draftSaveTimer);
+        draftSaveTimer = setTimeout(doWrite, 250);
+      }
+    }
+
+    function clearSavedDraft() {
+      try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (e) {}
+      const banner = document.getElementById("iosDraftBanner");
+      if (banner) banner.classList.remove("visible");
+    }
+
+    function restoreSavedDraftIfPresent() {
+      try {
+        const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+        if (!raw) return false;
+        const d = JSON.parse(raw);
+        if (!d || typeof d !== "object") return false;
+        // Expire drafts older than 24 hours
+        if (d.savedAt && (Date.now() - d.savedAt) > 24 * 60 * 60 * 1000) {
+          localStorage.removeItem(DRAFT_STORAGE_KEY);
+          return false;
+        }
+        isRestoringDraft = true;
+        if (d.storeNum && STORES_BY_NUMBER[d.storeNum]) {
+          document.getElementById("storeSelect").value = d.storeNum;
+        }
+        if (d.currentFormMode && typeof setFormMode === "function") {
+          setFormMode(d.currentFormMode);
+        }
+        if (document.getElementById("isProCustomer")) document.getElementById("isProCustomer").checked = !!d.isPro;
+        if (document.getElementById("metaProAccountNum")) document.getElementById("metaProAccountNum").value = d.proAccountNum || "";
+        if (document.getElementById("formJobStatus") && d.status) document.getElementById("formJobStatus").value = d.status;
+        if (document.getElementById("metaDate") && d.orderDate) document.getElementById("metaDate").value = d.orderDate;
+        if (document.getElementById("metaCompletedDate")) document.getElementById("metaCompletedDate").value = d.completedDate || "";
+        if (document.getElementById("metaAssoc")) document.getElementById("metaAssoc").value = d.assoc || "";
+        if (document.getElementById("metaCustomerName")) document.getElementById("metaCustomerName").value = d.customerName || "";
+        if (document.getElementById("metaPhone")) document.getElementById("metaPhone").value = d.phone || "";
+        if (document.getElementById("metaEmail")) document.getElementById("metaEmail").value = d.email || "";
+        if (document.getElementById("metaBoat")) document.getElementById("metaBoat").value = d.boat || "";
+        if (document.getElementById("metaShippingAddress")) document.getElementById("metaShippingAddress").value = d.shippingAddress || "";
+        if (document.getElementById("metaOrderDescription")) document.getElementById("metaOrderDescription").value = d.orderDescription || "";
+        if (document.getElementById("metaStatusNotes")) document.getElementById("metaStatusNotes").value = d.statusNotes || "";
+        if (document.getElementById("metaNotes")) document.getElementById("metaNotes").value = d.additionalNotes || "";
+        if (document.getElementById("footerShipDate")) document.getElementById("footerShipDate").value = d.shipDate || "";
+        if (document.getElementById("footerShippedVia")) document.getElementById("footerShippedVia").value = d.shippedVia || "";
+        if (document.getElementById("footerTracking")) document.getElementById("footerTracking").value = d.trackingNum || "";
+        if (document.getElementById("footerTrf")) document.getElementById("footerTrf").value = d.transferStore || "";
+        if (document.getElementById("delivPickup")) document.getElementById("delivPickup").checked = d.delivPickup !== false;
+        if (document.getElementById("delivShip")) document.getElementById("delivShip").checked = !!d.delivShip;
+        if (document.getElementById("prefCall")) document.getElementById("prefCall").checked = !!d.prefCall;
+        if (document.getElementById("prefText")) document.getElementById("prefText").checked = !!d.prefText;
+        if (document.getElementById("prefEmail")) document.getElementById("prefEmail").checked = !!d.prefEmail;
+        if (d.activeLoadedJobId) activeLoadedJobId = d.activeLoadedJobId;
+
+        renderPaginatedTable(Array.isArray(d.lineItems) ? d.lineItems : [], { silent: true });
+
+        if (d.modalState && d.modalState.sku && typeof openConfirmModalForSku === "function") {
+          openConfirmModalForSku(
+            d.modalState.sku,
+            d.modalState.qty || 1,
+            d.modalState.desc || null,
+            d.modalState.price !== "" ? d.modalState.price : null
+          );
+        }
+
+        let banner = document.getElementById("iosDraftBanner");
+        if (!banner) {
+          banner = document.createElement("div");
+          banner.id = "iosDraftBanner";
+          banner.className = "draft-restore-banner visible";
+          banner.innerHTML = `
+            <span>↺ Unsaved draft restored automatically (safe against iOS tab reloads).</span>
+            <button type="button" onclick="clearSavedDraft(); location.reload();" style="background:#fff;color:#0e7490;border:1px solid #0891b2;padding:3px 8px;border-radius:4px;font-size:11px;cursor:pointer;">Discard Draft</button>
+          `;
+          const mainContainer = document.querySelector(".container") || document.body.firstElementChild;
+          if (mainContainer && mainContainer.firstChild) {
+            mainContainer.insertBefore(banner, mainContainer.firstChild);
+          }
+        } else {
+          banner.classList.add("visible");
+        }
+
+        isRestoringDraft = false;
+        return true;
+      } catch (e) {
+        isRestoringDraft = false;
+        return false;
+      }
+    }
+
+    document.addEventListener("input", () => saveDraftSnapshot(false), true);
+    document.addEventListener("change", () => saveDraftSnapshot(false), true);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") saveDraftSnapshot(true);
+    });
+    window.addEventListener("pagehide", () => saveDraftSnapshot(true));
+
     document.getElementById("metaDate").value = new Date().toLocaleDateString();
     updateQuoteExpirationDisplay();
-
-    for (let i = 0; i < TOTAL_ROWS; i++) {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td><input type="text" class="row-sku" onchange="onRowSkuEdit(${i})" placeholder=""></td>
-        <td><input type="text" class="row-desc" onchange="onRowDescOrCostEdit(${i})"></td>
-        <td><input type="number" class="row-qty text-center" step="any" oninput="recalcTable()"></td>
-        <td><input type="number" class="row-cost text-right" step="0.01" oninput="recalcTable()" onchange="onRowDescOrCostEdit(${i})"></td>
-        <td class="row-ext text-right"></td>
-      `;
-      tbody.appendChild(tr);
-    }
+    renderPaginatedTable([], { silent: true });
     updateCatalogCounters();
+    restoreSavedDraftIfPresent();
 
     try {
       const savedStore = localStorage.getItem("wm_rigging_selected_store");
@@ -8492,10 +8816,15 @@ function doPost(e) {
         doc.text("Cost Extd.", 183, y);
 
         doc.setFont("helvetica", "normal");
-        const rowStep = isQ ? 5.3 : 5.5;
+        const pagesForPdf = Math.max(1, Math.ceil((Math.max(0, items.length) - 5) / 24));
+        const rowsInSinglePage = pagesForPdf === 1 ? items.length : 24;
+        const isCompactPdf = pagesForPdf === 1 && rowsInSinglePage > 24;
+        const baseStep = isQ ? 5.3 : 5.5;
+        const rowStep = isCompactPdf ? Math.min(baseStep, 128 / Math.max(24, rowsInSinglePage)) : baseStep;
+        doc.setFontSize(isCompactPdf ? 7.8 : 8.5);
         y += rowStep;
 
-        const totalRows = Math.max(24, items.length);
+        const totalRows = Math.max(24, rowsInSinglePage);
         for (let r = 0; r < totalRows; r++) {
           const it = items[r] || null;
           const sku = it ? pdfSafe(it.sku) : "";
@@ -8505,7 +8834,7 @@ function doPost(e) {
           const ext = it ? pdfSafe(it.ext) : "";
 
           doc.setDrawColor(210, 210, 210);
-          doc.line(14, y + 1.3, 200, y + 1.3);
+          doc.line(14, y + 1.1, 200, y + 1.1);
           if (sku || desc || qty || cost) {
             doc.text(sku.substring(0, 14), 16, y);
             doc.text(desc.substring(0, 48), 50, y);
@@ -8515,6 +8844,7 @@ function doPost(e) {
           }
           y += rowStep;
         }
+        doc.setFontSize(8.5);
 
         y += 1.5;
         doc.setFont("helvetica", "bold");
@@ -9633,6 +9963,7 @@ function doPost(e) {
         job.readyForPickupDate = new Date().toLocaleDateString();
       }
       activeLoadedJobId = job.id;
+      clearSavedDraft();
 
       // Immediately trigger 3-page PDF print screen inside the synchronous click gesture (never blocked by popup/print blockers!)
       printGenerated3PagePdf(job);
@@ -9808,16 +10139,8 @@ function doPost(e) {
       document.getElementById("delivPickup").checked = job.delivPickup !== false;
       document.getElementById("delivShip").checked = !!job.delivShip;
 
-      // Populate SKU table rows
-      const rows = tbody.querySelectorAll("tr");
-      rows.forEach((row, idx) => {
-        const item = (job.lineItems && job.lineItems[idx]) ? job.lineItems[idx] : null;
-        row.querySelector(".row-sku").value = item ? (item.sku || "") : "";
-        row.querySelector(".row-desc").value = item ? (item.desc || "") : "";
-        row.querySelector(".row-qty").value = item ? (item.qty || "") : "";
-        row.querySelector(".row-cost").value = item ? (item.cost || "") : "";
-        row.querySelector(".row-ext").textContent = item ? (item.ext || "") : "";
-      });
+      // Populate SKU table rows with dynamic N-page compact/overflow layout
+      renderPaginatedTable(Array.isArray(job.lineItems) ? job.lineItems : [], { silent: true });
 
       updateQuoteExpirationDisplay();
       recalcTable();
