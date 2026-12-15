@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="WM Rigging">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <title>WM Rigging (v11.14)</title>
+  <title>WM Rigging (v11.15)</title>
   <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
   <script src="https://unpkg.com/tesseract.js@v5.0.3/dist/tesseract.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -4779,6 +4779,7 @@ function doPost(e) {
     // =========================================================================
     // 3. INITIALIZE 24-ROW RIGGING FORM & SYNC FIELDS
     // =========================================================================
+    let activeLoadedJobId = null;
     const BASE_ROWS = 24;
     const MAX_EXTRA_ROWS = 5; // Up to 29 rows fit compactly on a page before spilling 6 rows onto the next page
     const TOTAL_ROWS = BASE_ROWS;
@@ -5058,8 +5059,13 @@ function doPost(e) {
       }
     }
 
-    document.addEventListener("input", () => saveDraftSnapshot(false), true);
-    document.addEventListener("change", () => saveDraftSnapshot(false), true);
+    function shouldTrackDraftEvent(e) {
+      const el = e && e.target;
+      if (!el || !el.closest) return false;
+      return !!(el.closest("#riggingFormSheet") || el.closest("#confirmModal"));
+    }
+    document.addEventListener("input", (e) => { if (shouldTrackDraftEvent(e)) saveDraftSnapshot(false); }, true);
+    document.addEventListener("change", (e) => { if (shouldTrackDraftEvent(e)) saveDraftSnapshot(false); }, true);
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "hidden") saveDraftSnapshot(true);
     });
@@ -5069,7 +5075,6 @@ function doPost(e) {
     updateQuoteExpirationDisplay();
     renderPaginatedTable([], { silent: true });
     updateCatalogCounters();
-    restoreSavedDraftIfPresent();
 
     try {
       const savedStore = localStorage.getItem("wm_rigging_selected_store");
@@ -9381,7 +9386,7 @@ function doPost(e) {
     // =========================================================================
     // 11. LIVE MULTI-DEVICE JOB TRACKER & CLOUD SYNC ENGINE
     // =========================================================================
-    let activeLoadedJobId = null;
+    activeLoadedJobId = activeLoadedJobId || null;
     let TRACKED_JOBS = [];
     const DEFAULT_CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbyOutgR2Ea77CB2NUmUrx6h3WA6F7tHbmaRpE_7l9oasZmtwaiyBWlSEQs60DAE7fGI/exec";
     let CLOUD_SYNC_CONFIG = {
@@ -12077,6 +12082,9 @@ function doPost(e) {
       }
       if (CLOUD_SYNC_CONFIG.url && CLOUD_SYNC_CONFIG.provider === "GAS") {
         syncSheetConfigFromCloud(false);
+      }
+      if (typeof restoreSavedDraftIfPresent === "function") {
+        restoreSavedDraftIfPresent();
       }
     })();
 
