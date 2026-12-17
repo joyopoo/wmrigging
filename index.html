@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="WM Rigging">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <title>WM Rigging (v11.17)</title>
+  <title>WM Rigging (v11.17.2)</title>
   <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
   <script src="https://unpkg.com/tesseract.js@v5.0.3/dist/tesseract.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -10554,10 +10554,8 @@ function doPost(e) {
       const existingNotes = String(job.statusNotes || "").trim();
       if (!existingNotes) {
         job.statusNotes = logEntry;
-      } else if (/📞 Called customer [^
-|]+/.test(existingNotes)) {
-        job.statusNotes = existingNotes.replace(/📞 Called customer [^
-|]+/, logEntry);
+      } else if (/📞 Called customer [^|\r\n]+/.test(existingNotes)) {
+        job.statusNotes = existingNotes.replace(/📞 Called customer [^|\r\n]+/, logEntry);
       } else {
         job.statusNotes = existingNotes + " | " + logEntry;
       }
