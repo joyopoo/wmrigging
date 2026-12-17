@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="WM Rigging">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <title>WM Rigging (v11.16)</title>
+  <title>WM Rigging (v11.17)</title>
   <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
   <script src="https://unpkg.com/tesseract.js@v5.0.3/dist/tesseract.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -9636,6 +9636,8 @@ function doPost(e) {
         assignments: (existingJob && existingJob.assignments) ? existingJob.assignments : null,
         status: document.getElementById("itJobStatus").value,
         orderDate: document.getElementById("itIntakeDate").value.trim() || new Date().toLocaleDateString(),
+        lastCalledAt: (existingJob && existingJob.lastCalledAt) ? existingJob.lastCalledAt : "",
+        callCount: (existingJob && existingJob.callCount) ? existingJob.callCount : 0,
         completedDate: existingJob ? (existingJob.completedDate || "") : "",
         associate: document.getElementById("itAssociate").value.trim(),
         completedBy: document.getElementById("itRigger").value.trim(),
@@ -9882,6 +9884,8 @@ function doPost(e) {
         status: formStatusVal,
         orderDate: document.getElementById("metaDate").value.trim(),
         completedDate: document.getElementById("metaCompletedDate").value.trim(),
+        lastCalledAt: (existingJob && existingJob.lastCalledAt) ? existingJob.lastCalledAt : "",
+        callCount: (existingJob && existingJob.callCount) ? existingJob.callCount : 0,
         readyForPickupDate: (() => {
           const curSt = document.getElementById("formJobStatus").value;
           if (isReadyForPickupStatus(curSt)) {
@@ -10526,6 +10530,49 @@ function doPost(e) {
       }
     }
 
+    function formatLastCalledTimestamp(isoStr) {
+      if (!isoStr) return "";
+      try {
+        const d = new Date(isoStr);
+        if (isNaN(d.getTime())) return String(isoStr);
+        return d.toLocaleDateString([], { month: "numeric", day: "numeric" }) + " " +
+          d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+      } catch (e) {
+        return String(isoStr);
+      }
+    }
+
+    async function markCustomerCalledFromTracker(jobId) {
+      const job = TRACKED_JOBS.find(j => j.id === jobId);
+      if (!job) return;
+      const nowIso = new Date().toISOString();
+      const stamp = formatLastCalledTimestamp(nowIso);
+      job.lastCalledAt = nowIso;
+      job.callCount = (Number(job.callCount) || 0) + 1;
+      job.updatedAt = nowIso;
+      const logEntry = `📞 Called customer ${stamp}`;
+      const existingNotes = String(job.statusNotes || "").trim();
+      if (!existingNotes) {
+        job.statusNotes = logEntry;
+      } else if (/📞 Called customer [^
+|]+/.test(existingNotes)) {
+        job.statusNotes = existingNotes.replace(/📞 Called customer [^
+|]+/, logEntry);
+      } else {
+        job.statusNotes = existingNotes + " | " + logEntry;
+      }
+      saveTrackedJobsLocally();
+      renderJobTrackerTable();
+      if (activeLoadedJobId === jobId) {
+        const snEl = document.getElementById("metaStatusNotes");
+        if (snEl) snEl.value = job.statusNotes;
+      }
+      showAppToast(`📞 Logged customer call for <strong>${job.customerName || job.id}</strong> (${stamp}).`, false);
+      if (CLOUD_SYNC_CONFIG.url) {
+        await pushJobToCloud(job);
+      }
+    }
+
     const DELETED_JOBS_KEY = "wm_rigging_deleted_job_ids_v11_7";
     let DELETED_JOB_IDS = new Set();
     try {
@@ -11137,6 +11184,16 @@ function doPost(e) {
                 })()}
               </select>
             </span>
+            ${isReadyForPickupStatus(job.status) ? `
+              <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px; align-items:flex-start;">
+                <button type="button" onclick="markCustomerCalledFromTracker('${job.id}')" title="Log that customer was called for pickup" style="padding:4px 9px; font-size:11.5px; background:${job.lastCalledAt ? '#0f766e' : '#0284c7'}; color:#fff; border-radius:6px; width:100%; justify-content:center;">
+                  📞 ${job.lastCalledAt ? 'Called Again' : 'Called'}
+                </button>
+                <span style="font-size:10.5px; font-weight:600; color:${job.lastCalledAt ? '#0f766e' : '#b45309'}; line-height:1.25;">
+                  ${job.lastCalledAt ? `✓ Last called: ${formatLastCalledTimestamp(job.lastCalledAt)}${(Number(job.callCount) > 1) ? ` (${job.callCount}x)` : ''}` : '⏳ Not called yet'}
+                </span>
+              </div>
+            ` : ''}
           </td>
           <td class="tracker-actions-cell">
             <div class="tracker-actions-grid">
